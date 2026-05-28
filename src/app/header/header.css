@@ -1,0 +1,74 @@
+.container {
+    display: flex;
+    flex-direction: row;
+    background-color: var(--dark);
+    color: var(--title);
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    margin: -8px -8px 0px -8px;
+    padding: 0 8px 5px 8px;
+    border-bottom: 2px solid var(--title);
+}
+
+.title {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: center;
+    font-size: x-large;
+}
+
+p {
+    font-size: 24px;
+    text-align: center;
+    padding: 10px;
+}
+
+.clock,
+.date {
+    display: flex;
+    height: 50px;
+    align-items: center;
+    justify-content: center;
+}
+
+.clock {
+    background-color: var(--darker);
+    border-radius: 15px;
+    margin-left: 10px;
+}
+
+.date {
+    background-color: var(--darker);
+    border-radius: 15px;
+    margin-right: 10px;
+}
+
+.dateContainer {
+    justify-content: flex-end;
+
+    border-right: 2px solid var(--title);
+}
+
+.clockContainer {
+    border-left: 2px solid var(--title);
+    justify-content: flex-start;
+    margin-left: 10px;
+}
+
+.colorContainer {
+    border-left: 2px solid var(--title);
+    margin-left: 10px;
+    display: flex;
+}
+
+.timeAndColor {
+    display: flex;
+    flex-direction: row;
+}
+
+button {
+    margin-left: 10px;
+    border-radius: 50%;
+}

@@ -1,0 +1,7 @@
+label {
+    font-size: 20px;
+    color: var(--text);
+    margin: 0;
+    flex: 1;
+    font-weight: normal;
+}

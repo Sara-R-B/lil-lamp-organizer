@@ -1,0 +1,59 @@
+.input::-webkit-outer-spin-button,
+.input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+form {
+    align-items: center;
+    justify-content: center;
+    background-color: var(--pomodoro);
+    margin: 0px -8px 0px -8px;
+    padding: 10px;
+    border-bottom: 2px solid var(--title);
+    margin-bottom: 10px;
+}
+
+.input button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    cursor: pointer;
+}
+
+.input {
+    width: 45px;
+    height: 35px;
+    border: 2px solid var(--title);
+    border-radius: 15px;
+    font-size: 24px;
+    color: var(--text);
+    background-color: var(--input-bg);
+    text-align: center;
+    line-height: 35px;
+}
+
+.input:focus {
+    outline: none;
+    border-color: var(--dark);
+}
+
+.sessionStarted {
+    display: flex;
+    flex-direction: row;
+    height: 50px;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--pomodoro);
+    margin: 0px -8px 0px -8px;
+    padding: 10px;
+    border-bottom: 2px solid var(--title);
+    margin-bottom: 10px;
+    gap:50px;
+}
+
+p{
+  font-size:larger;
+  color: var(--text);
+  font-weight: bold;
+}

@@ -1,0 +1,52 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--primary);
+    width: 300px;
+    max-width: 300px;
+    padding: 10px;
+    border-radius: 15px;
+    min-height: 200px;
+    height: fit-content;
+    margin-top: 10px;
+}
+
+
+h1 {
+    font-weight: bold;
+    font-size: larger;
+    color: var(--text);
+}
+
+
+.row-column {
+    gap: 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--title);
+}
+
+
+.row-column > button {
+  margin-left: auto;
+}
+
+
+p {
+    font-size: 24px;
+    color: var(--text);
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    max-width: 90%;
+    word-break: break-all;
+}
+
+
+form {
+    border-radius: 15px;
+    width: auto;
+}

@@ -1,0 +1,42 @@
+@if(!isRunning) {
+<form (submit)="initializePomodoroTimer()" class="row">
+    @if (sessionStarted) {
+    <button (click)="onResetSession();"><i class="fa-solid fa-stop"></i></button>
+    }
+    <div class="row">
+        <label for="sessionsNumber">Sessions</label>
+        <button [disabled]="sessionStarted" (click)="decreaseSessions()"><i class="fa-solid fa-angle-left"></i></button>
+        <input readonly name="sessions" [disabled]="sessionStarted" id="sessionsNumber" class="input" type="number"
+            min="1" max="4" [(ngModel)]="sessions">
+        <button [disabled]="sessionStarted" (click)="increaseSessions()"><i
+                class="fa-solid fa-angle-right"></i></button>
+    </div>
+    <div class="row">
+        <label for="studyTime">Study time</label>
+        <button [disabled]="sessionStarted" (click)="decreaseStudyMinutes()"><i
+                class="fa-solid fa-angle-left"></i></button>
+        <input readonly name="studyMinutes" [disabled]="sessionStarted" id="studyTime" class="input" type="number"
+            min="25" max="120" [(ngModel)]="studyMinutes">
+        <button [disabled]="sessionStarted" (click)="increaseStudyMinutes()"><i
+                class="fa-solid fa-angle-right"></i></button>
+    </div>
+    <div class="row">
+        <label for="chillTime">Chill time</label>
+        <button [disabled]="sessionStarted" (click)="decreaseChillMinutes()"><i
+                class="fa-solid fa-angle-left"></i></button>
+        <input readonly name="chillMinutes" [disabled]="sessionStarted" id="chillTime" class="input" type="number"
+            min="5" max="30" [(ngModel)]="chillMinutes">
+        <button [disabled]="sessionStarted" (click)="increaseChillMinutes()"><i
+                class="fa-solid fa-angle-right"></i></button>
+    </div>
+    <button type="submit" (click)="onPressed(); playPressed()"><i class="fa-solid fa-play"></i></button>
+
+</form>
+} @else {
+<div class="sessionStarted">
+    <button (click)="onPressed(); pausePressed() "><i class="fa-solid fa-pause"></i></button>
+    <p>Session - {{currentSession}}/{{sessions}}</p>
+    <p>Timer - {{getFormattedTimer()}}</p>
+    <p>{{PomodoroState[currentState]}}</p>
+</div>
+}

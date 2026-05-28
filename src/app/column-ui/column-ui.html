@@ -1,0 +1,23 @@
+<div class="container">
+    <form class="input" (ngSubmit)="addColumn(columnName.value); columnName.value=''">
+        <label for="columnName">Add new column</label>
+        <div class="row">
+            <input type="text" placeholder="Column name..." id="columnName" #columnName />
+            <button type="submit"><i class="fa-solid fa-plus"></i></button>
+        </div>
+    </form>
+    @if ((selectedProject$ | async); as project) {
+    @if (project?.columns?.length) {
+    <div class="content">
+        <ul class="row">
+            @for (column of project.columns; track column.name) {
+            <li>
+                <app-column [column]="column"></app-column>
+            </li>
+            }
+        </ul>
+    </div>
+    }
+    }
+
+</div>

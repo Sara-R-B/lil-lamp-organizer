@@ -1,0 +1,37 @@
+.container {
+    flex-direction: row;
+    background-color: var(--form-bg);
+    border-radius: 15px;
+    height: fit-content;
+    margin-left: 10px;
+    padding: 10px;
+}
+
+
+.content {
+    overflow-x: auto;
+}
+
+
+label {
+    font-weight: bold;
+    font-size: larger;
+    color: var(--text);
+}
+
+
+form {
+    background-color: var(--primary);
+    border-radius: 15px;
+    width: fit-content;
+    padding: 10px;
+}
+
+
+ul {
+    display: flex;
+    list-style-type: none;
+    padding: 0px;
+    margin: 0px;
+    align-items: flex-start;
+}

@@ -1,0 +1,19 @@
+<div class="task" [class.dragging]="isDragging" [class.completed]="task.isCompleted" draggable="true"
+    (dragstart)="dragStartHandler($event)" (drag)="dragHandler($event)" (dragend)="dragEndHandler($event)">
+
+
+    <div class="container">
+        <button class="remove" (click)="removeTask()"><i class="fa-solid fa-xmark"></i></button>
+        <p>{{task.name}}</p>
+
+        <button class="complete" (click)="onCompleted()">
+            @if (task.isCompleted) {
+            <i class="fa-solid fa-check"></i>
+            }
+        </button>
+    </div>
+        
+    <div>
+        <app-task-info class="taskInfo" [task]="task"></app-task-info>
+    </div>
+</div>

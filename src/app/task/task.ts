@@ -1,0 +1,43 @@
+import { Component, Input } from '@angular/core';
+import { ITask } from '../models/task.model';
+import { State } from '../services/state';
+import { TaskInfo } from '../task-info/task-info';
+
+@Component({
+  selector: 'app-task',
+  imports: [TaskInfo],
+  templateUrl: './task.html',
+  styleUrl: './task.css',
+})
+export class Task {
+  @Input() task!: ITask;
+  isDragging: boolean = false;
+  constructor(private stateSvc: State) {
+  }
+
+  removeTask() {
+    this.stateSvc.removeTask(this.task);
+  }
+  onCompleted() {
+    this.task.isCompleted = !this.task.isCompleted;
+    this.stateSvc.completeTask(this.task);
+  }
+
+  dragEndHandler($event: DragEvent) {
+    this.isDragging = false;
+  }
+
+  dragHandler($event: DragEvent) {
+  }
+
+  dragStartHandler($event: DragEvent) {
+    this.isDragging = true;
+    $event.dataTransfer?.setData(
+      'task',
+      JSON.stringify({
+        task: this.task,
+        origin: this.task.columnName
+      })
+    );
+  }
+}

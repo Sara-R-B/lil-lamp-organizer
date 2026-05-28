@@ -1,0 +1,79 @@
+.container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.task:hover {
+  background-color: var(--light);
+}
+
+.task:hover p {
+  font-size: 24px;
+}
+
+.task:hover .complete {
+  opacity: 1;
+}
+
+p {
+  font-size: 20px;
+  color: var(--text);
+  margin: 0;
+  margin-left: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.complete {
+  opacity: 0;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+button.complete {
+  background-color: var(--dark);
+  color: var(--title);
+  border: 2px solid var(--title);
+  min-width: 35px;
+  width: auto;
+  height: 35px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.task.completed p {
+  text-decoration: line-through;
+  font-style: italic;
+}
+
+.task.completed {
+  background-color: var(--pomodoro);
+}
+
+.task.dragging {
+  opacity: 0;
+}
+
+.taskInfo {
+ display: none;
+}
+
+.task:hover .taskInfo {
+  display: flex;
+}
+
+.task {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--form-bg);
+  border-radius: 15px;
+  padding: 10px;
+  height: fit-content;
+  margin-top: 10px;
+}

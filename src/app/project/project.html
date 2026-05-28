@@ -1,0 +1,13 @@
+<div class="container" [ngStyle]="{'background-color': project.color}">
+    <div class="project">
+        <button (click)="removeProject()"><i class="fa-solid fa-xmark"></i></button>
+        <button [class.isSelected]="project.isSelected" class="select" (click)="selectProject()">
+            <p>{{project.name}}</p>
+        </button>
+
+    </div>
+
+    @if (project.isSelected) {
+    <app-project-info [project]="this.project"></app-project-info>
+    }
+</div>

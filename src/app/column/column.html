@@ -1,0 +1,25 @@
+<div class="container" (dragover)="dragOverHandler($event)" (drop)="dropHandler($event)">
+    <div class="row-column">
+        <h1>{{column.name}}</h1>
+        @if (column.name !==defaultColumnName) {
+        <button (click)="removeColumn()"><i class="fa-solid fa-minus"></i></button>
+        }
+    </div>
+
+    <div>
+        @if(column.name === defaultColumnName) {
+        <form class="input" (ngSubmit)="addTask(taskName.value); taskName.value =''">
+            <div class="row">
+                <input type="text" placeholder="Add task name..." id="taskName" #taskName />
+                <button type="submit"><i class="fa-solid fa-plus"></i></button>
+            </div>
+        </form>
+        }
+    </div>
+
+    @for (task of column.tasks; track task.name) {
+    <div>
+        <app-task [task]="task"></app-task>
+    </div>
+    }
+</div>

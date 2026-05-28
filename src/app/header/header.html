@@ -1,0 +1,39 @@
+<div class="container">
+    <div class="dateContainer">
+        <div class="date">
+            <p>{{date}}</p>
+        </div>
+    </div>
+
+
+    <div class="title">
+        <i class="fa-solid fa-star" style="font-size: 50px;"></i>
+        <h1>Lil Lamp Study Helper</h1>
+        <i class="fa-solid fa-star" style="font-size: 50px;"></i>
+    </div>
+    <div class="timeAndColor">
+        <div class="clockContainer">
+
+            <div class="clock">
+                <p>{{time}}</p>
+            </div>
+        </div>
+        <div class="colorContainer">
+            @if(!showingColorOptions) {
+            <button (click)="onShowingColorOptions()">
+                <i class="fa-solid fa-palette"></i>
+            </button>
+            } @else {
+            <select (change)="setColorPalette(selectedValue.value)" #selectedValue>
+                <option value="" disabled selected hidden>Theme</option>
+                @for(palette of palettes; track palette) {
+                <option [ngValue]="palette">
+                    {{palette.toString()}}
+                </option>
+                }
+            </select>
+            }
+        </div>
+
+    </div>
+</div>
