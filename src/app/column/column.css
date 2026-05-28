@@ -6,11 +6,10 @@
     max-width: 300px;
     padding: 10px;
     border-radius: 15px;
-    min-height: 200px;
-    height: fit-content;
     margin-top: 10px;
+    height: calc(100vh - 10px);
+    max-height: calc(100vh - 10px);
 }
-
 
 h1 {
     font-weight: bold;
@@ -30,8 +29,8 @@ h1 {
 }
 
 
-.row-column > button {
-  margin-left: auto;
+.row-column>button {
+    margin-left: auto;
 }
 
 
@@ -48,5 +47,22 @@ p {
 
 form {
     border-radius: 15px;
-    width: auto;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+input[type="text"] {
+    width: 100%;
+}
+
+.tasks {
+    flex: 1;
+    overflow-x: auto;
+    max-height: 100%;
+    padding-right: 4px;
 }

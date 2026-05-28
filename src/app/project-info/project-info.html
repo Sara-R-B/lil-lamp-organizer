@@ -8,11 +8,11 @@
     }
     @if (!onChangeConfig) {
     <button class="reset" (click)="changeConfiguration()">
-        <i class="fa-solid fa-gear" ></i>
+        <i class="fa-solid fa-gear"></i>
     </button>
     } @else {
     <button class="reset" (click)="onReset()">
-        <i class="fa-solid fa-rotate-right" ></i>
+        <i class="fa-solid fa-rotate-right"></i>
     </button>
     <button class="reset" (click)="onSubmit()">
         <i class="fa-solid fa-check"></i>
@@ -25,7 +25,7 @@
     <div class="row">
         @if (onChangeConfig) {
         <button class="remove" (click)="removeCreationDate()">
-            <i class="fa-solid fa-minus" ></i>
+            <i class="fa-solid fa-minus"></i>
         </button>
         <p>Creation date</p>
         } @else {
@@ -42,17 +42,17 @@
     <div class="row">
         @if (onChangeConfig) {
         <button class="remove" (click)="removeDueDate()">
-            <i class="fa-solid fa-minus" ></i>
+            <i class="fa-solid fa-minus"></i>
         </button>
         <p>Due Date</p>
         <button class="reset" (click)="project.dueDate = undefined" [disabled]="!project.dueDate">
-            <i class="fa-solid fa-rotate-right" ></i>
+            <i class="fa-solid fa-rotate-right"></i>
         </button>
         } @else {
         @if (project.dueDate) {
         <label>Due date:</label>
         <div>
-            <p>{{ project.dueDate }}</p>
+            <p>{{ project.dueDate |date: 'dd/MM/yyyy' }}</p>
         </div>
         } @else {
         <label for="dueDate">Due date: </label>
@@ -67,11 +67,11 @@
     <div class="row">
         @if (onChangeConfig) {
         <button class="remove" (click)="removeAssignee()">
-            <i class="fa-solid fa-minus" ></i>
+            <i class="fa-solid fa-minus"></i>
         </button>
         <p>Assignee</p>
         <button class="reset" (click)="project.assignee = undefined" [disabled]="!project.assignee">
-            <i class="fa-solid fa-rotate-right" ></i>
+            <i class="fa-solid fa-rotate-right"></i>
         </button>
         } @else {
         @if(project.assignee){
@@ -96,7 +96,7 @@
         </button>
         <p>Status</p>
         <button class="reset" (click)="project.status = undefined" [disabled]="!project.status">
-            <i class="fa-solid fa-rotate-right" ></i>
+            <i class="fa-solid fa-rotate-right"></i>
         </button>
         } @else {
         @if(project.status) {

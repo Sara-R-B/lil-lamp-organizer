@@ -2,10 +2,11 @@ import { Component, Input } from '@angular/core';
 import { ITask } from '../models/task.model';
 import { State } from '../services/state';
 import { TaskInfo } from '../task-info/task-info';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-task',
-  imports: [TaskInfo],
+  imports: [TaskInfo, CommonModule],
   templateUrl: './task.html',
   styleUrl: './task.css',
 })

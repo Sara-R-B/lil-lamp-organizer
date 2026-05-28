@@ -17,9 +17,9 @@
         }
     </div>
 
-    @for (task of column.tasks; track task.name) {
-    <div>
+    <div class="tasks">
+        @for (task of column.tasks; track task.name) {
         <app-task [task]="task"></app-task>
+        }
     </div>
-    }
 </div>

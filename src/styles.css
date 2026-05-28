@@ -1,14 +1,14 @@
-
 body {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     background-color: var(--primary);
-}
 
+    height: 100vh;
+}
 
 html {
     overflow-x: hidden;
+    overflow-y: hidden;
 }
-
 
 .row {
     gap: 10px;
@@ -16,7 +16,6 @@ html {
     flex-direction: row;
     align-items: center;
 }
-
 
 button {
     background-color: var(--dark);
@@ -36,12 +35,10 @@ button {
     justify-content: center;
 }
 
-
 button:hover {
     background: var(--bttn-action);
     border: 4px solid var(--title);
 }
-
 
 button:disabled {
     background: var(--dark);
@@ -78,7 +75,7 @@ input[type="date"] {
     border: 2px solid var(--title);
     color: var(--text);
     background-color: var(--input-bg);
-    
+
 }
 
 input[type="date"]:focus {
@@ -86,7 +83,7 @@ input[type="date"]:focus {
     border-color: var(--dark);
 }
 
-input[type="text"]{
+input[type="text"] {
     height: 30px;
     font-size: large;
     border-radius: 15px;
@@ -108,7 +105,7 @@ select {
     width: 110px;
     font-size: large;
     border: 2px solid var(--title);
-    color:var(--text);
+    color: var(--text);
     background-color: var(--input-bg);
     margin-left: 10px;
     align-self: center;
@@ -142,10 +139,10 @@ select:focus {
     background: var(--dark);
     border-radius: 10px;
     border: 2px solid var(--title);
+
 }
 
 
 ::-webkit-scrollbar-thumb:hover {
     cursor: pointer;
 }
-

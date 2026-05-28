@@ -3,29 +3,52 @@ import { ITask } from '../models/task.model';
 import { Priority, Status } from '../enums';
 import { FormsModule } from '@angular/forms';
 import { Validator } from '../services/validator';
+import { State } from '../services/state';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-task-info',
-  imports: [FormsModule],
+  imports: [FormsModule, CommonModule],
   templateUrl: './task-info.html',
   styleUrl: './task-info.css',
 })
 export class TaskInfo {
+
   @Input() task!: ITask;
 
   onChangeConfig: boolean = false;
+  onColorChange: boolean = false;
 
   statusList: string[] = Object.values(Status).filter(s => typeof s === 'string');
   priorityList: string[] = Object.values(Priority).filter(p => typeof p === 'string');
 
-  constructor(private validatorSvc: Validator) {
+  constructor(private validatorSvc: Validator, private stateSvc: State) {
 
+  }
+
+  onChangingColor() {
+    this.onColorChange = !this.onColorChange;
+    this.saveConfiguration();
+  }
+
+  changeConfiguration() {
+    this.onChangeConfig = !this.onChangeConfig;
+  }
+
+  onSubmit() {
+    this.changeConfiguration();
+    this.saveConfiguration()
+  }
+
+  onReset() {
+    this.task.color = 'var(--form-bg)';
+    this.onSubmit();
   }
 
   assignPerson(person: string) {
     if (this.validatorSvc.validateName(person)) {
       this.task.assignee = person;
-      // this.saveConfiguration();
+      this.saveConfiguration();
     }
   }
 
@@ -36,22 +59,26 @@ export class TaskInfo {
 
   setDueDate(dueDate: string) {
     this.task.dueDate = dueDate;
-    //this.saveConfiguration();
+    this.saveConfiguration();
   }
 
-  removeDueDate() {
-    this.task.showDueDate = false;
+  showHideDueDate() {
+    this.task.showDueDate = !this.task.showDueDate;
   }
 
-  removeAssignee() {
-    this.task.showAssignee = false;
+  showHideAssignee() {
+    this.task.showAssignee = !this.task.showAssignee;
   }
 
-  removeStatus() {
-    this.task.showStatus = false;
+  showHideStatus() {
+    this.task.showStatus = !this.task.showStatus;
   }
 
-  removePriority() {
-    this.task.showPriority = false;
+  showHidePriority() {
+    this.task.showPriority = !this.task.showPriority;
+  }
+
+  saveConfiguration() {
+    this.stateSvc.updateTask(this.task);
   }
 }

@@ -1,0 +1,47 @@
+h1 {
+    border-bottom: 2px solid var(--title);
+    padding-bottom: 10px;
+    color: var(--text);
+    text-align: center;
+    margin: 10px;
+    margin-left: 0px;
+}
+
+.content {
+    overflow-x: auto;
+    max-height: 650px;
+    padding-right: 10px;
+}
+
+form {
+    background-color: var(--form-bg);
+    border-radius: 15px;
+    padding: 10px;
+    margin-right: 10px;
+}
+
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.text {
+    display: flex;
+    margin-left: auto;
+}
+
+.plus-bttn {
+    margin-right: auto;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+input[type="text"] {
+    width: 100%;
+}

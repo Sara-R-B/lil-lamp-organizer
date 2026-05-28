@@ -33,6 +33,7 @@ export class ProjectInfo {
   changeConfiguration() {
     this.onChangeConfig = !this.onChangeConfig;
   }
+  
   onSubmit() {
     this.changeConfiguration();
     this.saveConfiguration()
@@ -49,7 +50,6 @@ export class ProjectInfo {
   setDueDate(dueDate: string) {
     this.project.dueDate = dueDate;
     this.saveConfiguration();
-
   }
 
   assignPerson(person: string) {

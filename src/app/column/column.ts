@@ -3,6 +3,7 @@ import { State } from '../services/state';
 import { IColumn } from '../models/column.model';
 import { Task } from "../task/task";
 import { FormsModule } from '@angular/forms';
+import { ITask } from '../models/task.model';
 
 @Component({
   selector: 'app-column',
@@ -25,7 +26,7 @@ export class Column {
     if (!data) return;
 
     const task = JSON.parse(data).task;
-     this.stateSvc.moveTask(task, this.column.name);
+    this.stateSvc.moveTask(task, this.column.name);
   }
 
   dragOverHandler($event: DragEvent) {
@@ -34,7 +35,25 @@ export class Column {
   }
 
   addTask(taskName: string) {
-    this.stateSvc.addTask(this.column.name,crypto.randomUUID(), taskName, false);
+    const newTask: ITask = {
+      id: crypto.randomUUID(),
+      name: taskName,
+      columnName: this.column.name,
+      isCompleted: false,
+      color: 'var(--form-bg)',
+
+      dueDate: undefined,
+      assignee: undefined,
+      status: undefined,
+      priority: undefined,
+
+      showCreationDate: true,
+      showDueDate: true,
+      showAssignee: true,
+      showStatus: true,
+      showPriority: true
+    }
+    this.stateSvc.addTask(this.column.name, newTask);
   }
 
   removeColumn() {

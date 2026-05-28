@@ -65,7 +65,7 @@ button.complete {
 }
 
 .task:hover .taskInfo {
-  display: flex;
+  display: revert;
 }
 
 .task {

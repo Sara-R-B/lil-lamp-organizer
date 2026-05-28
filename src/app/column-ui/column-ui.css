@@ -2,7 +2,6 @@
     flex-direction: row;
     background-color: var(--form-bg);
     border-radius: 15px;
-    height: fit-content;
     margin-left: 10px;
     padding: 10px;
 }
@@ -23,7 +22,7 @@ label {
 form {
     background-color: var(--primary);
     border-radius: 15px;
-    width: fit-content;
+    width: 300px;
     padding: 10px;
 }
 
@@ -34,4 +33,15 @@ ul {
     padding: 0px;
     margin: 0px;
     align-items: flex-start;
+}
+
+form .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+input[type="text"]{
+    width: 100%;
 }

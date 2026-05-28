@@ -13,6 +13,7 @@ import { Priority, Status, Theme } from '../enums';
   providedIn: 'root',
 })
 export class State {
+
   private projectsObj = new BehaviorSubject<IProject[]>([]);
   private selectedObj = new BehaviorSubject<IProject | null>(null);
   private themeObj = new BehaviorSubject<Theme>(Theme.DreamyViolet);
@@ -89,16 +90,17 @@ export class State {
 
     const updatedProjects = this.projectsObj.value.map(p => {
       if (p.name !== project.name) return { ...p, isSelected: false };
-      return { ...p, isSelected: !p.isSelected }
+
+      const updatedProject: IProject = { ...p, isSelected: !p.isSelected };
+      if (this.selectedObj.value?.name === project.name) {
+        this.selectedObj.next(null);
+      } else
+        this.selectedObj.next(updatedProject);
+      return updatedProject;
     });
 
     this.projectsObj.next(updatedProjects);
     this.storageSvc.saveProjects(updatedProjects);
-
-    if (this.selectedObj.value?.name === project.name) {
-      this.selectedObj.next(null);
-    } else
-      this.selectedObj.next(project);
   }
 
   updateProject(project: IProject) {
@@ -167,13 +169,14 @@ export class State {
   //#endregion Columns
 
   //#region Tasks
-  addTask(columnName: string, id: string, taskName: string, isCompleted: boolean) {
+  addTask(columnName: string, task:ITask) {
+
     if (!this.selectedObj.value) return;
 
     const column = this.selectedObj.value.columns.find(c => c.name === columnName);
     if (!column) return;
 
-    if (taskName.trim() === '' && this.selectedObj.value.columns.some(c => c.tasks.some(t => t.name === taskName))) return;
+    if (task.name.trim() === '' && this.selectedObj.value.columns.some(c => c.tasks.some(t => t.name === task.name))) return;
 
     const updatedProject: IProject = {
       ...this.selectedObj.value,
@@ -185,29 +188,15 @@ export class State {
           tasks: [
             ...c.tasks,
             {
-              id: id,
-              name: taskName,
-              columnName,
-              isCompleted: isCompleted,
-              color: '',
-
-              dueDate: undefined,
-              assignee: undefined,
-              status: undefined,
-              priority: undefined,
-
-              showCreationDate: true,
-              showDueDate: true,
-              showAssignee: true,
-              showStatus: true,
-              showPriority: true
+              ...task,
+              columnName:columnName
             }
           ]
         };
       })
     };
 
-    console.log(updatedProject);
+
     this.selectedObj.next(updatedProject);
     const projects = this.projectsObj.value ?? [];
 
@@ -237,14 +226,17 @@ export class State {
         columns: updatedColumns
       };
     });
-
     this.projectsObj.next(updatedProjects);
     this.storageSvc.saveProjects(updatedProjects);
   }
 
   moveTask(task: ITask, toColumnName: string) {
+    console.log("Antes de mover la tarea: " + task.columnName);
     this.removeTask(task);
-    this.addTask(toColumnName, task.id, task.name, task.isCompleted);
+
+    this.addTask(toColumnName, task);
+    console.log("Después de mover la tarea: " + task.columnName);
+
   }
 
   completeTask(task: ITask) {
@@ -257,7 +249,6 @@ export class State {
         return {
           ...c,
           tasks: c.tasks.map(t => {
-            console.log(t.name + "+" + t.isCompleted);
             if (t.id !== task.id) return t;
             return {
               ...t,
@@ -272,7 +263,33 @@ export class State {
         columns: updatedColumns
       };
       this.selectedObj.next(updatedProject);
-      return updatedProject
+      return updatedProject;
+    });
+    this.projectsObj.next(updatedProjects);
+    this.storageSvc.saveProjects(updatedProjects);
+  }
+
+  updateTask(task: ITask) {
+    const updatedProjects = this.projectsObj.value.map(p => {
+      if (p.name !== this.selectedValue?.name) return p;
+
+      const updatedColumn = this.selectedValue.columns.map(c => {
+        if (c.name !== task.columnName) return c;
+        return {
+          ...c,
+          tasks: c.tasks.map(t => {
+            if (t.id !== task.id) return t;
+            return task;
+          })
+        }
+      });
+      const updateProject: IProject = {
+        ...p,
+        columns: updatedColumn
+      }
+
+      this.selectedObj.next(updateProject);
+      return updateProject;
     });
     this.projectsObj.next(updatedProjects);
     this.storageSvc.saveProjects(updatedProjects);

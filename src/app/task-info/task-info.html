@@ -1,113 +1,184 @@
-<div>
-    @if (task.showDueDate) {
-    <div class="row">
-        @if (onChangeConfig) {
-        <button class="remove" (click)="removeDueDate()">
-            <i class="fa-solid fa-minus"></i>
+<div class="column">
+    <div class="taskConfig">
+        @if (!onColorChange) {
+        <button class="reset" (click)="onChangingColor()">
+            <i class="fa-solid fa-palette"></i>
         </button>
-        <p>Due Date</p>
-        <button class="reset" (click)="task.dueDate = undefined" [disabled]="!task.dueDate">
+        } @else {
+        <input type="color" [(ngModel)]="task.color" (change)="onChangingColor()">
+        }
+        @if (!onChangeConfig) {
+        <button class="reset" (click)="changeConfiguration()">
+            <i class="fa-solid fa-gear"></i>
+        </button>
+        } @else {
+        @if (task.color !== 'var(--form-bg)') {
+        <button class="reset" (click)="onReset()">
             <i class="fa-solid fa-rotate-right"></i>
         </button>
-        } @else {
-        @if (task.dueDate) {
-        <label>Due date:</label>
-        <div>
-            <p>{{ task.dueDate }}</p>
-        </div>
-        } @else {
-        <label for="taskDueDate">Due date: </label>
-        <input id="taskDueDate" type="date" [min]="getToday()" #dueDate (input)="setDueDate(dueDate.value)">
         }
+        <button class="reset" (click)="onSubmit()">
+            <i class="fa-solid fa-check"></i>
+        </button>
         }
     </div>
-    }
 
-    @if (task.showAssignee) {
-    <div class="row">
-        @if (onChangeConfig) {
-        <button class="remove" (click)="removeAssignee()">
-            <i class="fa-solid fa-minus"></i>
-        </button>
-        <p>Assignee</p>
-        <button class="reset" (click)="task.assignee = undefined" [disabled]="!task.assignee">
-            <i class="fa-solid fa-rotate-right"></i>
-        </button>
-        } @else {
-        @if(task.assignee){
-        <label>Assignee:</label>
-        <div>
-            <p> {{task.assignee}}</p>
-        </div>
-        } @else {
-        <label class="infoText" for="taskAssignee">Assign:</label>
-        <input type="text" id="taskAssignee" #name placeholder="Name..." minlength="4" maxlength="8"
-            (change)="assignPerson(name.value)" />
-        }
-        }
-    </div>
-    }
+    <div class="taskInfo">
 
-    @if(task.showStatus){
-    <div class="row">
-        @if (onChangeConfig) {
-        <button class="remove" (click)="removeStatus()">
-            <i class="fa-solid fa-minus"></i>
-        </button>
-        <p>Status</p>
-        <button class="reset" (click)="task.status = undefined" [disabled]="!task.status">
-            <i class="fa-solid fa-rotate-right"></i>
-        </button>
-        } @else {
-        @if(task.status) {
-        <label>Status:</label>
-        <div>
-            <p>{{task.status.toString()}}</p>
-        </div>
-        } @else {
-        <label for="taskStatus">Status: </label>
-        <select id="taskStatus" [(ngModel)]="task.status">
-            <option value="" disabled selected hidden>Status</option>
-            @for(status of statusList; track status) {
-            <option [ngValue]="status">
-                {{status.toString()}}
-            </option>
+        <!-- <p>Due Date Region</p> -->
+
+        <div class="row">
+            @if (onChangeConfig) {
+            @if(task.showDueDate) {
+            <button class="remove" (click)="showHideDueDate()">
+                <i class="fa-solid fa-minus"></i>
+            </button>
+            <p>Due Date</p>
+            @if(task.dueDate) {
+            <button class="reset" (click)="task.dueDate = undefined">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
             }
-        </select>
-        }
-        }
-    </div>
-    }
-
-    @if(task.showPriority){
-    <div class="row">
-        @if (onChangeConfig) {
-        <button class="remove" (click)="removePriority()">
-            <i class="fa-solid fa-minus"></i>
-        </button>
-        <p>Priority</p>
-        <button class="reset" (click)="task.priority = undefined" [disabled]="!task.priority">
-            <i class="fa-solid fa-rotate-right"></i>
-        </button>
-        } @else {
-        @if(task.priority) {
-
-        <label>Priority:</label>
-        <div>
-            <p>{{task.priority.toString()}}</p>
-        </div>
-        } @else {
-        <label for="taskPriority">Priority: </label>
-        <select id="taskPriority" [(ngModel)]="task.priority">
-            <option value="" disabled selected hidden>Priority</option>
-            @for(priority of priorityList; track priority) {
-            <option [ngValue]="priority">
-                {{priority.toString()}}
-            </option>
+            } @else {
+            <button class="remove" (click)="showHideDueDate()">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+            <p class="disabled">Due Date</p>
             }
-        </select>
-        }
-        }
+
+            } @else if (task.showDueDate) {
+            @if(task.dueDate) {
+            <label>Due date:</label>
+            <div>
+                <p>{{ task.dueDate | date: 'dd/MM/yyyy' }}</p>
+            </div>
+            } @else {
+            <label for="taskDueDate">Due date: </label>
+            <input id="taskDueDate" type="date" [min]="getToday()" #dueDate (input)="setDueDate(dueDate.value)">
+            }
+            }
+        </div>
+
+        <!-- <p>Assignee Region</p> -->
+
+        <div class="row">
+            @if (onChangeConfig) {
+            @if(task.showAssignee) {
+            <button class="remove" (click)="showHideAssignee(); task.assignee = undefined">
+                <i class="fa-solid fa-minus"></i>
+            </button>
+            <p>Assignee</p>
+
+            @if (task.assignee) {
+            <button class="reset" (click)="task.assignee = undefined">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
+            }
+            } @else {
+            <button class="remove" (click)="showHideAssignee()">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+            <p class="disabled">Assignee</p>
+            }
+
+            } @else if (task.showAssignee) {
+            @if(task.assignee) {
+            <label>Assignee:</label>
+            <div>
+                <p>{{ task.assignee }}</p>
+            </div>
+            } @else {
+            <label class="infoText" for="taskAssignee">Assign:</label>
+            <input type="text" id="taskAssignee" #name placeholder="Name..." minlength="4" maxlength="8"
+                (change)="assignPerson(name.value)" />
+            }
+            }
+        </div>
+
+        <!-- <p>Status Region</p> -->
+
+        <div class="row">
+            @if (onChangeConfig) {
+            @if(task.showStatus) {
+            <button class="remove" (click)="showHideStatus(); task.status = undefined;">
+                <i class="fa-solid fa-minus"></i>
+            </button>
+            <p>Status</p>
+
+            @if (task.status) {
+            <button class="reset" (click)="task.status = undefined">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
+            }
+            } @else {
+            <button class="remove" (click)="showHideStatus()">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+            <p class="disabled">Status</p>
+            }
+
+            } @else if (task.showStatus) {
+            @if(task.status) {
+            <label>Status:</label>
+            <div>
+                <p>{{ task.status }}</p>
+            </div>
+            } @else {
+            <label for="taskStatus">Status: </label>
+            <select id="taskStatus" [(ngModel)]="task.status" (change)="saveConfiguration()">
+                <option value="" disabled selected hidden>Status</option>
+                @for(status of statusList; track status) {
+                <option [ngValue]="status">
+                    {{status.toString()}}
+                </option>
+                }
+            </select>
+            }
+            }
+        </div>
+
+        <!-- <p>Priority Region</p> -->
+
+        <div class="row">
+            @if (onChangeConfig) {
+            @if(task.showPriority) {
+            <button class="remove" (click)="showHidePriority(); task.priority = undefined;">
+                <i class="fa-solid fa-minus"></i>
+            </button>
+            <p>Priority</p>
+
+            @if (task.priority) {
+            <button class="reset" (click)="task.priority = undefined">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
+            }
+            } @else {
+            <button class="remove" (click)="showHidePriority()">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+            <p class="disabled">Priority</p>
+            }
+
+            } @else if (task.showPriority) {
+            @if(task.priority) {
+            <label>Priority:</label>
+            <div>
+                <p>{{ task.priority }}</p>
+            </div>
+            } @else {
+            <label for="taskPriority">Priority: </label>
+            <select id="taskPriority" [(ngModel)]="task.priority" (change)="saveConfiguration()">
+                <option value="" disabled selected hidden>Priority</option>
+                @for(priority of priorityList; track priority) {
+                <option [ngValue]="priority">
+                    {{priority.toString()}}
+                </option>
+                }
+            </select>
+            }
+            }
+        </div>
+
     </div>
-    }
+
 </div>
