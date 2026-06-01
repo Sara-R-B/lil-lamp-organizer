@@ -1,16 +1,18 @@
-<form class="input" (ngSubmit)="addProject(projectName.value); projectName.value= ''">
-    <label for="projectName">Add new project</label>
-    <div class="row">
-        <input type="text" placeholder="Project name..." id="projectName" #projectName />
-        <button type="submit"><i class="fa-solid fa-plus"></i></button>
-    </div>
-</form>
-<h1>Your projects</h1>
+<div class="container">
+    <form class="input" (ngSubmit)="addProject(projectName.value); projectName.value= ''">
+        <label for="projectName">Add new project</label>
+        <div class="row">
+            <input type="text" placeholder="Project name..." id="projectName" #projectName />
+            <button type="submit"><i class="fa-solid fa-plus"></i></button>
+        </div>
+    </form>
+    <h1>Your projects</h1>
 
-<ul class="content">
-    @for (project of (projects$ | async) ?? []; track project.name) {
-    <li>
-        <app-project [project]="project"></app-project>
-    </li>
-    }
-</ul>
+    <ul>
+        @for (project of (projects$ | async) ?? []; track project.name) {
+        <li>
+            <app-project [project]="project"></app-project>
+        </li>
+        }
+    </ul>
+</div>

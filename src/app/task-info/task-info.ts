@@ -13,7 +13,6 @@ import { CommonModule } from '@angular/common';
   styleUrl: './task-info.css',
 })
 export class TaskInfo {
-
   @Input() task!: ITask;
 
   onChangeConfig: boolean = false;
@@ -62,8 +61,17 @@ export class TaskInfo {
     this.saveConfiguration();
   }
 
+  setDueTime(dueTime: string) {
+    this.task.dueTime = dueTime;
+    this.saveConfiguration();
+  }
+
   showHideDueDate() {
     this.task.showDueDate = !this.task.showDueDate;
+  }
+
+  showHideDueTime() {
+    this.task.showDueTime = !this.task.showDueTime;
   }
 
   showHideAssignee() {

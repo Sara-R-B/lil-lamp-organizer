@@ -10,7 +10,7 @@
         @if(column.name === defaultColumnName) {
         <form class="input" (ngSubmit)="addTask(taskName.value); taskName.value =''">
             <div class="row">
-                <input type="text" placeholder="Add task name..." id="taskName" #taskName />
+                <input type="text" placeholder="Add task name..." #taskName />
                 <button type="submit"><i class="fa-solid fa-plus"></i></button>
             </div>
         </form>
@@ -18,7 +18,7 @@
     </div>
 
     <div class="tasks">
-        @for (task of column.tasks; track task.name) {
+        @for (task of column.tasks; track task.id) {
         <app-task [task]="task"></app-task>
         }
     </div>

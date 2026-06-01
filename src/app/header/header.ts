@@ -1,7 +1,6 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { DateFormatter } from '../services/date-formatter';
-import { delay, Observable, timer } from 'rxjs';
-import { Color } from '../services/color';
+import { Observable, timer } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { State } from '../services/state';
@@ -23,7 +22,7 @@ export class Header implements OnInit, OnDestroy {
   palettes: string[] = Object.values(Theme).filter(p => typeof p === 'string');
 
   interval: any;
-  constructor( private formatter: DateFormatter,
+  constructor(private formatter: DateFormatter,
     private changeDetectorSvc: ChangeDetectorRef, private stateSvc: State) {
     this.theme$ = this.stateSvc.theme$;
   }
@@ -62,5 +61,8 @@ export class Header implements OnInit, OnDestroy {
   onShowingColorOptions() {
     this.showingColorOptions = !this.showingColorOptions;
   }
-}
 
+  closeApp() {
+    window.electronAPI.closeApp();
+  }
+}

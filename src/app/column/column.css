@@ -1,5 +1,4 @@
 .container {
-    display: flex;
     flex-direction: column;
     background-color: var(--primary);
     width: 300px;
@@ -7,8 +6,8 @@
     padding: 10px;
     border-radius: 15px;
     margin-top: 10px;
-    height: calc(100vh - 10px);
-    max-height: calc(100vh - 10px);
+    margin-right: 10px;
+    height: 100%;
 }
 
 h1 {
@@ -27,7 +26,6 @@ h1 {
     margin-bottom: 10px;
     border-bottom: 2px solid var(--title);
 }
-
 
 .row-column>button {
     margin-left: auto;

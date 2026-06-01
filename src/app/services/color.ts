@@ -17,16 +17,34 @@ export class Color {
           'wheat', 'hsl(180, 62%, 43%)', 'white', 'hsl(174, 72%, 89%)', 'hsl(174, 100%, 95%)');
         break;
       case Theme.Fall:
-        this.setColorPalette('hsl(36, 62%, 15%)', 'hsl(24, 76%, 32%)', 'hsl(39, 65%, 62%)', 'hsl(117, 41%, 19%)',
-          'hsl(112, 74%, 10%)', 'rgb(216, 131, 56)', 'hsl(0, 43%, 22%)', 'hsl(53, 73%, 29%)', 'hsl(128, 82%, 9%)', 'hsl(42, 84%, 65%)');
+        this.setColorPalette(
+          '#3e2f23',
+          '#84592b',
+          '#f4e7d3',
+          '#8a7a55',
+          '#535432',
+          '#e8d1a7',
+          'hsl(0, 43%, 22%)',
+          'hsl(53, 73%, 29%)',
+          '#743014',
+          '#bfa76f');
         break;
       case Theme.DarkPurple:
         this.setColorPalette('hsl(244, 81%, 32%)', 'hsl(244, 54%, 48%)', 'hsl(54, 42%, 81%)', 'hsl(250, 39%, 52%)',
           'hsl(250, 45%, 39%)', '#dfb38d', 'hsl(276, 56%, 30%)', 'hsl(275, 56%, 66%)', 'hsl(253, 86%, 57%)', 'hsl(257, 73%, 38%)');
         break;
       case Theme.BlackWhite:
-        this.setColorPalette('hsl(0, 0%, 11%)', 'hsl(0, 0%, 21%)', 'hsl(0, 0%, 87%)', 'hsl(0, 0%, 33%)', 'hsl(0, 0%, 17%)',
-          '#dcdcdc', 'hsl(0, 0%, 45%)', 'hsl(0, 0%, 8%)', 'hsl(0, 0%, 43%)', 'hsl(0, 0%, 62%)');
+        this.setColorPalette(
+          '#211e25',
+          '#40445a',
+          'hsl(0, 0%, 87%)',
+          '#6e6b7a',
+          '#46404d',
+          '#d6d0cc',
+          '#898fb2',
+          'hsl(0, 0%, 8%)',
+          '#593e3a',
+          '#745752');
         break;
 
       case Theme.DarkTechno:
@@ -34,8 +52,43 @@ export class Color {
           '#e0deac', '#348fda', '#011f37', '#000000', '#348fda');
         break;
       case Theme.Bloody:
-        this.setColorPalette('hsl(0, 0%, 11%)', 'hsl(0, 71%, 23%)', 'hsl(0, 0%, 87%)', 'hsl(0, 94%, 13%)', 'hsl(0, 73%, 10%)',
-          '#e7d8c2', 'hsl(0, 100%, 44%)', 'hsl(0, 0%, 23%)', 'hsl(0, 35%, 51%)', 'hsl(0, 0%, 44%)');
+        this.setColorPalette(
+          'rgb(22,15,12)',
+          '#301415',
+          '#c4c1b8',
+          '#551f22',
+          'hsl(0, 73%, 10%)',
+          '#e7d8c2',
+          'rgb(192, 150, 99)',
+          'hsl(0, 100%, 4%)',
+          'hsl(0, 10%, 38%)',
+          'hsl(0, 10%, 63%)');
+        break;
+      case Theme.Royal:
+        this.setColorPalette(
+          '#280641',
+          '#140d23',
+          '#9f780c',
+          '#1a012c',
+          '#0a0011',
+          '#cfc2e7',
+          '#402841',
+          'hsl(280, 24%, 70%)',
+          '#301939',
+          '#584511');
+        break;
+      case Theme.NightSky:
+        this.setColorPalette(
+          '#00031c',
+          '#051845',
+          '#e8d1b6',
+          '#15305f',
+          '#0a0011',
+          '#cfc2e7',
+          '#244f80',
+          '#9ecee0',
+          '#254fb1',
+          '#08318f');
         break;
       default:
         this.setColorPalette('#b1b0ee', '#9f99f6', '#311403', '#4b30c2', '#3117a4',

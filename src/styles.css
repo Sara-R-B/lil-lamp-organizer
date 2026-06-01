@@ -1,13 +1,10 @@
-body {
+body,
+html {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     background-color: var(--primary);
-
-    height: 100vh;
-}
-
-html {
-    overflow-x: hidden;
-    overflow-y: hidden;
+    overflow: hidden;
+    margin: 0;
+    height: 100%;
 }
 
 .row {
@@ -69,14 +66,32 @@ input[type="color"]::-webkit-color-swatch {
 input[type="date"] {
     appearance: none;
     height: 30px;
-    width: 120px;
     font-size: large;
     border-radius: 15px;
     border: 2px solid var(--title);
-    color: var(--text);
+    color: var(--bttn-action);
     background-color: var(--input-bg);
-
+    min-width: 120px;
+    width: fit-content;
 }
+
+input[type="time"] {
+    appearance: none;
+    height: 30px;
+    font-size: large;
+    border-radius: 15px;
+    border: 2px solid var(--title);
+    color: var(--bttn-action);
+    background-color: var(--input-bg);
+    min-width: 120px;
+    width: fit-content;
+}
+
+input[type="time"]:focus {
+    outline: none;
+    border-color: var(--dark);
+}
+
 
 input[type="date"]:focus {
     outline: none;
@@ -88,7 +103,7 @@ input[type="text"] {
     font-size: large;
     border-radius: 15px;
     border: 2px solid var(--title);
-    color: var(--text);
+    color: var(--bttn-action);
     background-color: var(--input-bg);
 }
 
@@ -97,15 +112,24 @@ input[type="text"]:focus {
     border-color: var(--dark);
 }
 
+input:disabled,
+select:disabled {
+    border-color: var(--dark);
+    background-color: var(--pomodoro);
+    color: var(--bttn-action);
+    cursor: default;
+}
+
 select {
     cursor: pointer;
     height: 30px;
     border-radius: 15px;
     outline: none;
-    width: 110px;
+    min-width: 50px;
+    width: fit-content;
     font-size: large;
     border: 2px solid var(--title);
-    color: var(--text);
+    color: var(--bttn-action);
     background-color: var(--input-bg);
     margin-left: 10px;
     align-self: center;
@@ -120,7 +144,6 @@ select:focus {
     font-style: italic;
     color: var(--bttn-action);
 }
-
 
 ::-webkit-scrollbar {
     width: 10px;

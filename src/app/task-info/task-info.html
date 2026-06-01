@@ -1,4 +1,7 @@
 <div class="column">
+
+    @if (!task.isCompleted) {
+
     <div class="taskConfig">
         @if (!onColorChange) {
         <button class="reset" (click)="onChangingColor()">
@@ -22,7 +25,7 @@
         </button>
         }
     </div>
-
+    }
     <div class="taskInfo">
 
         <!-- <p>Due Date Region</p> -->
@@ -54,7 +57,43 @@
             </div>
             } @else {
             <label for="taskDueDate">Due date: </label>
-            <input id="taskDueDate" type="date" [min]="getToday()" #dueDate (input)="setDueDate(dueDate.value)">
+            <input [disabled]="task.isCompleted" id="taskDueDate" type="date" [min]="getToday()" #dueDate
+                (input)="setDueDate(dueDate.value)">
+            }
+            }
+        </div>
+
+        <!-- <p>Due Time Region</p> -->
+
+        <div class="row">
+            @if (onChangeConfig) {
+            @if(task.showDueTime) {
+            <button class="remove" (click)="showHideDueTime()">
+                <i class="fa-solid fa-minus"></i>
+            </button>
+            <p>Due Time</p>
+            @if(task.dueTime) {
+            <button class="reset" (click)="task.dueTime = undefined">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
+            }
+            } @else {
+            <button class="remove" (click)="showHideDueTime()">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+            <p class="disabled">Due Time</p>
+            }
+
+            } @else if (task.showDueTime) {
+            @if(task.dueTime) {
+            <label>Due Time:</label>
+            <div>
+                <p>{{ task.dueTime }}</p>
+            </div>
+            } @else {
+            <label for="taskDueTime">Due Time: </label>
+            <input [disabled]="task.isCompleted" id="taskDueTime" type="time" #dueTime
+                (change)="setDueTime(dueTime.value)">
             }
             }
         </div>
@@ -89,8 +128,8 @@
             </div>
             } @else {
             <label class="infoText" for="taskAssignee">Assign:</label>
-            <input type="text" id="taskAssignee" #name placeholder="Name..." minlength="4" maxlength="8"
-                (change)="assignPerson(name.value)" />
+            <input [disabled]="task.isCompleted" type="text" id="taskAssignee" #name placeholder="Name..." minlength="4"
+                maxlength="8" (change)="assignPerson(name.value)" />
             }
             }
         </div>
@@ -125,7 +164,8 @@
             </div>
             } @else {
             <label for="taskStatus">Status: </label>
-            <select id="taskStatus" [(ngModel)]="task.status" (change)="saveConfiguration()">
+            <select [disabled]="task.isCompleted" id="taskStatus" [(ngModel)]="task.status"
+                (change)="saveConfiguration()">
                 <option value="" disabled selected hidden>Status</option>
                 @for(status of statusList; track status) {
                 <option [ngValue]="status">
@@ -167,7 +207,8 @@
             </div>
             } @else {
             <label for="taskPriority">Priority: </label>
-            <select id="taskPriority" [(ngModel)]="task.priority" (change)="saveConfiguration()">
+            <select [disabled]="task.isCompleted" id="taskPriority" [(ngModel)]="task.priority"
+                (change)="saveConfiguration()">
                 <option value="" disabled selected hidden>Priority</option>
                 @for(priority of priorityList; track priority) {
                 <option [ngValue]="priority">

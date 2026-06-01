@@ -31,7 +31,6 @@ export class Column {
 
   dragOverHandler($event: DragEvent) {
     $event.preventDefault();
-    console.log("Tarea pasando por " + this.column.name);
   }
 
   addTask(taskName: string) {
@@ -42,6 +41,7 @@ export class Column {
       isCompleted: false,
       color: 'var(--form-bg)',
 
+      dueTime: undefined,
       dueDate: undefined,
       assignee: undefined,
       status: undefined,
@@ -49,6 +49,7 @@ export class Column {
 
       showCreationDate: true,
       showDueDate: true,
+      showDueTime: true,
       showAssignee: true,
       showStatus: true,
       showPriority: true

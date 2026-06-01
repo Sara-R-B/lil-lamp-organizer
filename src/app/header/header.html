@@ -8,15 +8,11 @@
 
     <div class="title">
         <i class="fa-solid fa-star" style="font-size: 50px;"></i>
-        <i class="LilLampVectorial.svg" style="font-size: 50px;"></i>
-        <img src="LilLampVectorial.svg" style="font-size: 50px;">
-        <img src="Photo.svg" style="color: var(--title);">
         <h1>Lil Lamp Study Helper</h1>
         <i class="fa-solid fa-star" style="font-size: 50px;"></i>
     </div>
     <div class="timeAndColor">
         <div class="clockContainer">
-
             <div class="clock">
                 <p>{{time}}</p>
             </div>
@@ -36,6 +32,12 @@
                 }
             </select>
             }
+        </div>
+        <div class="quitContainer">
+            <button (click)="closeApp()">
+            <!-- <button> -->
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
 
     </div>

@@ -10,7 +10,9 @@ export enum Theme {
     DarkPurple = 'Dark Purple',
     Bloody = 'Bloody',
     BlackWhite = 'Black White',
-    DarkTechno = 'Dark Techno'
+    DarkTechno = 'Dark Techno',
+    Royal = "Royal",
+    NightSky = "Night Sky"
 }
 
 export enum Status {
@@ -25,5 +27,5 @@ export enum Priority {
     Medium = "Medium",
     High = "High",
     Urgent = "Urgent",
-    Critical = "Critical"
+    Critical = "Critical",
 }

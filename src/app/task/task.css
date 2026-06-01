@@ -4,10 +4,6 @@
   align-items: center;
 }
 
-.task:hover {
-  background-color: var(--light);
-}
-
 .task:hover p {
   font-size: 24px;
 }
@@ -15,6 +11,7 @@
 .task:hover .complete {
   opacity: 1;
 }
+
 
 p {
   font-size: 20px;
@@ -28,7 +25,6 @@ p {
 .complete {
   opacity: 0;
   margin-left: auto;
-  flex-shrink: 0;
 }
 
 button.complete {
@@ -52,9 +48,6 @@ button.complete {
   font-style: italic;
 }
 
-.task.completed {
-  background-color: var(--pomodoro);
-}
 
 .task.dragging {
   opacity: 0;

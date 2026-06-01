@@ -176,7 +176,7 @@ export class State {
     const column = this.selectedObj.value.columns.find(c => c.name === columnName);
     if (!column) return;
 
-    if (task.name.trim() === '' && this.selectedObj.value.columns.some(c => c.tasks.some(t => t.name === task.name))) return;
+    if (task.name.trim() === '' && this.selectedObj.value.columns.some(c => c.tasks.some(t => t.id === task.id))) return;
 
     const updatedProject: IProject = {
       ...this.selectedObj.value,

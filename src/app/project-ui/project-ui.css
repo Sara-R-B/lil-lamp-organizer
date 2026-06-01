@@ -7,10 +7,12 @@ h1 {
     margin-left: 0px;
 }
 
-.content {
-    overflow-x: auto;
-    max-height: 650px;
-    padding-right: 10px;
+.container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 100%;
+    max-height: 100%;
 }
 
 form {
@@ -21,9 +23,17 @@ form {
 }
 
 ul {
+    display: flex;
+    flex-direction: column;
     list-style-type: none;
+    gap: 10px;
     margin: 0;
     padding: 0;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 10px;
+    min-height: 0;
 }
 
 .text {

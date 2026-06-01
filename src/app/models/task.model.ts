@@ -8,12 +8,14 @@ export interface ITask {
     color: string;
 
     dueDate?: string;
+    dueTime?: string;
     assignee?: string;
     status?: Status;
     priority?: Priority;
 
     showCreationDate: boolean;
     showDueDate: boolean;
+    showDueTime: boolean;
     showAssignee: boolean;
     showStatus: boolean;
     showPriority: boolean;

@@ -5,9 +5,7 @@
     color: var(--title);
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 10px;
-    margin: -8px -8px 0px -8px;
-    padding: 0 8px 5px 8px;
+    padding: 10px;
     border-bottom: 2px solid var(--title);
 }
 
@@ -57,7 +55,7 @@ p {
     margin-left: 10px;
 }
 
-.colorContainer {
+.colorContainer, .quitContainer {
     border-left: 2px solid var(--title);
     margin-left: 10px;
     display: flex;
