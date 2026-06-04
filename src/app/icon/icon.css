@@ -1,0 +1,8 @@
+path{
+    fill:var(--title);
+}
+
+svg {
+    height: 100px;
+    width: 100px;
+}

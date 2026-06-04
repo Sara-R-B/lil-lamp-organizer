@@ -7,7 +7,7 @@ import { ITask } from '../models/task.model';
 import { Storage } from './storage';
 import { DateFormatter } from './date-formatter';
 import { Color } from './color';
-import { Priority, Status, Theme } from '../enums';
+import { Theme } from '../enums';
 
 @Injectable({
   providedIn: 'root',

@@ -5,11 +5,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { State } from '../services/state';
 import { Theme } from '../enums';
+import { Icon } from "../icon/icon";
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, Icon],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
