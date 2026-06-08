@@ -18,16 +18,17 @@ export class Color {
         break;
       case Theme.Fall:
         this.setColorPalette(
-          '#3e2f23',
-          '#84592b',
-          '#f4e7d3',
-          '#8a7a55',
-          '#535432',
-          '#e8d1a7',
-          'hsl(0, 43%, 22%)',
-          'hsl(53, 73%, 29%)',
-          '#743014',
-          '#bfa76f');
+          '#454a2c',
+          '#965c2d',
+          '#f6d4aa',
+          '#d0bb6f',
+          '#a79246',
+          '#1f311d',
+          '#bdc4a3',
+          '#3f2b20', 
+          '#6c452e',
+          '#a1933b'
+        )
         break;
       case Theme.DarkPurple:
         this.setColorPalette('hsl(244, 81%, 32%)', 'hsl(244, 54%, 48%)', 'hsl(54, 42%, 81%)', 'hsl(250, 39%, 52%)',
@@ -59,8 +60,8 @@ export class Color {
           '#551f22',
           'hsl(0, 73%, 10%)',
           '#e7d8c2',
-          'rgb(192, 150, 99)',
-          'hsl(0, 100%, 4%)',
+          'rgb(83, 60, 33)',
+          'hsl(0, 10%, 63%)',
           'hsl(0, 10%, 38%)',
           'hsl(0, 10%, 63%)');
         break;
