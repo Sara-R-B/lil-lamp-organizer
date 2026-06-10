@@ -17,7 +17,9 @@ html {
 button {
     background-color: var(--dark);
     color: var(--title);
-    border: 2px solid var(--title);
+    /* border: 2px solid var(--title); */
+    border: none;
+    outline: 2px solid var(--title);
     min-width: 50px;
     width: auto;
     height: 50px;
@@ -34,13 +36,17 @@ button {
 
 button:hover {
     background: var(--bttn-action);
-    border: 4px solid var(--title);
+    /* border: 4px solid var(--title); */
+    outline: 4px solid var(--title);
+    border: none;
 }
 
 button:disabled {
     background: var(--dark);
     color: var(--primary);
-    border: 2px solid var(--bttn-action);
+    /* border: 2px solid var(--bttn-action); */
+    outline: 2px solid var(--bttn-action);
+    border: none;
 }
 
 label {
@@ -168,4 +174,9 @@ select:focus {
 
 ::-webkit-scrollbar-thumb:hover {
     cursor: pointer;
+}
+
+h3{
+    margin: 0;
+    margin-bottom: 10px;
 }

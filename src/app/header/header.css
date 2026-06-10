@@ -55,7 +55,8 @@ p {
     margin-left: 10px;
 }
 
-.colorContainer, .quitContainer {
+.settingsContainer,
+.quitContainer {
     border-left: 2px solid var(--title);
     margin-left: 10px;
     display: flex;
@@ -69,4 +70,29 @@ p {
 button {
     margin-left: 10px;
     border-radius: 50%;
+}
+
+.settings {
+    position: absolute;
+    padding: 10px;
+    top: 100%;
+    right: 0;
+    min-width: 180px;
+    margin-top: 10px;
+    background: var(--dark);
+    border: 2px solid var(--title);
+    border-radius: 8px;
+    z-index: 1000;
+}
+
+.settingsContainer {
+    position: relative;
+    display: inline-block;
+}
+
+.settings-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
 }

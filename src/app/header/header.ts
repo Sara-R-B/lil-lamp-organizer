@@ -15,9 +15,11 @@ import { Icon } from "../icon/icon";
   styleUrl: './header.css',
 })
 export class Header implements OnInit, OnDestroy {
+
   time: string = '';
   date: string = '';
   showingColorOptions: boolean = false;
+  showingSettings: boolean = false;
   theme$: Observable<Theme>;
 
   palettes: string[] = Object.values(Theme).filter(p => typeof p === 'string');
@@ -63,7 +65,7 @@ export class Header implements OnInit, OnDestroy {
     this.showingColorOptions = !this.showingColorOptions;
   }
 
-  closeApp() {
-    window.electronAPI.closeApp();
+  onShowingSettings() {
+    this.showingSettings = !this.showingSettings;
   }
 }

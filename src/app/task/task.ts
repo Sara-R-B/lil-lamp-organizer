@@ -26,12 +26,14 @@ export class Task {
 
   dragEndHandler($event: DragEvent) {
     this.isDragging = false;
+    console.log("DragEnd");
+
   }
 
-  dragHandler($event: DragEvent) {
-  }
+
 
   dragStartHandler($event: DragEvent) {
+    console.log("DragStart");
     this.isDragging = true;
     $event.dataTransfer?.setData(
       'task',
@@ -40,5 +42,7 @@ export class Task {
         origin: this.task.columnName
       })
     );
+    $event.dataTransfer!.effectAllowed = 'move';
   }
+
 }

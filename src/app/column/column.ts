@@ -21,7 +21,7 @@ export class Column {
 
   dropHandler($event: DragEvent) {
     console.log("Tarea soltada en " + this.column.name);
-
+    $event?.preventDefault();
     const data = $event.dataTransfer?.getData('task');
     if (!data) return;
 
@@ -30,6 +30,7 @@ export class Column {
   }
 
   dragOverHandler($event: DragEvent) {
+    console.log("dragover en:",$event.target)
     $event.preventDefault();
   }
 

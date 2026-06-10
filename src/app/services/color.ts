@@ -25,7 +25,7 @@ export class Color {
           '#a79246',
           '#1f311d',
           '#bdc4a3',
-          '#3f2b20', 
+          '#3f2b20',
           '#6c452e',
           '#a1933b'
         )
@@ -49,8 +49,17 @@ export class Color {
         break;
 
       case Theme.DarkTechno:
-        this.setColorPalette('hsl(207, 93%, 16%)', 'hsl(207, 96%, 11%)', '#dedede', '#00111f', '#032d4f',
-          '#e0deac', '#348fda', '#011f37', '#000000', '#348fda');
+        this.setColorPalette(
+          'hsl(207, 93%, 16%)',
+          'hsl(207, 96%, 11%)',
+          '#dedede',
+          '#00111f',
+          '#032d4f',
+          '#e0deac',
+          '#001423',
+          '#5d88aa',
+          '#000000',
+          '#348fda');
         break;
       case Theme.Bloody:
         this.setColorPalette(
@@ -69,7 +78,7 @@ export class Color {
         this.setColorPalette(
           '#280641',
           '#140d23',
-          '#9f780c',
+          '#eebc30',
           '#1a012c',
           '#0a0011',
           '#cfc2e7',
