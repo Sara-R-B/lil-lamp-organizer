@@ -13,14 +13,27 @@ import { ITask } from '../models/task.model';
 })
 
 export class Column {
-  @Input() column!: IColumn;
-  defaultColumnName: string = 'Task Inbox';
+  //#region Variables
+  @Input() column!: IColumn;  // Variable con la información de la columna. Es pasada desde otro componente (su column-ui correspondiente)
+  defaultColumnName: string = 'Task Inbox'; // Variable con el nombre de la columna incluída en cada proyecto por defecto
+  //#endregion Variables
 
+  /**
+ * 
+ * @param stateSvc Servicio contenedor del estado global de la aplicación
+ *
+ * Constructor de la clase con la inyección del servicio necesario
+ */
   constructor(private stateSvc: State) {
   }
 
-  dropHandler($event: DragEvent) {
-    console.log("Tarea soltada en " + this.column.name);
+  /**
+   * 
+   * @param $event Evento con la información de la tarea arrastrada a este componente
+   * 
+   * Método que recopila la información de la tarea que llega con el evento y la mueve a este componente
+   */
+  dropHandler($event: DragEvent): void {
     $event?.preventDefault();
     const data = $event.dataTransfer?.getData('task');
     if (!data) return;
@@ -29,11 +42,22 @@ export class Column {
     this.stateSvc.moveTask(task, this.column.name);
   }
 
+  /**
+   * 
+   * @param $event Evento de arrastrar por encima de este componente
+   * 
+   * Método que evita que se ejecute el comportamiento por defecto de este evento
+   */
   dragOverHandler($event: DragEvent) {
-    console.log("dragover en:",$event.target)
     $event.preventDefault();
   }
 
+  /**
+   * 
+   * @param taskName Nombre de la nueva tarea
+   * 
+   * Método que incluye una nueva tarea en el componente
+   */
   addTask(taskName: string) {
     const newTask: ITask = {
       id: crypto.randomUUID(),
@@ -58,6 +82,9 @@ export class Column {
     this.stateSvc.addTask(this.column.name, newTask);
   }
 
+  /**
+   * Método que borra la tarea del componente
+   */
   removeColumn() {
     this.stateSvc.removeColumn(this.column);
   }

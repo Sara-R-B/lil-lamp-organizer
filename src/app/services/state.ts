@@ -12,16 +12,31 @@ import { Theme } from '../enums';
 @Injectable({
   providedIn: 'root',
 })
+
+/**
+ * Servicio de estado global de la aplicación
+ */
 export class State {
+  //#region Variables
+  private projectsObj = new BehaviorSubject<IProject[]>([]);  // Objeto con la lista de proyectos de la aplicación
+  private selectedObj = new BehaviorSubject<IProject | null>(null); // Objeto con el proyecto seleccionado
+  private themeObj = new BehaviorSubject<Theme>(Theme.DreamyViolet);  // Objeto con el tema seleccionado
 
-  private projectsObj = new BehaviorSubject<IProject[]>([]);
-  private selectedObj = new BehaviorSubject<IProject | null>(null);
-  private themeObj = new BehaviorSubject<Theme>(Theme.DreamyViolet);
+  projects$ = this.projectsObj.asObservable();  // Observable de la lista de proyectos
+  selected$ = this.selectedObj.asObservable();  // Observable del proyecto seleccionado
+  theme$ = this.themeObj.asObservable();  // Observable del tema seleccionadi
+  //#endregion Variables
 
-  projects$ = this.projectsObj.asObservable();
-  selected$ = this.selectedObj.asObservable();
-  theme$ = this.themeObj.asObservable();
-
+  /**
+   * 
+   * @param nameValidationSvc Servicio de validación de nombres
+   * @param storageSvc Servicio de almacenamiento
+   * @param formatter Servicio de formateo
+   * @param colorSvc Servicio de selección de color
+   * 
+   * Constructor de la clase con la inyección de los servicios necesarios.
+   * Carga de la información almacenada en local y aplicación del tema
+   */
   constructor(private nameValidationSvc: NameValidation,
     private storageSvc: Storage,
     private formatter: DateFormatter,
@@ -32,20 +47,31 @@ export class State {
     this.colorSvc.selectColor(this.themeObj.value);
   }
 
+  /**
+   * Getter para el valor del proyecto seleccionado
+   */
   get selectedValue(): IProject | null {
     return this.selectedObj.value;
   }
 
+  /**
+   * 
+   * @param theme Tema seleccionado
+   * 
+   * Métido para aplicar y guardar el método seleccionado
+   */
   selectColor(theme: Theme) {
     this.colorSvc.selectColor(theme);
     this.storageSvc.saveTheme(theme);
   }
 
   //#region Projects
-  initializeProjects() {
-    //this.storageSvc.clearStorage();
-  }
-
+  /**
+   * 
+   * @param projectName Nombre del proyecto a añadir
+   * 
+   * Método para añadir un proyecto a la lista de proyectos
+   */
   addProject(projectName: string) {
     if (this.nameValidationSvc.validateName(projectName, this.projectsObj.value)) {
       const now = this.formatter.formatDate(new Date);
@@ -72,6 +98,12 @@ export class State {
     }
   }
 
+  /**
+   * 
+   * @param project Proyecto a eliminar
+   * 
+   * Método para eliminar el proyecto indicado de la lista de proyectos
+   */
   removeProject(project: IProject) {
     project.columns.map(c => c.tasks = []);
     project.columns = [];
@@ -85,7 +117,13 @@ export class State {
     }
   }
 
-  selectProject(project: IProject) {
+  /**
+   * 
+   * @param project Proyecto seleccionado
+   * 
+   * Método para seleccionar el proyecto dado
+   */
+  selectProject(project: IProject): void {
     if (!project) return;
 
     const updatedProjects = this.projectsObj.value.map(p => {
@@ -103,7 +141,13 @@ export class State {
     this.storageSvc.saveProjects(updatedProjects);
   }
 
-  updateProject(project: IProject) {
+  /**
+   * 
+   * @param project Proyecto a actualizar
+   * 
+   * Método que actualiza el proyecto dado y el almacenamiento local
+   */
+  updateProject(project: IProject): void {
     if (!project) return;
 
     const updatedProjects = this.projectsObj.value.map(p => {
@@ -116,6 +160,12 @@ export class State {
   //#endregion Projects
 
   //#region Columns
+  /**
+   * 
+   * @param columnName Nombre de la columna a añadir
+   * 
+   * Método para añadir una nueva columna al proyecto seleccionado
+   */
   addColumn(columnName: string) {
     if (
       columnName.trim() !== '' &&
@@ -148,7 +198,13 @@ export class State {
     }
   }
 
-  removeColumn(column: IColumn) {
+  /**
+   * 
+   * @param column Columna a eliminar
+   *
+   * Método para eliminar la columna indicada del proyecto seleccionado
+   */
+  removeColumn(column: IColumn): void {
     column.tasks = [];
     if (!this.selectedValue?.columns) return;
     const updatedProjects = this.projectsObj.value.map(p => {
@@ -169,7 +225,14 @@ export class State {
   //#endregion Columns
 
   //#region Tasks
-  addTask(columnName: string, task:ITask) {
+  /**
+   * 
+   * @param columnName nombre de la columna en la que se quiere añadir la tarea
+   * @param task tarea
+   * 
+   * Método para añadir la tarea dada eb la columna indicada
+   */
+  addTask(columnName: string, task: ITask): void {
 
     if (!this.selectedObj.value) return;
 
@@ -189,13 +252,12 @@ export class State {
             ...c.tasks,
             {
               ...task,
-              columnName:columnName
+              columnName: columnName
             }
           ]
         };
       })
     };
-
 
     this.selectedObj.next(updatedProject);
     const projects = this.projectsObj.value ?? [];
@@ -208,6 +270,12 @@ export class State {
     this.storageSvc.saveProjects(updatedProjects);
   }
 
+  /**
+   * 
+   * @param task Tarea a eliminar
+   * 
+   * Método para eliminar la tarea dada
+   */
   removeTask(task: ITask) {
     const updatedProjects = this.projectsObj.value.map(p => {
       if (p.name !== this.selectedValue?.name) return p;
@@ -230,15 +298,24 @@ export class State {
     this.storageSvc.saveProjects(updatedProjects);
   }
 
+  /**
+   * 
+   * @param task Tarea a mover
+   * @param toColumnName Nombre de la nueva columna
+   * 
+   * Método que elimina la tarea de su columna original y la añade a la nueva columna indicada
+   */
   moveTask(task: ITask, toColumnName: string) {
-    console.log("Antes de mover la tarea: " + task.columnName);
     this.removeTask(task);
-
     this.addTask(toColumnName, task);
-    console.log("Después de mover la tarea: " + task.columnName);
-
   }
 
+  /**
+   * 
+   * @param task Tarea a marcar como completada
+   * 
+   * Método que modifica la tarea dada para que se marque como completada
+   */
   completeTask(task: ITask) {
     const updatedProjects = this.projectsObj.value.map(p => {
       if (p.name !== this.selectedValue?.name) return p;
@@ -269,6 +346,12 @@ export class State {
     this.storageSvc.saveProjects(updatedProjects);
   }
 
+  /**
+   * 
+   * @param task Tarea a actualizar
+   * 
+   * Método que actualiza la tarea indicada
+   */
   updateTask(task: ITask) {
     const updatedProjects = this.projectsObj.value.map(p => {
       if (p.name !== this.selectedValue?.name) return p;

@@ -11,29 +11,54 @@ import { CommonModule } from '@angular/common';
   styleUrl: './task.css',
 })
 export class Task {
-  @Input() task!: ITask;
-  isDragging: boolean = false;
+  //#region Variables
+  @Input() task!: ITask;  // Variable con la información de la tarea. Es pasada desde otro componente (su columna correspondiente)
+  isDragging: boolean = false;  // Variable que indica si se está arrastrando o no el componente
+  //#endregion Variables
+
+  /**
+   * 
+   * @param stateSvc Servicio contenedor del estado global de la aplicación
+   *
+   * Constructor de la clase con la inyección del servicio necesario
+   */
   constructor(private stateSvc: State) {
   }
 
+  /**
+   * Método para indicarle al servicio del estado de la app que se quiere quitar una tarea
+   */
   removeTask() {
     this.stateSvc.removeTask(this.task);
   }
+
+  /**
+   * Método que modifica el estado de la tarea a completado.
+   * Le indica al servicio del estado de la app que se quiere marcar como completada
+   */
   onCompleted() {
     this.task.isCompleted = !this.task.isCompleted;
     this.stateSvc.completeTask(this.task);
   }
 
-  dragEndHandler($event: DragEvent) {
+  /**
+   * 
+   * @param $event Evento de arrastrar
+   * 
+   * Método que se ejecuta cuando se deja de arrastrar el componente
+   */
+  dragEndHandler() {
     this.isDragging = false;
-    console.log("DragEnd");
-
   }
 
-
-
+  /**
+   * 
+   * @param $event Evento de arrastrar
+   * 
+   * Método que se ejecuta cuando se empieza a arrastrar el componente.
+   * Guarda en el evento el contenido del componente en un JSON
+   */
   dragStartHandler($event: DragEvent) {
-    console.log("DragStart");
     this.isDragging = true;
     $event.dataTransfer?.setData(
       'task',
@@ -44,5 +69,4 @@ export class Task {
     );
     $event.dataTransfer!.effectAllowed = 'move';
   }
-
 }

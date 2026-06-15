@@ -4,8 +4,17 @@ import { Theme } from '../enums';
 @Injectable({
   providedIn: 'root',
 })
-export class Color {
 
+/**
+ * Servicio de gestión de tema
+ */
+export class Color {
+  /**
+   * 
+   * @param theme Tema que se quiere aplicar
+   * 
+   * Método que selecciona los colores de la aplicación dependiendo del tema
+   */
   selectColor(theme: Theme) {
     switch (theme) {
       case Theme.DreamyViolet:
@@ -107,6 +116,21 @@ export class Color {
     }
   }
 
+  /**
+   * 
+   * @param primary 
+   * @param pomodoro 
+   * @param text 
+   * @param dark 
+   * @param darker 
+   * @param title 
+   * @param bttnAction 
+   * @param inputBG 
+   * @param formBG 
+   * @param light 
+   * 
+   * Método que le aplica los colores del tema seleccionado a la aplicación
+   */
   setColorPalette(primary: string, pomodoro: string, text: string, dark: string, darker: string, title: string,
     bttnAction: string, inputBG: string, formBG: string, light: string) {
     document.documentElement.style.setProperty('--primary', primary);

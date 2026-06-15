@@ -15,12 +15,26 @@ import { IProject } from '../models/project.model';
 })
 
 export class ColumnUi {
-  selectedProject$?: Observable<IProject | null>;
+  //#region Variables
+  selectedProject$?: Observable<IProject | null>; // Variable readonly con el proyecto seleccionado actual
+  //#endregion Variables
 
+  /**
+    * 
+    * @param stateSvc Servicio contenedor del estado global de la aplicación
+    *
+    * Constructor de la clase con la inyección del servicio necesario
+    */
   constructor(private stateSvc: State) {
     this.selectedProject$ = this.stateSvc.selected$;
   }
 
+  /**
+   * 
+   * @param columnName Nombre de la nueva columna a añadir
+   * 
+   * Método que le indica al estado global que se quiere añadir una nueva columna
+   */
   addColumn(columnName: string) {
     this.stateSvc.addColumn(columnName);
   }

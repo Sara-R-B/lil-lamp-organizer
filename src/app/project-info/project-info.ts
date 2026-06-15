@@ -13,45 +13,85 @@ import { Priority, Status } from '../enums';
   styleUrl: './project-info.css',
 })
 export class ProjectInfo {
-  @Input() project!: IProject;
-  onColorChange: boolean = false;
-  onChangeConfig: boolean = false;
-  today: string = '';
+  //#region Variables
+  @Input() project!: IProject;  // Variable con la información del proyecto. Es pasada desde otro componente (su project correspondiente)
+  onColorChange: boolean = false; // Variable que indica si se está modificando la configuración del color del componente
+  onChangeConfig: boolean = false;  // Variable que indica si se está modificando la configuración general del componente
+  today: string = ''; // Variable que contiene un string con el día actual
 
-  statusList: string[] = Object.values(Status).filter(s => typeof s === 'string');
-  priorityList: string[] = Object.values(Priority).filter(p => typeof p === 'string');
+  statusList: string[] = Object.values(Status).filter(s => typeof s === 'string');  // Variable con las posibilidades de estado del proyecto
+  priorityList: string[] = Object.values(Priority).filter(p => typeof p === 'string');  // Variable con las posibles prioridades del proyecto
+  //#endregion Variables
 
+  /**
+   * 
+   * @param stateSvc Servicio contenedor del estado global de la aplicación
+   * @param validatorSvc Servicio encargado de validar nombres con una longitud permitida de entre 0 y 25 caracteres
+   * 
+   * Constructor de la clase con la inyección de los servicios necesarios
+   */
   constructor(private stateSvc: State, private validatorSvc: Validator) {
 
   }
 
+  /**
+   * Método para modificar el estado de la configuración del color del componente
+   */
   onChangingColor() {
     this.onColorChange = !this.onColorChange;
     this.saveConfiguration();
   }
 
+  /**
+   * Método para modificar el estado de la configuración general del componente
+   */
   changeConfiguration() {
     this.onChangeConfig = !this.onChangeConfig;
   }
-  
+
+  /**
+   * Método para guardar la configuración
+   */
   onSubmit() {
     this.changeConfiguration();
     this.saveConfiguration()
   }
 
+  /**
+   * Método para actualizar la información del proyecto en el estado global
+   */
   saveConfiguration() {
     this.stateSvc.updateProject(this.project);
   }
 
+  /**
+   * 
+   * @returns String con la fecha actual
+   * 
+   * Método que devuelve un string con la fecha actual
+   */
   getToday() {
     return this.today = new Date().toISOString().split('T')[0];
   }
 
+
+  /**
+   * 
+   * @param dueDate String con fecha de entrega
+   * 
+   * Método que le asigna al proyecto la fecha de entrega dada
+   */
   setDueDate(dueDate: string) {
     this.project.dueDate = dueDate;
     this.saveConfiguration();
   }
 
+  /**
+   * 
+   * @param person String con nombre de la persona a asignar
+   * 
+   * Método que después de validar que se haya aportado un nombre correcto se lo asigna al proyecto
+   */
   assignPerson(person: string) {
     if (this.validatorSvc.validateName(person)) {
       this.project.assignee = person;
@@ -59,6 +99,9 @@ export class ProjectInfo {
     }
   }
 
+  /**
+   * Métodos para eliminar la visualización de las distitnas configuraciones
+   */
   removeCreationDate() {
     this.project.showCreationDate = false;
   }
@@ -79,6 +122,9 @@ export class ProjectInfo {
     this.project.showPriority = false;
   }
 
+  /**
+   * Método para resetear la configuración del proyecto
+   */
   onReset() {
     this.project.color = 'var(--pomodoro)';
     this.project.showCreationDate = true;

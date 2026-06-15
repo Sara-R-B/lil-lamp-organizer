@@ -1,4 +1,6 @@
+<!-- <p>Contenedor del menú de proyectos</p> -->
 <div class="container">
+    <!-- <p>Formulario para añadir un proyecto</p> -->
     <form class="input" (ngSubmit)="addProject(projectName.value); projectName.value= ''">
         <label for="projectName">Add new project</label>
         <div class="row">
@@ -7,7 +9,7 @@
         </div>
     </form>
     <h1>Your projects</h1>
-
+    <!-- <p>Contenedor de proyectos</p> -->
     <ul>
         @for (project of (projects$ | async) ?? []; track project.name) {
         <li>

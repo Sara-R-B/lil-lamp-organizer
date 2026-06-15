@@ -18,7 +18,6 @@ export enum Theme {
 export enum Status {
     ToDo = "To do",
     InProgress = "In progress",
-    Done = "Done",
     Review = "Review"
 }
 

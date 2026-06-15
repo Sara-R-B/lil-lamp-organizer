@@ -1,4 +1,5 @@
 <div class="projectConfig">
+    <!-- <p>Contenedor que muestra el botón para cambiar de color o el selector de color cuando se pulsa el botón</p> -->
     @if (!onColorChange) {
     <button class="reset" (click)="onChangingColor()">
         <i class="fa-solid fa-palette"></i>
@@ -6,11 +7,15 @@
     } @else {
     <input type="color" [(ngModel)]="project.color" (change)="onChangingColor()">
     }
+
+    <!-- <p>Contenedor que muestra el botón para configurar la tarea</p> -->
     @if (!onChangeConfig) {
     <button class="reset" (click)="changeConfiguration()">
         <i class="fa-solid fa-gear"></i>
     </button>
-    } @else {
+    }
+    <!-- <p>Contenedor que muestra un botón de reset del proyecto y uno de confirmar configuración si está siendo configurando</p> -->
+    @else {
     <button class="reset" (click)="onReset()">
         <i class="fa-solid fa-rotate-right"></i>
     </button>
@@ -20,7 +25,9 @@
     }
 </div>
 
+<!-- <p>Contenedor de la información adicional del proyecto</p> -->
 <div class="projectInfo">
+    <!-- <p>Contenedor de fecha de creación</p> -->
     @if (project.showCreationDate) {
     <div class="row">
         @if (onChangeConfig) {
@@ -29,7 +36,6 @@
         </button>
         <p>Creation date</p>
         } @else {
-
         <label>Creation date:</label>
         <div>
             <p>{{project.creationDate}}</p>
@@ -38,6 +44,7 @@
     </div>
     }
 
+    <!-- <p>Contenedor de fecha de entrega</p> -->
     @if (project.showDueDate) {
     <div class="row">
         @if (onChangeConfig) {
@@ -56,13 +63,13 @@
         </div>
         } @else {
         <label for="dueDate">Due date: </label>
-
         <input id="dueDate" type="date" [min]="getToday()" #dueDate (input)="setDueDate(dueDate.value)">
         }
         }
     </div>
     }
 
+    <!-- <p>Contenedor de asignaciones</p> -->
     @if (project.showAssignee) {
     <div class="row">
         @if (onChangeConfig) {
@@ -88,6 +95,7 @@
     </div>
     }
 
+    <!-- <p>Contenedor del estado del proyecto</p> -->
     @if(project.showStatus){
     <div class="row">
         @if (onChangeConfig) {
@@ -119,6 +127,7 @@
     </div>
     }
 
+    <!-- <p>Contenedor de la prioridad del proyecto</p> -->
     @if(project.showPriority){
     <div class="row">
         @if (onChangeConfig) {

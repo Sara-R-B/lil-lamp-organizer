@@ -18,10 +18,12 @@ import { ProjectUi } from "./project-ui/project-ui";
 })
 
 export class App {
-  projects$: Observable<IProject[]>;
-  selectedProject$?: Observable<IProject | null>;
+
+  projects$: Observable<IProject[]>;  //Variable readonly de la lista de proyectos
+  selectedProject$?: Observable<IProject | null>; //Variable readonly del proyecto seleccionado, puede no haber un proyecto seleccionado en el momento
 
   constructor(private stateSvc: State) {
+    // Asiganción del valor de las variables desde el estado central de la aplicación
     this.projects$ = this.stateSvc.projects$;
     this.selectedProject$ = this.stateSvc.selected$;
   }

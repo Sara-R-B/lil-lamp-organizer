@@ -1,4 +1,7 @@
+<!-- <p>Contenedor de la columna. Se pueden arrastrar componentes y dejarlos </p> -->
 <div class="container" (dragover)="dragOverHandler($event)" (drop)="dropHandler($event)">
+
+    <!-- <p>Contenedor del nombre de la columna y el botón para borrarla si no es la columna por defecto</p> -->
     <div class="row-column">
         <h1>{{column.name}}</h1>
         @if (column.name !==defaultColumnName) {
@@ -6,6 +9,7 @@
         }
     </div>
 
+    <!-- <p>Contenedor con el formulario para añadir una tarea en la columna por defecto</p> -->
     <div>
         @if(column.name === defaultColumnName) {
         <form class="input" (ngSubmit)="addTask(taskName.value); taskName.value =''">
@@ -17,6 +21,7 @@
         }
     </div>
 
+    <!-- <p>Contenedor de las tareas</p> -->
     <div class="tasks">
         @for (task of column.tasks; track task.id) {
         <app-task [task]="task"></app-task>

@@ -15,19 +15,39 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './project-ui.css',
 })
 export class ProjectUi {
-  projects$: Observable<IProject[]>;
-  selectedProject$?: Observable<IProject | null>;
+  //#region Variables
+  projects$: Observable<IProject[]>;  // Variable readonly de la lista de proyectos que tiene la aplicación
+  selectedProject$?: Observable<IProject | null>; // Variable readonly del proyecto seleccionado. Puede no haber un proyecto seleccionado
+  //#endregion Variables
 
+  /**
+   * 
+   * @param stateSvc Servicio contenedor del estado global de la aplicación
+   * 
+   * Constructor de la clase con la inyección del servicio necesario.
+   * Inicialización de las variables
+   */
   constructor(private stateSvc: State) {
     this.projects$ = this.stateSvc.projects$;
     this.selectedProject$ = this.stateSvc.selected$;
   }
 
+  /**
+   * 
+   * @param projectName Nombre del proyecto a añadir
+   * 
+   * Método para añadir un proyecto a la aplicación
+   */
   addProject(projectName: string) {
-    console.log("Adding project: "+projectName);
     this.stateSvc.addProject(projectName);
   }
 
+  /**
+   * 
+   * @param project Nombre del proyecto que se quiere borrar
+   * 
+   * Método para borrar un proyecto de la aplicación
+   */
   removeProject(project: IProject) {
     this.stateSvc.removeProject(project);
   }

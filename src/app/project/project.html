@@ -1,12 +1,14 @@
+<!-- <p>Contenedor del proyecto</p> -->
 <div class="container" [ngStyle]="{'background-color': project.color}">
+    <!-- <p>Contenedor de la información obligatoria del proyecto</p> -->
     <div class="project">
         <button (click)="removeProject()"><i class="fa-solid fa-xmark"></i></button>
         <button [class.isSelected]="project.isSelected" class="select" (click)="selectProject()">
             <p>{{project.name}}</p>
         </button>
-
     </div>
 
+    <!-- <p>Contenedor de la información adicional del proyecto que solo se muestra si el proyecto es seleccionado</p> -->
     @if (project.isSelected) {
     <app-project-info [project]="this.project"></app-project-info>
     }

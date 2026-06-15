@@ -1,8 +1,11 @@
+<!-- <p>Contenedor de la informaciçon extra del componente</p> -->
 <div class="column">
 
+    <!-- <p>Contenedor que muestra las opciones de configuración de la tarea si no está marcada como completada</p> -->
     @if (!task.isCompleted) {
-
     <div class="taskConfig">
+
+        <!-- <p>Contenedor que muestra el botón para cambiar de color o el selector de color cuando se pulsa el botón</p> -->
         @if (!onColorChange) {
         <button class="reset" (click)="onChangingColor()">
             <i class="fa-solid fa-palette"></i>
@@ -10,11 +13,15 @@
         } @else {
         <input type="color" [(ngModel)]="task.color" (change)="onChangingColor()">
         }
+
+        <!-- <p>Contenedor que muestra el botón para configurar la tarea</p> -->
         @if (!onChangeConfig) {
         <button class="reset" (click)="changeConfiguration()">
             <i class="fa-solid fa-gear"></i>
         </button>
-        } @else {
+        }
+        <!-- <p>Contenedor que muestra un botón de reset de la tarea y uno de confirmar configuración si se está configurando la tarea</p> -->
+        @else {
         @if (task.color !== 'var(--form-bg)') {
         <button class="reset" (click)="onReset()">
             <i class="fa-solid fa-rotate-right"></i>
@@ -26,10 +33,9 @@
         }
     </div>
     }
+    <!-- <p>Contenedor de la información extra de la tarea</p> -->
     <div class="taskInfo">
-
-        <!-- <p>Due Date Region</p> -->
-
+        <!-- <p>Contenedor de fecha de entrega</p> -->
         <div class="row">
             @if (onChangeConfig) {
             @if(task.showDueDate) {
@@ -48,7 +54,6 @@
             </button>
             <p class="disabled">Due Date</p>
             }
-
             } @else if (task.showDueDate) {
             @if(task.dueDate) {
             <label>Due date:</label>
@@ -63,8 +68,7 @@
             }
         </div>
 
-        <!-- <p>Due Time Region</p> -->
-
+        <!-- <p>Contenedor de hora de entrega</p> -->
         <div class="row">
             @if (onChangeConfig) {
             @if(task.showDueTime) {
@@ -83,7 +87,6 @@
             </button>
             <p class="disabled">Due Time</p>
             }
-
             } @else if (task.showDueTime) {
             @if(task.dueTime) {
             <label>Due Time:</label>
@@ -98,8 +101,7 @@
             }
         </div>
 
-        <!-- <p>Assignee Region</p> -->
-
+        <!-- <p>Contenedor de asignaciones</p> -->
         <div class="row">
             @if (onChangeConfig) {
             @if(task.showAssignee) {
@@ -134,8 +136,7 @@
             }
         </div>
 
-        <!-- <p>Status Region</p> -->
-
+        <!-- <p>Contenedor de estado de la tarea</p> -->
         <div class="row">
             @if (onChangeConfig) {
             @if(task.showStatus) {
@@ -177,8 +178,7 @@
             }
         </div>
 
-        <!-- <p>Priority Region</p> -->
-
+        <!-- <p>Contenedor de prioridad de la tarea</p> -->
         <div class="row">
             @if (onChangeConfig) {
             @if(task.showPriority) {
@@ -219,7 +219,5 @@
             }
             }
         </div>
-
     </div>
-
 </div>

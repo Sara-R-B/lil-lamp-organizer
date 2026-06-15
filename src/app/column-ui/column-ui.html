@@ -1,4 +1,6 @@
+<!-- <p>Contenedor de todas las columnas de un proyecto</p> -->
 <div class="container">
+    <!-- <p>Formulario para añadir una nueva columna</p> -->
     <form class="input" (ngSubmit)="addColumn(columnName.value); columnName.value=''">
         <label for="columnName">Add new column</label>
         <div class="row">
@@ -6,6 +8,7 @@
             <button type="submit"><i class="fa-solid fa-plus"></i></button>
         </div>
     </form>
+    <!-- <p>Contenedor con las columnas del proyecto seleccionado su este existe y tiene columnas</p> -->
     @if ((selectedProject$ | async); as project) {
     @if (project?.columns?.length) {
     <div class="content">

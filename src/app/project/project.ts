@@ -1,6 +1,5 @@
 import { Component, Input } from '@angular/core';
 import { IProject } from '../models/project.model';
-import { IColumn } from '../models/column.model';
 import { State } from '../services/state';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -13,18 +12,31 @@ import { ProjectInfo } from "../project-info/project-info";
   styleUrl: './project.css',
 })
 export class Project {
-  @Input() project!: IProject;
-  @Input() columns!: IColumn[];
+  //#region Variables
+  @Input() project!: IProject;  // Variable con la información del proyecto. Es pasada desde otro componente (su project-ui correspondiente)
+  //#endregion Variables
 
-
+  /**
+   * 
+   * @param stateSvc Servicio contenedor del estado global de la aplicación
+   *
+   * Constructor de la clase con la inyección del servicio necesario
+   */
   constructor(private stateSvc: State) {
   }
 
+
+  /**
+   * Método que le indica al estado global de la aplicación que se quiere borrar este proyecto
+   */
   removeProject() {
     this.stateSvc.removeProject(this.project)
   }
 
+  /**
+   * Método que le indica al estado global que se quiere seleccionar este proyecto
+   */
   selectProject() {
     this.stateSvc.selectProject(this.project);
-  } 
+  }
 }

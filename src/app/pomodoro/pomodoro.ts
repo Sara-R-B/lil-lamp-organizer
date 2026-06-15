@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, input, Input } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { PomodoroState } from '../enums';
 
@@ -9,24 +9,34 @@ import { PomodoroState } from '../enums';
   styleUrl: './pomodoro.css',
 })
 export class Pomodoro {
+  //#region Variables
+  sessions: number = 2;  // Variable que indica el número de sesiones de estudio a realizar. Se obtiene desde el form con el binding. Por defecto son 2 sesiones
+  studyMinutes: number = 50;  // Variable que indica el tiempo de la sesión de estudio. Se obtiene desde el form con el binding. Por defecto son 50 minutos
+  chillMinutes: number = 10;  // Variable que indica el tiempo de la sesión de descanso. Se obtiene desde el form con el binding. Por defecto son 10 minutos
 
-  @Input() sessions: number = 2;
-  @Input() studyMinutes: number = 50;
-  @Input() chillMinutes: number = 10;
+  PomodoroState = PomodoroState;  // Variable contenedora del enum con los estados de pomodoro
+  currentSession: number = 1; // Variable que almacena la sesión actual de pomodoro
+  currentState: PomodoroState = PomodoroState.Study;  // Variable que almacena el estado de la sesión actual. Empieza con la sesión de estudio
+  currentSessionMinutes: number = 0;  // Variable que almacena los minutos que faltan para acabar la sesión
+  currentSessionSeconds: number = 0;  // Variable que almacena los segundos que faltan para acabar la sesión
+  isRunning: boolean = false; // Variable booleana si la sesión de estudio está activa
+  sessionStarted: boolean = false;  // Variable booleana que indica si se ha iniciado la sesión de estudio
+  interval: any;  // Variable que almacena el intervalo de la sesión
+  //#endregion Variables
 
-  currentSession: number = 1;
-  PomodoroState = PomodoroState;
-  currentState: PomodoroState = PomodoroState.Study;
-  currentSessionMinutes: number = 0;
-  currentSessionSeconds: number = 0;
-  isRunning: boolean = false;
-  sessionStarted: boolean = false;
-  interval: any;
-
+  /**
+   * 
+   * @param changeDetectorSvc Servicio que detecta los cambios durante el intervalo
+   * 
+   * Constructor de la clase con la inyección del servicio necesario
+   */
   constructor(private changeDetectorSvc: ChangeDetectorRef) {
     this.initializePomodoroTimer();
   }
 
+  /**
+   * Método para inicializar el temporizador
+   */
   initializePomodoroTimer() {
     if (!this.sessionStarted) {
       this.currentSessionMinutes = this.studyMinutes - 1;
@@ -34,53 +44,80 @@ export class Pomodoro {
     }
   }
 
+  /**
+   * Método para decrementar el número de sesiones con un mínimo de 1 sesión
+   */
   decreaseSessions() {
     this.sessions <= 1 ? 1 : this.sessions--;
   }
 
+  /**
+   * Método para incrementar el número de sesiones con un máximo de 4 sesiones seguidas
+   */
   increaseSessions() {
     this.sessions >= 4 ? 4 : this.sessions++;
   }
 
+  /**
+   * Método para decrementar los minutos de la sesión de estudio de 10 en 10 minutos teniendo como mínimo 25 minutos de estudio
+   */
   decreaseStudyMinutes() {
     this.studyMinutes <= 25 ? 25 : this.studyMinutes -= 10;
   }
+
+  /**
+   * Método para incrementar los minutos de la sesión de estudio de 10 en 10 minutos teniendo como máximo 120 minutos (2 horas) de estudio
+   */
   increaseStudyMinutes() {
     this.studyMinutes >= 120 ? 120 : this.studyMinutes += 10;
   }
 
+  /**
+   * Método para decrementar los minutos de la sesión de descanso de 5 en 5 minutos teniendo como mínimo 5 minutos de descanso
+   */
   decreaseChillMinutes() {
     this.chillMinutes <= 5 ? 5 : this.chillMinutes -= 5;
   }
+
+  /**
+   * Método para incrementar los minutos de la sesión de descanso de 5 en 5 minutos teniendo como máximo 30 minutos de descanso
+   */
   increaseChillMinutes() {
     this.chillMinutes >= 30 ? 30 : this.chillMinutes += 5;
   }
 
+  /**
+   * Método para reiniciar la sesión pomodoro
+   */
   onResetSession() {
     this.sessionStarted = false;
     this.restartPomodoroTimer(PomodoroState.Study, this.studyMinutes);
   }
 
+  /**
+   * Método para indicar que se pausa o reanuda la sesión
+   */
   onPressed() {
     this.isRunning = !this.isRunning;
   }
 
+  /**
+   * Método para indicar que se inicia la sesión
+   */
   playPressed() {
     this.sessionStarted = true;
     console.log(this.sessionStarted);
     this.interval = setInterval(() => {
-      // Fin de la sesión
-      if (this.currentSessionMinutes === 0 && this.currentSessionSeconds === 0
-      ) {
-        // Estamos en la última sesión
+      // Fin de la sesión actual (estudio-chill)
+      if (this.currentSessionMinutes === 0 && this.currentSessionSeconds === 0) {
+        // Última sesión de todas
         if (this.currentSession === this.sessions) {
-          // Terminó el último descanso
+          // Fin del último descanso => Fin de toda la sesión pomodoro
           if (this.currentState === PomodoroState.Chill) {
-            console.log('Study time is over!!! Go enjoy your life');
             clearInterval(this.interval);
             return;
           }
-          // Falta el último descanso
+          // Falta el último descanso => Se cmabia el estado actual y se inicia el último descanso
           this.restartPomodoroTimer(
             PomodoroState.Chill,
             this.chillMinutes
@@ -88,14 +125,15 @@ export class Pomodoro {
           return;
         }
 
-        // Cambio normal de estados
+        // Fin de la sesión actual de estudio => Se inicia la correspondiente sesión de descanso
         if (this.currentState === PomodoroState.Study) {
           this.restartPomodoroTimer(
             PomodoroState.Chill,
             this.chillMinutes
           );
-        } else {
-          // Como el estado anterior era chill ahora se comienza una nueva sesión
+        }
+        // Fin de la sesión (estudio-chill) actual => Se inicia una nueva sesión
+        else {
           this.currentSession++;
           this.restartPomodoroTimer(
             PomodoroState.Study,
@@ -104,8 +142,7 @@ export class Pomodoro {
         }
         return;
       }
-
-      // Manejo del contador
+      // Si se está en mitad de una sesión => Se actualiza el temporizador detectando los cambios para cambiar la iterfaz
       if (this.currentSessionSeconds === 0) {
         this.currentSessionSeconds = 60;
         this.currentSessionMinutes--;
@@ -115,16 +152,32 @@ export class Pomodoro {
     }, 1000);
   }
 
+  /**
+   * Método para pausar el temporizador de la sesión actual 
+  */
   pausePressed() {
     clearInterval(this.interval);
   }
 
+  /**
+   * 
+   * @param state Estado al que se quiere cambiar el temporizador
+   * @param minutes Minutos a los que se quiere ajustar el temporizador
+   * 
+   * Método para reiniciar el temporizador pomodoro
+   */
   private restartPomodoroTimer(state: PomodoroState, minutes: number) {
     this.currentSessionSeconds = 59;
     this.currentSessionMinutes = minutes - 1;
     this.currentState = state;
   }
 
+  /**
+   * 
+   * @returns Devuelve el temporizador con el formato a enseñar correcto
+   * 
+   * Método para formatear la visualización del temporizador
+   */
   getFormattedTimer(): string {
     const minutes = this.currentSessionMinutes < 10 ? '0' + this.currentSessionMinutes : this.currentSessionMinutes;
     const seconds = this.currentSessionSeconds < 10 ? '0' + this.currentSessionSeconds : this.currentSessionSeconds;

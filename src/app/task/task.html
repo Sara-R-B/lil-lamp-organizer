@@ -1,19 +1,20 @@
+<!-- <p>Contenedor de la tarea. Incluye eventos para que sea un componente arrastrable</p> -->
 <div class="task" [class.dragging]="isDragging" [class.completed]="task.isCompleted" draggable="true"
-    (dragstart)="dragStartHandler($event)" (dragend)="dragEndHandler($event)"
-    [ngStyle]="{'background-color': task.color}">
+    (dragstart)="dragStartHandler($event)" (dragend)="dragEndHandler()" [ngStyle]="{'background-color': task.color}">
 
-
+    <!-- <p>Contenedor de la información obligatoria de la tarea</p> -->
     <div class="container">
         <button class="remove" (click)="removeTask()"><i class="fa-solid fa-xmark"></i></button>
         <p>{{task.name}}</p>
-
-        <button class="complete" (click)="onCompleted()" >
+        <!-- <p>Botón para indicar la tarea como completada</p> -->
+        <button class="complete" (click)="onCompleted()">
             @if (task.isCompleted) {
             <i class="fa-solid fa-check"></i>
             }
         </button>
     </div>
-        
+
+    <!-- <p>Contenedor con la información optativa de la tarea que solo se muestra al pasar el ratón por encima del componente</p> -->
     <div>
         <app-task-info class="taskInfo" [task]="task"></app-task-info>
     </div>

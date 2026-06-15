@@ -16,20 +16,31 @@ import { Icon } from "../icon/icon";
 })
 export class Header implements OnInit, OnDestroy {
 
-  time: string = '';
-  date: string = '';
-  showingColorOptions: boolean = false;
-  showingSettings: boolean = false;
-  theme$: Observable<Theme>;
+  //#region Variables
+  time: string = '';  // Valor string del tiempo
+  date: string = '';  // Valor string de la fecha
+  showingColorOptions: boolean = false; // Variable que indica si se muestra o no el seleccionador de tema
+  showingSettings: boolean = false; // Variable que indica si se muestra o no el panel de configuración
 
-  palettes: string[] = Object.values(Theme).filter(p => typeof p === 'string');
+  palettes: string[] = Object.values(Theme).filter(p => typeof p === 'string'); // Lista con todas las temáticas habilitadas
+  interval: any;  // Variable contenedora del intervalo empleado en el reloj
+  //#endregion Variables
 
-  interval: any;
+  /**
+   * 
+   * @param formatter Servicio que formatea fecha y tiempo
+   * @param changeDetectorSvc Servicio que detecta los cambios y actualiza el reloj si es necesario
+   * @param stateSvc Servicio contenedor del estado global de la aplicación
+   * 
+   * Constructor de la clase con la inyección de los servicios necesarios
+   */
   constructor(private formatter: DateFormatter,
     private changeDetectorSvc: ChangeDetectorRef, private stateSvc: State) {
-    this.theme$ = this.stateSvc.theme$;
   }
 
+  /**
+   * Método que se ejecuta al inicial la aplicación, inicia la fecha y el reloj, actualizándolos en caso necesario cada minuto
+   */
   ngOnInit() {
     const now = new Date();
     const secsDelay = (60 - now.getSeconds()) * 1000;
@@ -39,10 +50,16 @@ export class Header implements OnInit, OnDestroy {
     })
   }
 
+  /**
+   * Método que destruye el intervalo al cerrar la aplicación
+   */
   ngOnDestroy() {
     clearInterval(this.interval);
   }
 
+  /**
+   * Método que actualiza el reloj y la fecha cada minuto si es necesario
+   */
   updateClock() {
     const now = new Date();
 
@@ -51,6 +68,12 @@ export class Header implements OnInit, OnDestroy {
     this.changeDetectorSvc.detectChanges();
   }
 
+  /**
+   * 
+   * @param colorPalette Variable del color seleccionado
+   * 
+   * Método que le indica al servicio que hay que cambiar el tema de la aplicación
+   */
   setColorPalette(colorPalette: string) {
     const theme = colorPalette as Theme;
     if (theme)
@@ -58,14 +81,6 @@ export class Header implements OnInit, OnDestroy {
     else {
       this.stateSvc.selectColor(Theme.DreamyViolet);
     }
-    this.onShowingColorOptions();
-  }
-
-  onShowingColorOptions() {
     this.showingColorOptions = !this.showingColorOptions;
-  }
-
-  onShowingSettings() {
-    this.showingSettings = !this.showingSettings;
   }
 }
