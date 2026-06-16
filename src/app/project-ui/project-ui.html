@@ -1,20 +1,15 @@
 <!-- <p>Contenedor del menú de proyectos</p> -->
 <div class="container">
     <!-- <p>Formulario para añadir un proyecto</p> -->
-    <form class="input" (ngSubmit)="addProject(projectName.value); projectName.value= ''">
-        <label for="projectName">Add new project</label>
-        <div class="row">
-            <input type="text" placeholder="Project name..." id="projectName" #projectName />
-            <button type="submit"><i class="fa-solid fa-plus"></i></button>
-        </div>
-    </form>
+    <app-project-form></app-project-form>
+
     <h1>Your projects</h1>
     <!-- <p>Contenedor de proyectos</p> -->
-    <ul>
-        @for (project of (projects$ | async) ?? []; track project.name) {
-        <li>
-            <app-project [project]="project"></app-project>
-        </li>
-        }
-    </ul>
+        <ul>
+            @for (project of (projects$ | async) ?? []; track project.name) {
+            <li>
+                <app-project [project]="project"></app-project>
+            </li>
+            }
+        </ul>
 </div>

@@ -1,0 +1,13 @@
+.decoration {
+    display: flex;
+    justify-content: center;
+}
+
+path {
+    fill: var(--primary);
+}
+
+svg {
+    height: 100px;
+    width: fit-content;
+}

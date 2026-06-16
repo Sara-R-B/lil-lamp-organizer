@@ -27,16 +27,16 @@ export class Color {
         break;
       case Theme.Fall:
         this.setColorPalette(
-          '#454a2c',
-          '#965c2d',
-          '#f6d4aa',
-          '#d0bb6f',
-          '#a79246',
-          '#1f311d',
-          '#bdc4a3',
-          '#3f2b20',
-          '#6c452e',
-          '#a1933b'
+          '#282f20',  // Primario
+          '#5e2f1b',  // Secundario
+          '#e3d2aa',  // Texto general
+          '#271006',  // Terciario
+          '#170d09',  // Terciario oscuro
+          '#d0a070',  // Texto título
+          '#170d09',  // Scción bttn y texto input
+          '#b0a384',  // Fondo input
+          '#7c6403',  // Fondos varios
+          '#8e864b ' // Seleccion proy
         )
         break;
       case Theme.DarkPurple:
@@ -109,6 +109,60 @@ export class Color {
           '#254fb1',
           '#08318f');
         break;
+      case Theme.Sunset:
+        this.setColorPalette(
+          '#907eb8',  // Primario
+          '#68548d',  // Secundario
+          '#ffe3db',  // Texto general
+          '#402c5e',  // Terciario
+          '#251738',  // Terciario oscuro
+          '#fdc5b5',  // Texto título
+          '#251738',  // Scción bttn y texto input
+          '#b08497',  // Fondo input
+          '#a770a0',  // Fondos varios
+          '#9e5369'); // Seleccion proy
+        break;
+
+      case Theme.Dawn:
+        this.setColorPalette(
+          '#9f9fce',  // Primario
+          '#76789d',  // Secundario
+          '#fee8cd',  // Texto general
+          '#30405c',  // Terciario
+          '#171a36',  // Terciario oscuro
+          '#e0ae8f',  // Texto título
+          '#171a36',  // Scción bttn y texto input
+          '#e69f83',  // Fondo input
+          '#d1949d',  // Fondos varios
+          '#af5e53'); // Seleccion proy
+        break;
+
+      case Theme.Day:
+        this.setColorPalette(
+          '#d2e5db',  // Primario
+          '#a0c8ce',  // Secundario
+          '#311e11',  // Texto general
+          '#338fba',  // Terciario
+          '#024683',  // Terciario oscuro
+          '#e3eaed',  // Texto título
+          '#024683',  // Scción bttn y texto input
+          '#afe1eb',  // Fondo input
+          '#f5ecc1',  // Fondos varios
+          '#e5cd8e'); // Seleccion proy
+        break;
+      case Theme.Night:
+        this.setColorPalette(
+          '#00031c',
+          '#080d37',
+          '#e8d1b6',
+          '#15305f',
+          '#12022e',
+          '#cfc2e7',
+          '#244f80',
+          '#9ecee0',
+          '#254fb1',
+          '#08318f');
+        break;
       default:
         this.setColorPalette('#b1b0ee', '#9f99f6', '#311403', '#4b30c2', '#3117a4',
           'wheat', '#6e53e2', 'white', '#cdcdf7', '#e8e8ff');
@@ -124,7 +178,6 @@ export class Color {
    * @param dark 
    * @param darker 
    * @param title 
-   * @param bttnAction 
    * @param inputBG 
    * @param formBG 
    * @param light 
@@ -139,7 +192,6 @@ export class Color {
     document.documentElement.style.setProperty('--dark', dark);
     document.documentElement.style.setProperty('--darker', darker);
     document.documentElement.style.setProperty('--title', title);
-    document.documentElement.style.setProperty('--bttn-action', bttnAction);
     document.documentElement.style.setProperty('--input-bg', inputBG);
     document.documentElement.style.setProperty('--form-bg', formBG);
     document.documentElement.style.setProperty('--light', light);

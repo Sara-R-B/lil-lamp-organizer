@@ -1,10 +1,13 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { PomodoroState } from '../enums';
+import { State } from '../services/state';
+import { async, Observable } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-pomodoro',
-  imports: [FormsModule],
+  imports: [FormsModule, AsyncPipe],
   templateUrl: './pomodoro.html',
   styleUrl: './pomodoro.css',
 })
@@ -16,12 +19,12 @@ export class Pomodoro {
 
   PomodoroState = PomodoroState;  // Variable contenedora del enum con los estados de pomodoro
   currentSession: number = 1; // Variable que almacena la sesión actual de pomodoro
-  currentState: PomodoroState = PomodoroState.Study;  // Variable que almacena el estado de la sesión actual. Empieza con la sesión de estudio
   currentSessionMinutes: number = 0;  // Variable que almacena los minutos que faltan para acabar la sesión
   currentSessionSeconds: number = 0;  // Variable que almacena los segundos que faltan para acabar la sesión
   isRunning: boolean = false; // Variable booleana si la sesión de estudio está activa
   sessionStarted: boolean = false;  // Variable booleana que indica si se ha iniciado la sesión de estudio
   interval: any;  // Variable que almacena el intervalo de la sesión
+  currentState$: Observable<PomodoroState>;  // Variable que almacena el estado de la sesión actual. Empieza con la sesión de estudio
   //#endregion Variables
 
   /**
@@ -30,8 +33,9 @@ export class Pomodoro {
    * 
    * Constructor de la clase con la inyección del servicio necesario
    */
-  constructor(private changeDetectorSvc: ChangeDetectorRef) {
+  constructor(private changeDetectorSvc: ChangeDetectorRef, private stateSvc: State) {
     this.initializePomodoroTimer();
+    this.currentState$ = this.stateSvc.session$;
   }
 
   /**
@@ -106,18 +110,18 @@ export class Pomodoro {
    */
   playPressed() {
     this.sessionStarted = true;
-    console.log(this.sessionStarted);
     this.interval = setInterval(() => {
       // Fin de la sesión actual (estudio-chill)
       if (this.currentSessionMinutes === 0 && this.currentSessionSeconds === 0) {
         // Última sesión de todas
         if (this.currentSession === this.sessions) {
           // Fin del último descanso => Fin de toda la sesión pomodoro
-          if (this.currentState === PomodoroState.Chill) {
+          if (this.stateSvc.getSessionState() === PomodoroState.Chill) {
+            this.stateSvc.setSessionState(PomodoroState.Study);
             clearInterval(this.interval);
             return;
           }
-          // Falta el último descanso => Se cmabia el estado actual y se inicia el último descanso
+          // Falta el último descanso => Se camabia el estado actual y se inicia el último descanso
           this.restartPomodoroTimer(
             PomodoroState.Chill,
             this.chillMinutes
@@ -126,7 +130,7 @@ export class Pomodoro {
         }
 
         // Fin de la sesión actual de estudio => Se inicia la correspondiente sesión de descanso
-        if (this.currentState === PomodoroState.Study) {
+        if (this.stateSvc.getSessionState() === PomodoroState.Study) {
           this.restartPomodoroTimer(
             PomodoroState.Chill,
             this.chillMinutes
@@ -169,7 +173,7 @@ export class Pomodoro {
   private restartPomodoroTimer(state: PomodoroState, minutes: number) {
     this.currentSessionSeconds = 59;
     this.currentSessionMinutes = minutes - 1;
-    this.currentState = state;
+    this.stateSvc.setSessionState(state);
   }
 
   /**

@@ -51,6 +51,6 @@
     <!-- <p>Información sobre el estado de la sesión (Sesión actual/ Sesiones totales, temporizador y estado de la sesión (estudio o descanso))</p> -->
     <p>Session - {{currentSession}}/{{sessions}}</p>
     <p>Timer - {{getFormattedTimer()}}</p>
-    <p>{{PomodoroState[currentState]}}</p>
+    <p>{{PomodoroState[(currentState$| async)?? PomodoroState.Study]}}</p>
 </div>
 }

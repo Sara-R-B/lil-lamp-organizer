@@ -1,10 +1,13 @@
 body,
 html {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    background-color: var(--primary);
     overflow: hidden;
     margin: 0;
     height: 100%;
+    background: radial-gradient(ellipse 100% 60% at 50% 10%,
+            var(--dark) 0%,
+            var(--primary) 100%);
+    max-height: 100dvh;
 }
 
 .row {
@@ -35,7 +38,7 @@ button {
 }
 
 button:hover {
-    background: var(--bttn-action);
+    background: var(--darker);
     /* border: 4px solid var(--title); */
     outline: 4px solid var(--title);
     border: none;
@@ -44,13 +47,12 @@ button:hover {
 button:disabled {
     background: var(--dark);
     color: var(--primary);
-    /* border: 2px solid var(--bttn-action); */
-    outline: 2px solid var(--bttn-action);
+    /* border: 2px solid var(--darker); */
+    outline: 2px solid var(--darker);
     border: none;
 }
 
 label {
-    font-weight: bold;
     font-size: larger;
     color: var(--text);
 }
@@ -75,7 +77,7 @@ input[type="date"] {
     font-size: large;
     border-radius: 15px;
     border: 2px solid var(--title);
-    color: var(--bttn-action);
+    color: var(--darker);
     background-color: var(--input-bg);
     min-width: 120px;
     width: fit-content;
@@ -87,7 +89,7 @@ input[type="time"] {
     font-size: large;
     border-radius: 15px;
     border: 2px solid var(--title);
-    color: var(--bttn-action);
+    color: var(--darker);
     background-color: var(--input-bg);
     min-width: 120px;
     width: fit-content;
@@ -109,7 +111,7 @@ input[type="text"] {
     font-size: large;
     border-radius: 15px;
     border: 2px solid var(--title);
-    color: var(--bttn-action);
+    color: var(--darker);
     background-color: var(--input-bg);
 }
 
@@ -122,7 +124,7 @@ input:disabled,
 select:disabled {
     border-color: var(--dark);
     background-color: var(--pomodoro);
-    color: var(--bttn-action);
+    color: var(--darker);
     cursor: default;
 }
 
@@ -135,7 +137,7 @@ select {
     width: fit-content;
     font-size: large;
     border: 2px solid var(--title);
-    color: var(--bttn-action);
+    color: var(--darker);
     background-color: var(--input-bg);
     margin-left: 10px;
     align-self: center;
@@ -148,7 +150,7 @@ select:focus {
 
 ::placeholder {
     font-style: italic;
-    color: var(--bttn-action);
+    color: var(--darker);
 }
 
 ::-webkit-scrollbar {
@@ -158,7 +160,7 @@ select:focus {
 
 
 ::-webkit-scrollbar-track {
-    background: var(--bttn-action);
+    background: var(--darker);
     border-radius: 10px;
 }
 
@@ -176,7 +178,14 @@ select:focus {
     cursor: pointer;
 }
 
-h3{
+h3 {
     margin: 0;
     margin-bottom: 10px;
+}
+
+hr {
+    width: 100%;
+    height: 2px;
+    background-color: var(--title);
+    border: none;
 }

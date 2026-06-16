@@ -1,8 +1,37 @@
-path{
-    fill:var(--title);
+path {
+    fill: var(--darker);
 }
 
 svg {
     height: 100px;
     width: 100px;
+}
+
+.light {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    inset: -50%;
+    background: radial-gradient(at 50% 50%, var(--title) 20%, transparent 50%);
+}
+
+
+.animating {
+    animation: lightBulb 5s ease-in forwards;
+}
+
+.lamp {
+    position: relative;
+    z-index: 0;
+}
+
+@keyframes lightBulb {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }

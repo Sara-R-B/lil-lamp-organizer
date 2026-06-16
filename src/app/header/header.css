@@ -96,3 +96,10 @@ button {
     align-items: center;
     justify-content: space-between;
 }
+
+.tutorial-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}

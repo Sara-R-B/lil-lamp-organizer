@@ -21,6 +21,7 @@ export class Header implements OnInit, OnDestroy {
   date: string = '';  // Valor string de la fecha
   showingColorOptions: boolean = false; // Variable que indica si se muestra o no el seleccionador de tema
   showingSettings: boolean = false; // Variable que indica si se muestra o no el panel de configuración
+  showingTutorial$: Observable<boolean>;
 
   palettes: string[] = Object.values(Theme).filter(p => typeof p === 'string'); // Lista con todas las temáticas habilitadas
   interval: any;  // Variable contenedora del intervalo empleado en el reloj
@@ -36,6 +37,7 @@ export class Header implements OnInit, OnDestroy {
    */
   constructor(private formatter: DateFormatter,
     private changeDetectorSvc: ChangeDetectorRef, private stateSvc: State) {
+    this.showingTutorial$ = this.stateSvc.tutorial$;
   }
 
   /**
@@ -65,8 +67,14 @@ export class Header implements OnInit, OnDestroy {
 
     this.time = this.formatter.formatTime(now);
     this.date = this.formatter.formatDate(now);
+    this.stateSvc.selectColor(this.stateSvc.getTheme());
     this.changeDetectorSvc.detectChanges();
   }
+
+  openTutorial() {
+    this.stateSvc.showHideTutorial(true);
+  }
+
 
   /**
    * 

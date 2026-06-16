@@ -5,12 +5,13 @@ import { State } from '../services/state';
 import { CommonModule } from '@angular/common';
 import { Project } from "../project/project";
 import { FormsModule } from '@angular/forms';
+import { ProjectForm } from '../project-form/project-form';
 
 
 @Component({
   selector: 'app-project-ui',
   standalone: true,
-  imports: [CommonModule, FormsModule, Project],
+  imports: [CommonModule, FormsModule, Project, ProjectForm],
   templateUrl: './project-ui.html',
   styleUrl: './project-ui.css',
 })
@@ -30,16 +31,6 @@ export class ProjectUi {
   constructor(private stateSvc: State) {
     this.projects$ = this.stateSvc.projects$;
     this.selectedProject$ = this.stateSvc.selected$;
-  }
-
-  /**
-   * 
-   * @param projectName Nombre del proyecto a añadir
-   * 
-   * Método para añadir un proyecto a la aplicación
-   */
-  addProject(projectName: string) {
-    this.stateSvc.addProject(projectName);
   }
 
   /**

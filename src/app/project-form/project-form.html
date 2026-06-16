@@ -1,0 +1,57 @@
+<form class="input column" (ngSubmit)="addProject(); projectName.value= ''" #newProjectForm="ngForm">
+    <div class="row">
+
+        <button (click)="showingForm = !showingForm" class="panel">
+            @if (!showingForm) {
+            <i class="fa-solid fa-angles-down"></i>
+            } @else {
+            <i class="fa-solid fa-angles-up"></i>
+            }
+        </button>
+        <label>Add new project</label>
+        <button type="submit" [disabled]="newProjectForm.invalid"><i class="fa-solid fa-plus"></i></button>
+
+    </div>
+    <hr>
+    <div class="row">
+        <label for="projectName">Project name:</label>
+        <input type="text" placeholder="Project name..." id="projectName" name="projectName" #projectName
+            [(ngModel)]="newProject.name" required />
+    </div>
+
+    @if (showingForm) {
+    <div class="row">
+        <label for="dueDate">Due date:</label>
+        <input type="date" id="dueDate" name="dueDate" [(ngModel)]="newProject.dueDate">
+    </div>
+
+    <div class="row">
+        <label for="assignee">Assignee:</label>
+        <input id="assignee" name="assignee" type="text" placeholder="Person in charge..."
+            [(ngModel)]="newProject.assignee">
+    </div>
+
+    <div class="row">
+        <label for="newStatus">Status: </label>
+        <select id="newStatus" name="newStatus" [(ngModel)]="newProject.status">
+            <option value="" disabled selected hidden>Status</option>
+            @for(status of statusList; track status) {
+            <option [ngValue]="status">
+                {{status.toString()}}
+            </option>
+            }
+        </select>
+    </div>
+    <div class="row">
+        <label for="newPriority">Priority: </label>
+        <select id="newPriority" name="newPriority" [(ngModel)]="newProject.priority">
+            <option value="" disabled selected hidden>Priority</option>
+            @for(priority of priorityList; track priority) {
+            <option [ngValue]="priority">
+                {{priority.toString()}}
+            </option>
+            }
+        </select>
+    </div>
+    }
+</form>

@@ -1,6 +1,7 @@
 export enum PomodoroState {
     Study,
-    Chill
+    Chill,
+    // None
 }
 
 export enum Theme {
@@ -12,7 +13,11 @@ export enum Theme {
     BlackWhite = 'Black White',
     DarkTechno = 'Dark Techno',
     Royal = "Royal",
-    NightSky = "Night Sky"
+    NightSky = "Night Sky",
+    Dawn = "Dawn",
+    Day = "Day",
+    Sunset = "Sunset",
+    Night = "Night"
 }
 
 export enum Status {

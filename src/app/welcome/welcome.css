@@ -1,0 +1,60 @@
+.welcome-container {
+    display: flex;
+    height: 50dvh;
+    width: 50dvh;
+    background-color: var(--dark);
+    flex-direction: column;
+    padding: 10px;
+    border: 2px solid var(--title);
+    border-radius: 15px;
+}
+
+h2 {
+    color: var(--text);
+    margin: 0;
+}
+
+.row {
+    justify-content: space-between;
+}
+
+.tutorial {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+p {
+    text-indent: 20px;
+    white-space: pre-line;
+    text-align: justify;
+}
+
+.content {
+    width: 65%;
+}
+
+.footer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.circle {
+    width: 10px;
+    height: 10px;
+    background-color: var(--darker);
+    border-radius: 50%;
+}
+
+.on-circle {
+    width: 10px;
+    height: 10px;
+    background-color: var(--title);
+    border-radius: 50%;
+}

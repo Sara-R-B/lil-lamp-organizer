@@ -1,4 +1,4 @@
-<!-- <p>Contenedor de la informaciçon extra del componente</p> -->
+<!-- <p>Contenedor de la información extra del componente</p> -->
 <div class="column">
 
     <!-- <p>Contenedor que muestra las opciones de configuración de la tarea si no está marcada como completada</p> -->
@@ -55,16 +55,9 @@
             <p class="disabled">Due Date</p>
             }
             } @else if (task.showDueDate) {
-            @if(task.dueDate) {
             <label>Due date:</label>
-            <div>
-                <p>{{ task.dueDate | date: 'dd/MM/yyyy' }}</p>
-            </div>
-            } @else {
-            <label for="taskDueDate">Due date: </label>
             <input [disabled]="task.isCompleted" id="taskDueDate" type="date" [min]="getToday()" #dueDate
-                (input)="setDueDate(dueDate.value)">
-            }
+                (input)="setDueDate(dueDate.value)" [value]="task.dueDate">
             }
         </div>
 
@@ -88,16 +81,9 @@
             <p class="disabled">Due Time</p>
             }
             } @else if (task.showDueTime) {
-            @if(task.dueTime) {
             <label>Due Time:</label>
-            <div>
-                <p>{{ task.dueTime }}</p>
-            </div>
-            } @else {
-            <label for="taskDueTime">Due Time: </label>
             <input [disabled]="task.isCompleted" id="taskDueTime" type="time" #dueTime
-                (change)="setDueTime(dueTime.value)">
-            }
+                (change)="setDueTime(dueTime.value)" [value]="task.dueTime">
             }
         </div>
 
@@ -123,16 +109,10 @@
             }
 
             } @else if (task.showAssignee) {
-            @if(task.assignee) {
             <label>Assignee:</label>
-            <div>
-                <p>{{ task.assignee }}</p>
-            </div>
-            } @else {
-            <label class="infoText" for="taskAssignee">Assign:</label>
-            <input [disabled]="task.isCompleted" type="text" id="taskAssignee" #name placeholder="Name..." minlength="4"
-                maxlength="8" (change)="assignPerson(name.value)" />
-            }
+            <input [disabled]="task.isCompleted" type="text" id="taskAssignee" #name placeholder="Person name..."
+                minlength="3" maxlength="8" (change)="assignPerson(name.value)"
+                [value]="task.assignee !== undefined ? task.assignee : ''" />
             }
         </div>
 
@@ -158,13 +138,7 @@
             }
 
             } @else if (task.showStatus) {
-            @if(task.status) {
             <label>Status:</label>
-            <div>
-                <p>{{ task.status }}</p>
-            </div>
-            } @else {
-            <label for="taskStatus">Status: </label>
             <select [disabled]="task.isCompleted" id="taskStatus" [(ngModel)]="task.status"
                 (change)="saveConfiguration()">
                 <option value="" disabled selected hidden>Status</option>
@@ -174,7 +148,6 @@
                 </option>
                 }
             </select>
-            }
             }
         </div>
 
@@ -200,13 +173,7 @@
             }
 
             } @else if (task.showPriority) {
-            @if(task.priority) {
             <label>Priority:</label>
-            <div>
-                <p>{{ task.priority }}</p>
-            </div>
-            } @else {
-            <label for="taskPriority">Priority: </label>
             <select [disabled]="task.isCompleted" id="taskPriority" [(ngModel)]="task.priority"
                 (change)="saveConfiguration()">
                 <option value="" disabled selected hidden>Priority</option>
@@ -216,7 +183,6 @@
                 </option>
                 }
             </select>
-            }
             }
         </div>
     </div>

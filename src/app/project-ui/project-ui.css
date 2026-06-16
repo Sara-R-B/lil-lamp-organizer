@@ -15,18 +15,12 @@ h1 {
     max-height: 100%;
 }
 
-form {
-    background-color: var(--form-bg);
-    border-radius: 15px;
-    padding: 10px;
-    margin-right: 10px;
-}
-
 ul {
     display: flex;
     flex-direction: column;
-    list-style-type: none;
+    list-style: none;
     gap: 10px;
+
     margin: 0;
     padding: 0;
     flex: 1;
@@ -41,17 +35,9 @@ ul {
     margin-left: auto;
 }
 
-.plus-bttn {
-    margin-right: auto;
-}
-
 .row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    width: 100%;
-}
-
-input[type="text"] {
     width: 100%;
 }

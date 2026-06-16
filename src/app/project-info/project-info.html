@@ -56,15 +56,9 @@
             <i class="fa-solid fa-rotate-right"></i>
         </button>
         } @else {
-        @if (project.dueDate) {
         <label>Due date:</label>
-        <div>
-            <p>{{ project.dueDate |date: 'dd/MM/yyyy' }}</p>
-        </div>
-        } @else {
-        <label for="dueDate">Due date: </label>
-        <input id="dueDate" type="date" [min]="getToday()" #dueDate (input)="setDueDate(dueDate.value)">
-        }
+        <input id="dueDate" type="date" [min]="getToday()" #dueDate (input)="setDueDate(dueDate.value)"
+            [value]="project.dueDate">
         }
     </div>
     }
@@ -81,16 +75,10 @@
             <i class="fa-solid fa-rotate-right"></i>
         </button>
         } @else {
-        @if(project.assignee){
         <label>Assignee:</label>
-        <div>
-            <p> {{project.assignee}}</p>
-        </div>
-        } @else {
-        <label class="infoText" for="assignee">Assign:</label>
-        <input type="text" id="assignee" #name placeholder="Name..." minlength="4" maxlength="8"
+        <input type="text" id="assignee" #name placeholder="Name..."
+            [value]="project.assignee !== undefined ? project.assignee : ''" minlength="4" maxlength="8"
             (change)="assignPerson(name.value)" />
-        }
         }
     </div>
     }

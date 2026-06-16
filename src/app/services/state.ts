@@ -7,7 +7,7 @@ import { ITask } from '../models/task.model';
 import { Storage } from './storage';
 import { DateFormatter } from './date-formatter';
 import { Color } from './color';
-import { Theme } from '../enums';
+import { PomodoroState, Theme } from '../enums';
 
 @Injectable({
   providedIn: 'root',
@@ -17,14 +17,20 @@ import { Theme } from '../enums';
  * Servicio de estado global de la aplicación
  */
 export class State {
+
   //#region Variables
   private projectsObj = new BehaviorSubject<IProject[]>([]);  // Objeto con la lista de proyectos de la aplicación
   private selectedObj = new BehaviorSubject<IProject | null>(null); // Objeto con el proyecto seleccionado
   private themeObj = new BehaviorSubject<Theme>(Theme.DreamyViolet);  // Objeto con el tema seleccionado
+  private sessionObj = new BehaviorSubject<PomodoroState>(PomodoroState.Study);
+  private tutorialObj = new BehaviorSubject<boolean>(true);
+
 
   projects$ = this.projectsObj.asObservable();  // Observable de la lista de proyectos
   selected$ = this.selectedObj.asObservable();  // Observable del proyecto seleccionado
-  theme$ = this.themeObj.asObservable();  // Observable del tema seleccionadi
+  theme$ = this.themeObj.asObservable();  // Observable del tema seleccionado
+  session$ = this.sessionObj.asObservable();  // Observable del estado actual de pomodoro
+  tutorial$ = this.tutorialObj.asObservable();
   //#endregion Variables
 
   /**
@@ -43,7 +49,8 @@ export class State {
     private colorSvc: Color,
   ) {
     this.projectsObj.next(storageSvc.loadProjects());
-    this.themeObj.next(storageSvc.loadTheme());
+    // this.themeObj.next(storageSvc.loadTheme());
+    this.themeObj.next(this.getTheme());
     this.colorSvc.selectColor(this.themeObj.value);
   }
 
@@ -52,6 +59,18 @@ export class State {
    */
   get selectedValue(): IProject | null {
     return this.selectedObj.value;
+  }
+
+  showHideTutorial(value:boolean) {
+    this.tutorialObj.next(value);
+  }
+
+  setSessionState(state: PomodoroState) {
+    this.sessionObj.next(state);
+  }
+
+  getSessionState(): PomodoroState {
+    return this.sessionObj.value;
   }
 
   /**
@@ -65,6 +84,23 @@ export class State {
     this.storageSvc.saveTheme(theme);
   }
 
+  getTheme(): Theme {
+    const hour = new Date().getHours();
+    if (hour >= 22 || hour < 6) {
+      return Theme.Night;
+    }
+    if (hour >= 6 && hour < 9) {
+      return Theme.Dawn;
+    }
+    if (hour >= 9 && hour < 18) {
+      return Theme.Day;
+    }
+    if (hour >= 18 && hour < 22) {
+      return Theme.Sunset;
+    }
+    return Theme.DreamyViolet;
+  }
+
   //#region Projects
   /**
    * 
@@ -72,26 +108,14 @@ export class State {
    * 
    * Método para añadir un proyecto a la lista de proyectos
    */
-  addProject(projectName: string) {
-    if (this.nameValidationSvc.validateName(projectName, this.projectsObj.value)) {
+  addProject(project: IProject) {
+    if (this.nameValidationSvc.validateName(project.name, this.projectsObj.value)) {
       const now = this.formatter.formatDate(new Date);
 
       const updatedProjects = [...this.projectsObj.value,
       {
-        name: projectName,
-        creationDate: now,
-        dueDate: undefined,
-        assignee: undefined,
-        status: undefined,
-        priority: undefined,
-        isSelected: false,
-        columns: [{ name: 'Task Inbox', tasks: [] }],
-        color: 'var(--pomodoro)',
-        showCreationDate: true,
-        showDueDate: true,
-        showAssignee: true,
-        showStatus: true,
-        showPriority: true
+        ...project,
+        creationDate:now
       }]
       this.projectsObj.next(updatedProjects);
       this.storageSvc.saveProjects(updatedProjects);
@@ -377,6 +401,6 @@ export class State {
     this.projectsObj.next(updatedProjects);
     this.storageSvc.saveProjects(updatedProjects);
   }
+  //#endregion Tasks
 }
-//#endregion Tasks
 

@@ -5,9 +5,6 @@
     max-width: 300px;
     padding: 10px;
     border-radius: 15px;
-    margin-top: 10px;
-    margin-right: 10px;
-    height: 100%;
 }
 
 h1 {
@@ -15,7 +12,6 @@ h1 {
     font-size: larger;
     color: var(--text);
 }
-
 
 .row-column {
     gap: 10px;
@@ -42,25 +38,20 @@ p {
     word-break: break-all;
 }
 
-
-form {
-    border-radius: 15px;
-}
-
-.row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-}
-
-input[type="text"] {
-    width: 100%;
-}
-
 .tasks {
     flex: 1;
     overflow-x: auto;
     max-height: 100%;
-    padding-right: 4px;
+}
+
+.column-deco {
+    height: 50px;
+    width: 340px;
+}
+
+.whole-column {
+    display: flex;
+    flex-direction: column;
+    margin-right: 10px;
+    margin-top: 10px;
 }

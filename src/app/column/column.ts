@@ -4,10 +4,13 @@ import { IColumn } from '../models/column.model';
 import { Task } from "../task/task";
 import { FormsModule } from '@angular/forms';
 import { ITask } from '../models/task.model';
+import { Icon } from "../icon/icon";
+import { TaskForm } from '../task-form/task-form';
+import { Decoration } from '../decoration/decoration';
 
 @Component({
   selector: 'app-column',
-  imports: [Task, FormsModule],
+  imports: [Task, FormsModule, TaskForm, Decoration],
   templateUrl: './column.html',
   styleUrl: './column.css',
 })
@@ -16,6 +19,7 @@ export class Column {
   //#region Variables
   @Input() column!: IColumn;  // Variable con la información de la columna. Es pasada desde otro componente (su column-ui correspondiente)
   defaultColumnName: string = 'Task Inbox'; // Variable con el nombre de la columna incluída en cada proyecto por defecto
+  newTask: ITask = this.getNewTask();
   //#endregion Variables
 
   /**
@@ -25,6 +29,17 @@ export class Column {
  * Constructor de la clase con la inyección del servicio necesario
  */
   constructor(private stateSvc: State) {
+  }
+
+  /**
+ * 
+ * @returns String con la fecha del día actual
+ * 
+ * Método para conseguir la fehca del día actual
+ */
+  getToday(): string {
+    const today = new Date().toISOString().split('T')[0];
+    return today;
   }
 
   /**
@@ -58,13 +73,38 @@ export class Column {
    * 
    * Método que incluye una nueva tarea en el componente
    */
-  addTask(taskName: string) {
+  addTask() {
     const newTask: ITask = {
       id: crypto.randomUUID(),
-      name: taskName,
+      name: this.newTask.name,
       columnName: this.column.name,
       isCompleted: false,
       color: 'var(--form-bg)',
+
+      dueTime: this.newTask.dueTime,
+      dueDate: this.newTask.dueDate,
+      assignee: this.newTask.assignee,
+      status: this.newTask.status,
+      priority: this.newTask.priority,
+
+      showCreationDate: true,
+      showDueDate: true,
+      showDueTime: true,
+      showAssignee: true,
+      showStatus: true,
+      showPriority: true
+    }
+    this.stateSvc.addTask(this.column.name, newTask);
+    this.newTask = this.getNewTask();
+  }
+
+  getNewTask(): ITask {
+    return {
+      id: '',
+      name: '',
+      columnName: '',
+      isCompleted: false,
+      color: '',
 
       dueTime: undefined,
       dueDate: undefined,
@@ -78,8 +118,7 @@ export class Column {
       showAssignee: true,
       showStatus: true,
       showPriority: true
-    }
-    this.stateSvc.addTask(this.column.name, newTask);
+    };
   }
 
   /**

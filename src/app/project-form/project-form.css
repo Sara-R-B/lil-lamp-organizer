@@ -1,0 +1,40 @@
+form {
+    background-color: var(--form-bg);
+    border-radius: 15px;
+    padding: 10px;
+    margin-right: 10px;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+input[type="text"] {
+    width: 100%;
+}
+
+label {
+    white-space: nowrap;
+}
+
+button {
+    margin-left: auto;
+}
+
+.panel{
+    font-size: medium;
+    color: var(--darker);
+    background: none;
+    padding: 0;
+    margin: 0;
+    outline: none;
+}
