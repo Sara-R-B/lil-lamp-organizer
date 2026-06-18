@@ -54,6 +54,7 @@ button:disabled {
 
 label {
     font-size: larger;
+    font-weight: 600;
     color: var(--text);
 }
 
@@ -71,7 +72,7 @@ input[type="color"]::-webkit-color-swatch {
     border-radius: 15px;
 }
 
-input[type="date"] {
+input {
     appearance: none;
     height: 30px;
     font-size: large;
@@ -79,43 +80,10 @@ input[type="date"] {
     border: 2px solid var(--title);
     color: var(--darker);
     background-color: var(--input-bg);
-    min-width: 120px;
     width: fit-content;
 }
 
-input[type="time"] {
-    appearance: none;
-    height: 30px;
-    font-size: large;
-    border-radius: 15px;
-    border: 2px solid var(--title);
-    color: var(--darker);
-    background-color: var(--input-bg);
-    min-width: 120px;
-    width: fit-content;
-}
-
-input[type="time"]:focus {
-    outline: none;
-    border-color: var(--dark);
-}
-
-
-input[type="date"]:focus {
-    outline: none;
-    border-color: var(--dark);
-}
-
-input[type="text"] {
-    height: 30px;
-    font-size: large;
-    border-radius: 15px;
-    border: 2px solid var(--title);
-    color: var(--darker);
-    background-color: var(--input-bg);
-}
-
-input[type="text"]:focus {
+input:focus {
     outline: none;
     border-color: var(--dark);
 }

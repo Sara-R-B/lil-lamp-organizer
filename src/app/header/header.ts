@@ -67,7 +67,7 @@ export class Header implements OnInit, OnDestroy {
 
     this.time = this.formatter.formatTime(now);
     this.date = this.formatter.formatDate(now);
-    this.stateSvc.selectColor(this.stateSvc.getTheme());
+    // this.stateSvc.selectColor(this.stateSvc.getTheme());
     this.changeDetectorSvc.detectChanges();
   }
 

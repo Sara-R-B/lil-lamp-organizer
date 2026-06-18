@@ -66,14 +66,14 @@ export class Pomodoro {
    * Método para decrementar los minutos de la sesión de estudio de 10 en 10 minutos teniendo como mínimo 25 minutos de estudio
    */
   decreaseStudyMinutes() {
-    this.studyMinutes <= 25 ? 25 : this.studyMinutes -= 10;
+    this.studyMinutes <= 25 ? 25 : this.studyMinutes -= 5;
   }
 
   /**
    * Método para incrementar los minutos de la sesión de estudio de 10 en 10 minutos teniendo como máximo 120 minutos (2 horas) de estudio
    */
   increaseStudyMinutes() {
-    this.studyMinutes >= 120 ? 120 : this.studyMinutes += 10;
+    this.studyMinutes >= 120 ? 120 : this.studyMinutes += 5;
   }
 
   /**

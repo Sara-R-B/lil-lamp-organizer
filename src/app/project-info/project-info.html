@@ -56,8 +56,8 @@
             <i class="fa-solid fa-rotate-right"></i>
         </button>
         } @else {
-        <label>Due date:</label>
-        <input id="dueDate" type="date" [min]="getToday()" #dueDate (input)="setDueDate(dueDate.value)"
+        <label for="projDueDate">Due date:</label>
+        <input id="projDueDate" type="date" [min]="getToday()" #dueDate (input)="setDueDate(dueDate.value)"
             [value]="project.dueDate">
         }
     </div>
@@ -75,8 +75,8 @@
             <i class="fa-solid fa-rotate-right"></i>
         </button>
         } @else {
-        <label>Assignee:</label>
-        <input type="text" id="assignee" #name placeholder="Name..."
+        <label for="projAssignee">Assignee:</label>
+        <input type="text" id="projAssignee" #name placeholder="Name..."
             [value]="project.assignee !== undefined ? project.assignee : ''" minlength="4" maxlength="8"
             (change)="assignPerson(name.value)" />
         }

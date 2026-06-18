@@ -1,18 +1,6 @@
 <form class="input column" (ngSubmit)="addProject(); projectName.value= ''" #newProjectForm="ngForm">
-    <div class="row">
+    <label>Add new project</label>
 
-        <button (click)="showingForm = !showingForm" class="panel">
-            @if (!showingForm) {
-            <i class="fa-solid fa-angles-down"></i>
-            } @else {
-            <i class="fa-solid fa-angles-up"></i>
-            }
-        </button>
-        <label>Add new project</label>
-        <button type="submit" [disabled]="newProjectForm.invalid"><i class="fa-solid fa-plus"></i></button>
-
-    </div>
-    <hr>
     <div class="row">
         <label for="projectName">Project name:</label>
         <input type="text" placeholder="Project name..." id="projectName" name="projectName" #projectName
@@ -54,4 +42,15 @@
         </select>
     </div>
     }
+
+    <div class="row">
+        <button (click)="showingForm = !showingForm" class="panel">
+            @if (!showingForm) {
+            <i class="fa-solid fa-angles-down"></i>
+            } @else {
+            <i class="fa-solid fa-angles-up"></i>
+            }
+        </button>
+        <button type="submit" [disabled]="newProjectForm.invalid"><i class="fa-solid fa-plus"></i></button>
+    </div>
 </form>

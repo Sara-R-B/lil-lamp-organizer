@@ -28,6 +28,11 @@ export class Welcome {
       target: 'Project creation',
       instruction: 'With this form, you can create new projects. You only need to add a name for it to be valid, however, you can also include additional information. It is possible to change the extra infromation once the project has been created.',
       image: ''
+    },
+    {
+      target: 'Column panel',
+      instruction: 'Once you select a project, its column panel will appear. Here, you can organize your tasks into different columns. You can easily add new ones using this form, it only requires a name.',
+      image: ''
     }
   ]
 

@@ -49,8 +49,8 @@ export class State {
     private colorSvc: Color,
   ) {
     this.projectsObj.next(storageSvc.loadProjects());
-    // this.themeObj.next(storageSvc.loadTheme());
-    this.themeObj.next(this.getTheme());
+    this.themeObj.next(storageSvc.loadTheme());
+    // this.themeObj.next(this.getTheme());
     this.colorSvc.selectColor(this.themeObj.value);
   }
 
@@ -84,22 +84,22 @@ export class State {
     this.storageSvc.saveTheme(theme);
   }
 
-  getTheme(): Theme {
-    const hour = new Date().getHours();
-    if (hour >= 22 || hour < 6) {
-      return Theme.Night;
-    }
-    if (hour >= 6 && hour < 9) {
-      return Theme.Dawn;
-    }
-    if (hour >= 9 && hour < 18) {
-      return Theme.Day;
-    }
-    if (hour >= 18 && hour < 22) {
-      return Theme.Sunset;
-    }
-    return Theme.DreamyViolet;
-  }
+  // getTheme(): Theme {
+  //   const hour = new Date().getHours();
+  //   if (hour >= 22 || hour < 6) {
+  //     return Theme.Night;
+  //   }
+  //   if (hour >= 6 && hour < 9) {
+  //     return Theme.Dawn;
+  //   }
+  //   if (hour >= 9 && hour < 18) {
+  //     return Theme.Day;
+  //   }
+  //   if (hour >= 18 && hour < 22) {
+  //     return Theme.Sunset;
+  //   }
+  //   return Theme.DreamyViolet;
+  // }
 
   //#region Projects
   /**
