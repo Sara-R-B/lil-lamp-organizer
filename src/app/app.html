@@ -5,12 +5,13 @@
 
   <app-pomodoro class="pomodoro"></app-pomodoro>
 
-  <!-- @if (showingTutorial$| async) {
+  @if (showingTutorial$| async) {
   <div class="welcome">
     <app-welcome></app-welcome>
   </div>
-  } -->
-  <div class="main-layout">
+  }
+  @if(background$|async; as backgrnd) {
+  <div class="main-layout background" [style.background-image]="'url(' + backgrnd + ')'">
     <div class="projects">
       <app-project-ui></app-project-ui>
     </div>
@@ -25,4 +26,11 @@
     }
     }
   </div>
+  }
+
+  <!-- @if(background$|async; as backgrnd) {
+  <div class="background-container">
+    <img class="background" [src]="backgrnd">
+  </div>
+  } -->
 </div>

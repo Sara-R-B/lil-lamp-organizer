@@ -19,11 +19,11 @@ export class Color {
     switch (theme) {
       case Theme.DreamyViolet:
         this.setColorPalette('#b1b0ee', '#9f99f6', '#310303', '#4b30c2', '#3117a4',
-          'wheat', '#6e53e2', 'white', '#cdcdf7', '#e8e8ff');
+          'wheat', 'white', '#cdcdf7', '#e8e8ff');
         break;
       case Theme.Aquatic:
         this.setColorPalette('#afeee8', '#63d4c9', '#083d38', '#2289a0', '#0b566f',
-          'wheat', 'hsl(180, 62%, 43%)', 'white', 'hsl(174, 72%, 89%)', 'hsl(174, 100%, 95%)');
+          'wheat', 'white', 'hsl(174, 72%, 89%)', 'hsl(174, 100%, 95%)');
         break;
       case Theme.Fall:
         this.setColorPalette(
@@ -33,7 +33,6 @@ export class Color {
           '#271006',  // Terciario
           '#170d09',  // Terciario oscuro
           '#d0a070',  // Texto título
-          '#170d09',  // Scción bttn y texto input
           '#b0a384',  // Fondo input
           '#7c6403',  // Fondos varios
           '#8e864b ' // Seleccion proy
@@ -41,7 +40,7 @@ export class Color {
         break;
       case Theme.DarkPurple:
         this.setColorPalette('hsl(244, 81%, 32%)', 'hsl(244, 54%, 48%)', 'hsl(54, 42%, 81%)', 'hsl(250, 39%, 52%)',
-          'hsl(250, 45%, 39%)', '#dfb38d', 'hsl(276, 56%, 30%)', 'hsl(275, 56%, 66%)', 'hsl(253, 86%, 57%)', 'hsl(257, 73%, 38%)');
+          'hsl(250, 45%, 39%)', '#dfb38d', 'hsl(275, 56%, 66%)', 'hsl(253, 86%, 57%)', 'hsl(257, 73%, 38%)');
         break;
       case Theme.BlackWhite:
         this.setColorPalette(
@@ -51,7 +50,6 @@ export class Color {
           '#6e6b7a',
           '#46404d',
           '#d6d0cc',
-          '#898fb2',
           'hsl(0, 0%, 8%)',
           '#593e3a',
           '#745752');
@@ -65,7 +63,6 @@ export class Color {
           '#00111f',
           '#032d4f',
           '#e0deac',
-          '#001423',
           '#5d88aa',
           '#000000',
           '#348fda');
@@ -78,7 +75,6 @@ export class Color {
           '#551f22',
           'hsl(0, 73%, 10%)',
           '#e7d8c2',
-          'rgb(83, 60, 33)',
           'hsl(0, 10%, 63%)',
           'hsl(0, 10%, 38%)',
           'hsl(0, 10%, 63%)');
@@ -91,7 +87,6 @@ export class Color {
           '#1a012c',
           '#0a0011',
           '#cfc2e7',
-          '#402841',
           'hsl(280, 24%, 70%)',
           '#301939',
           '#584511');
@@ -104,12 +99,11 @@ export class Color {
           '#15305f',
           '#0a0011',
           '#cfc2e7',
-          '#244f80',
           '#9ecee0',
           '#254fb1',
           '#08318f');
         break;
-      case Theme.Sunset:
+      case Theme.Sunset:  // --- YA ESTÁ --- //
         this.setColorPalette(
           '#907eb8',  // Primario//
           '#68548d',  // Secundario//
@@ -117,12 +111,11 @@ export class Color {
           '#330c60',  // Terciario//
           '#13053b',  // Terciario oscuro//
           '#fdc5b5',  // Texto título//
-          '#13053b',  // Scción bttn y texto input//
           '#e9dfab',  // Fondo input
           '#b89ab9',  // Fondos varios//
           '#d59f93'); // Seleccion proy
         break;
-      case Theme.Night:
+      case Theme.Night:   // --- YA ESTÁ --- //
         this.setColorPalette(
           '#080813',  // Primario //
           '#2d2d4d',  // Secundario //
@@ -130,44 +123,41 @@ export class Color {
           '#43437a',
           '#4f4f9d',
           '#cfffff',
-          '#4f4f9d',//no hace nada
           '#b3b3b3',
           '#4f4f9d',
           '#181631');
         break;
+
       case Theme.Dawn:
         this.setColorPalette(
-     '#9f9fce',  // Primario
-          '#76789d',  // Secundario
-          '#fee8cd',  // Texto general
-          '#30405c',  // Terciario
+          '#e69f83',  // Primario
+          '#9f9fce',  // Secundario
+          '#171a36',  // Texto general
+          '#4f4c6c',  // Terciario
           '#171a36',  // Terciario oscuro
-          '#e0ae8f',  // Texto título
-          '#171a36',  // Scción bttn y texto input
-          '#e69f83',  // Fondo input
+          '#ffcaa8',  // Texto título
+          '#fbd9ac',  // Fondo input
           '#d1949d',  // Fondos varios
-          '#af5e53'); // Seleccion proy
+          '#aa7882'); // Seleccion proy
         break;
 
-
-
-      case Theme.Day:
+      case Theme.Day:  // --- YA ESTÁ --- //
         this.setColorPalette(
           '#d2e5db',  // Primario
           '#a0c8ce',  // Secundario
-          '#311e11',  // Texto general
+          '#2f3358',  // Texto general
           '#338fba',  // Terciario
           '#024683',  // Terciario oscuro //
-          '#e3eaed',  // Texto título
-          '#024683',  // Scción bttn y texto input //
-          '#afe1eb',  // Fondo input
-          '#f5ecc1',  // Fondos varios
-          '#e5cd8e'); // Seleccion proy
+          '#f9f1e4',  // Texto título
+          '#f5ecc1',  // Fondo input
+          '#e5cd8e',  // Fondos varios
+          '#f5ecc1'); // Seleccion proy
         break;
+
 
       default:
         this.setColorPalette('#b1b0ee', '#9f99f6', '#311403', '#4b30c2', '#3117a4',
-          'wheat', '#6e53e2', 'white', '#cdcdf7', '#e8e8ff');
+          'wheat', 'white', '#cdcdf7', '#e8e8ff');
         break;
     }
   }
@@ -187,7 +177,7 @@ export class Color {
    * Método que le aplica los colores del tema seleccionado a la aplicación
    */
   setColorPalette(primary: string, pomodoro: string, text: string, dark: string, darker: string, title: string,
-    bttnAction: string, inputBG: string, formBG: string, light: string) {
+    inputBG: string, formBG: string, light: string) {
     document.documentElement.style.setProperty('--primary', primary);
     document.documentElement.style.setProperty('--pomodoro', pomodoro);
     document.documentElement.style.setProperty('--text', text);

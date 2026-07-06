@@ -19,8 +19,10 @@
     display: flex;
     flex: 1;
     min-height: 0;
-    margin: 10px;
+    /* margin: 10px; */
+    padding: 10px;
 }
+
 .app-container {
     height: 100dvh;
     display: flex;
@@ -36,4 +38,25 @@
     background-color: rgba(0, 0, 0, 0.5);
     align-items: center;
     justify-content: center;
+}
+
+.background {
+    background-size: contain;
+    background-position: center;
+    background-repeat: repeat-x;
+}
+
+.background-container {
+    position: fixed;
+    z-index: -1;
+    height: 100%;
+    width: 100%;
+
+}
+
+/* Para pantalla en vertical*/
+@media (orientation: portrait) {
+    .background {
+        background-size: auto 100%;
+    }
 }

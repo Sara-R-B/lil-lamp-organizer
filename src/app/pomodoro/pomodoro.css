@@ -11,6 +11,7 @@ form {
     margin: 0px -8px 0px -8px;
     padding: 10px;
     border-bottom: 2px solid var(--title);
+    height: 50px;
 }
 
 .input button {

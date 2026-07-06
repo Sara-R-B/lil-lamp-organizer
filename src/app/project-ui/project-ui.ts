@@ -39,7 +39,7 @@ export class ProjectUi {
    * 
    * Método para borrar un proyecto de la aplicación
    */
-  removeProject(project: IProject) {
-    this.stateSvc.removeProject(project);
-  }
+  // removeProject(project: IProject) {
+  //   this.stateSvc.removeProject(project);
+  // }
 }

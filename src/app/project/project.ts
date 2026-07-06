@@ -30,6 +30,7 @@ export class Project {
    * Método que le indica al estado global de la aplicación que se quiere borrar este proyecto
    */
   removeProject() {
+    console.log("Se ejecuta el de project")
     this.stateSvc.removeProject(this.project)
   }
 

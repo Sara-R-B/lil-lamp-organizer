@@ -17,22 +17,47 @@ export class Welcome {
     {
       target: 'Introduction',
       instruction: 'Welcome to Lil Lamp Study Helper! Where I, your personal desk lamp, am here to help you stop procrastinating and start working.',
-      image: ''
+      images: ['assets/tutorial/LilLamp_Beauty.png']
     },
     {
       target: 'Pomodoro',
       instruction: "Here you can configure the study or work session. Decide how many Pomodoro iterations you want to do and the duration of each type of session, then press play for the timer to start counting.\nOnce the session has started, you won't be able to change it. If you need to pause it or want to start over just press de pause button or the stop button.",
-      image: ''
+      images: ['assets/tutorial/Pomodoro_1.png', 'assets/tutorial/Pomodoro_2.png']
     },
     {
       target: 'Project creation',
       instruction: 'With this form, you can create new projects. You only need to add a name for it to be valid, however, you can also include additional information. It is possible to change the extra infromation once the project has been created.',
-      image: ''
+      images: ['assets/tutorial/Projects_1.png']
     },
     {
       target: 'Column panel',
       instruction: 'Once you select a project, its column panel will appear. Here, you can organize your tasks into different columns. You can easily add new ones using this form, it only requires a name.',
-      image: ''
+      images: ['assets/tutorial/Columns_1.png']
+    },
+    {
+      target: 'Task inbox column',
+      instruction: "When you select a project, you may notice that there is a column you didn't include. This column is included by default in every project.\nHere you can add new tasks just like you added a project, but with this form instead.",
+      images: []
+    },
+    {
+      target: 'Column creation',
+      instruction: "Once you have selected a project, you can add new columns by entering a name in this form and pressing the add button.",
+      images: []
+    },
+    {
+      target: 'Columns',
+      instruction: 'Columns are just containers to organize your tasks. They only have a name, abutton to remove them, and a display of the tasks assigned to them. If you remove a column that contains any tasks, all the tasks will also be removed.',
+      images: []
+    },
+    {
+      target: 'Tasks',
+      instruction: 'Here you can view and modify all the details about your task. You can easily move it to a new column by dragging it across the screen. You can also remove it completely.',
+      images: []
+    },
+    {
+      target: "That's all for now, it's time to get to work!",
+      instruction: '',
+      images: ['assets/tutorial/LilLamp_Beauty.png']
     }
   ]
 
@@ -49,10 +74,13 @@ export class Welcome {
   }
 
   getTarget(): string {
-    console.log("Index " + this.index);
-    return this.instructions[this.index % this.instructions.length].target;
+    return this.instructions[this.index].target;
   }
   getInstruction(): string {
-    return this.instructions[this.index % this.instructions.length].instruction;
+    return this.instructions[this.index].instruction;
+  }
+
+  getImages(): string[] {
+    return this.instructions[this.index]?.images ?? [];
   }
 }

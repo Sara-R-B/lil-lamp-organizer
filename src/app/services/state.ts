@@ -8,6 +8,7 @@ import { Storage } from './storage';
 import { DateFormatter } from './date-formatter';
 import { Color } from './color';
 import { PomodoroState, Theme } from '../enums';
+import { Background } from './background';
 
 @Injectable({
   providedIn: 'root',
@@ -24,6 +25,7 @@ export class State {
   private themeObj = new BehaviorSubject<Theme>(Theme.DreamyViolet);  // Objeto con el tema seleccionado
   private sessionObj = new BehaviorSubject<PomodoroState>(PomodoroState.Study);
   private tutorialObj = new BehaviorSubject<boolean>(true);
+  private backgroundObj = new BehaviorSubject<string>('');
 
 
   projects$ = this.projectsObj.asObservable();  // Observable de la lista de proyectos
@@ -31,6 +33,7 @@ export class State {
   theme$ = this.themeObj.asObservable();  // Observable del tema seleccionado
   session$ = this.sessionObj.asObservable();  // Observable del estado actual de pomodoro
   tutorial$ = this.tutorialObj.asObservable();
+  background$ = this.backgroundObj.asObservable();
   //#endregion Variables
 
   /**
@@ -47,10 +50,12 @@ export class State {
     private storageSvc: Storage,
     private formatter: DateFormatter,
     private colorSvc: Color,
+    private backgroundSvc: Background
   ) {
     this.projectsObj.next(storageSvc.loadProjects());
-    this.themeObj.next(storageSvc.loadTheme());
-    // this.themeObj.next(this.getTheme());
+    // this.themeObj.next(storageSvc.loadTheme());
+    this.themeObj.next(this.getTheme());
+    this.backgroundObj.next(this.backgroundSvc.selectBackground(this.themeObj.value));
     this.colorSvc.selectColor(this.themeObj.value);
   }
 
@@ -61,7 +66,7 @@ export class State {
     return this.selectedObj.value;
   }
 
-  showHideTutorial(value:boolean) {
+  showHideTutorial(value: boolean) {
     this.tutorialObj.next(value);
   }
 
@@ -80,26 +85,28 @@ export class State {
    * Métido para aplicar y guardar el método seleccionado
    */
   selectColor(theme: Theme) {
+    this.themeObj.next(this.getTheme());
     this.colorSvc.selectColor(theme);
+    this.backgroundObj.next(this.backgroundSvc.selectBackground(theme));
     this.storageSvc.saveTheme(theme);
   }
 
-  // getTheme(): Theme {
-  //   const hour = new Date().getHours();
-  //   if (hour >= 22 || hour < 6) {
-  //     return Theme.Night;
-  //   }
-  //   if (hour >= 6 && hour < 9) {
-  //     return Theme.Dawn;
-  //   }
-  //   if (hour >= 9 && hour < 18) {
-  //     return Theme.Day;
-  //   }
-  //   if (hour >= 18 && hour < 22) {
-  //     return Theme.Sunset;
-  //   }
-  //   return Theme.DreamyViolet;
-  // }
+  getTheme(): Theme {
+    const hour = new Date().getHours();
+    if (hour >= 22 || hour < 6) {
+      return Theme.Night;
+    }
+    if (hour >= 6 && hour < 9) {
+      return Theme.Dawn;
+    }
+    if (hour >= 9 && hour < 18) {
+      return Theme.Day;
+    }
+    if (hour >= 18 && hour < 22) {
+      return Theme.Sunset;
+    }
+    return Theme.DreamyViolet;
+  }
 
   //#region Projects
   /**
@@ -115,7 +122,7 @@ export class State {
       const updatedProjects = [...this.projectsObj.value,
       {
         ...project,
-        creationDate:now
+        creationDate: now
       }]
       this.projectsObj.next(updatedProjects);
       this.storageSvc.saveProjects(updatedProjects);

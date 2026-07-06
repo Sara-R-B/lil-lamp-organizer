@@ -1,16 +1,18 @@
 .welcome-container {
     display: flex;
     height: 50dvh;
+    min-height: fit-content;
     width: 50dvh;
-    background-color: var(--dark);
+    background-color: var(--darker);
     flex-direction: column;
     padding: 10px;
     border: 2px solid var(--title);
     border-radius: 15px;
+    color: var(--title);
 }
 
 h2 {
-    color: var(--text);
+    color: var(--title);
     margin: 0;
 }
 
@@ -48,7 +50,7 @@ p {
 .circle {
     width: 10px;
     height: 10px;
-    background-color: var(--darker);
+    background-color: var(--dark);
     border-radius: 50%;
 }
 
@@ -57,4 +59,20 @@ p {
     height: 10px;
     background-color: var(--title);
     border-radius: 50%;
+}
+
+img{
+    height: 100%;
+    width: 100%;
+}
+
+.image{
+    display: flex;
+    justify-content: center;
+}   
+
+.images{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }

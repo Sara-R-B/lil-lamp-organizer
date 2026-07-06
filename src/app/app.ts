@@ -9,6 +9,7 @@ import { FormsModule } from '@angular/forms';
 import { Pomodoro } from './pomodoro/pomodoro';
 import { ProjectUi } from "./project-ui/project-ui";
 import { Welcome } from "./welcome/welcome";
+import { Theme } from './enums';
 
 @Component({
   selector: 'app-root',
@@ -23,12 +24,13 @@ export class App {
   projects$: Observable<IProject[]>;  //Variable readonly de la lista de proyectos
   selectedProject$?: Observable<IProject | null>; //Variable readonly del proyecto seleccionado, puede no haber un proyecto seleccionado en el momento
   showingTutorial$: Observable<boolean>;
+  background$: Observable<string>;
 
   constructor(private stateSvc: State) {
     // Asiganción del valor de las variables desde el estado central de la aplicación
     this.projects$ = this.stateSvc.projects$;
     this.selectedProject$ = this.stateSvc.selected$;
     this.showingTutorial$ = this.stateSvc.tutorial$;
+    this.background$ = this.stateSvc.background$;
   }
-
 }

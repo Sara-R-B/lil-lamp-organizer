@@ -4,9 +4,9 @@ html {
     overflow: hidden;
     margin: 0;
     height: 100%;
-    background: radial-gradient(ellipse 100% 60% at 50% 10%,
+    /* background: radial-gradient(ellipse 100% 60% at 50% 10%,
             var(--dark) 0%,
-            var(--primary) 100%);
+            var(--primary) 100%); */
     max-height: 100dvh;
 }
 
@@ -20,7 +20,6 @@ html {
 button {
     background-color: var(--dark);
     color: var(--title);
-    /* border: 2px solid var(--title); */
     border: none;
     outline: 2px solid var(--title);
     min-width: 50px;
@@ -39,7 +38,6 @@ button {
 
 button:hover {
     background: var(--darker);
-    /* border: 4px solid var(--title); */
     outline: 4px solid var(--title);
     border: none;
 }
