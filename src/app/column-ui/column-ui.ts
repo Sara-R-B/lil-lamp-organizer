@@ -17,6 +17,7 @@ import { IProject } from '../models/project.model';
 export class ColumnUi {
   //#region Variables
   selectedProject$?: Observable<IProject | null>; // Variable readonly con el proyecto seleccionado actual
+  animating: boolean = false;
   //#endregion Variables
 
   /**

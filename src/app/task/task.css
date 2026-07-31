@@ -22,7 +22,6 @@ p {
 }
 
 .complete {
-  opacity: 0;
   margin-left: auto;
 }
 
@@ -68,4 +67,39 @@ button.complete {
   padding: 10px;
   height: fit-content;
   margin-top: 10px;
+}
+
+
+#remove-task-container {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#remove-task-menu {
+  border-radius: 15px;
+  height: 250px;
+  width: 400px;
+  background-color: var(--darker);
+  border: 2px solid var(--title);
+  box-sizing: border-box;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+#remove-task-menu p {
+  color: var(--title);
+  word-break: keep-all;
+}
+
+.special{
+  font-weight: bold;
+  font-size: xx-large;
 }

@@ -9,16 +9,32 @@ svg {
 
 .light {
     position: absolute;
+    z-index: -2;
+    top: 0;
+    left: 0;
+    inset: -50%;
+    background: radial-gradient(at 50% 50%, #feeaa6 15%, #f4bb8a 20%, transparent 40%);
+    /* background: radial-gradient(at 50% 50%, var(--title) 20%, transparent 50%); */
+    opacity: 0;
+}
+
+.small-light {
+    position: absolute;
     z-index: -1;
     top: 0;
     left: 0;
     inset: -50%;
-    background: radial-gradient(at 50% 50%, var(--title) 20%, transparent 50%);
+    background: radial-gradient(at 50% 50%, #f8f4d4 5%, transparent 10%);
+    opacity: 0;
 }
 
 
-.animating {
-    animation: lightBulb 5s ease-in forwards;
+.turning-on {
+    animation: lightBulbOn 5s ease-in forwards;
+}
+
+.turning-off {
+    animation: lightBulbOff 5s ease-in forwards;
 }
 
 .lamp {
@@ -26,12 +42,22 @@ svg {
     z-index: 0;
 }
 
-@keyframes lightBulb {
+@keyframes lightBulbOn {
     from {
         opacity: 0;
     }
 
     to {
         opacity: 1;
+    }
+}
+
+@keyframes lightBulbOff {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
     }
 }

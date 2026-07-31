@@ -20,6 +20,7 @@ export class Column {
   @Input() column!: IColumn;  // Variable con la información de la columna. Es pasada desde otro componente (su column-ui correspondiente)
   defaultColumnName: string = 'Task Inbox'; // Variable con el nombre de la columna incluída en cada proyecto por defecto
   newTask: ITask = this.getNewTask();
+  showingRemoveMenu: boolean = false;
   //#endregion Variables
 
   /**

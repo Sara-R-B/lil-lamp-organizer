@@ -115,6 +115,7 @@ export class Color {
           '#b89ab9',  // Fondos varios//
           '#d59f93'); // Seleccion proy
         break;
+
       case Theme.Night:   // --- YA ESTÁ --- //
         this.setColorPalette(
           '#080813',  // Primario //

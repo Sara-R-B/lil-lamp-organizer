@@ -14,6 +14,7 @@ import { ProjectInfo } from "../project-info/project-info";
 export class Project {
   //#region Variables
   @Input() project!: IProject;  // Variable con la información del proyecto. Es pasada desde otro componente (su project-ui correspondiente)
+  showingRemoveMenu: boolean = false;
   //#endregion Variables
 
   /**

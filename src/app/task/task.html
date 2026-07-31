@@ -4,7 +4,7 @@
 
     <!-- <p>Contenedor de la información obligatoria de la tarea</p> -->
     <div class="container">
-        <button class="remove" (click)="removeTask()"><i class="fa-solid fa-xmark"></i></button>
+        <button class="remove" (click)="showingRemoveMenu = true"><i class="fa-solid fa-xmark"></i></button>
         <p>{{task.name}}</p>
         <!-- <p>Botón para indicar la tarea como completada</p> -->
         <button class="complete" (click)="onCompleted()">
@@ -19,3 +19,18 @@
         <app-task-info class="taskInfo" [task]="task"></app-task-info>
     </div>
 </div>
+
+@if(showingRemoveMenu){
+<div id="remove-task-container">
+    <div id="remove-task-menu">
+        <p>You are about to remove the project: </p>
+        <p class="special">
+            {{task.name}}
+        </p>
+        <div class="row">
+            <button (click)="removeTask()">Continue</button>
+            <button (click)="showingRemoveMenu = false">Cancel</button>
+        </div>
+    </div>
+</div>
+}

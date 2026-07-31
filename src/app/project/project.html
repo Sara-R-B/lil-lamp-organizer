@@ -2,7 +2,7 @@
 <div class="container" [ngStyle]="{'background-color': project.color}">
     <!-- <p>Contenedor de la información obligatoria del proyecto</p> -->
     <div class="project">
-        <button (click)="removeProject()"><i class="fa-solid fa-xmark"></i></button>
+        <button (click)="showingRemoveMenu=true"><i class="fa-solid fa-xmark"></i></button>
         <button [class.isSelected]="project.isSelected" class="select" (click)="selectProject()">
             <p>{{project.name}}</p>
         </button>
@@ -13,3 +13,18 @@
     <app-project-info [project]="this.project"></app-project-info>
     }
 </div>
+
+@if(showingRemoveMenu){
+<div id="remove-project-container">
+    <div id="remove-project-menu">
+        <p>You are about to remove the project: </p>
+        <p class="special">
+            {{project.name}}
+        </p>
+        <div class="row">
+            <button (click)="removeProject()">Continue</button>
+            <button (click)="showingRemoveMenu = false">Cancel</button>
+        </div>
+    </div>
+</div>
+}

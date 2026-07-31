@@ -48,11 +48,58 @@ form {
     margin: 0px -8px 0px -8px;
     padding: 10px;
     border-bottom: 2px solid var(--title);
-    gap:50px;
+    gap: 50px;
 }
 
-p{
-  font-size:larger;
-  color: var(--text);
-  font-weight: bold;
+p {
+    font-size: larger;
+    color: var(--text);
+    font-weight: bold;
+}
+
+
+#finished {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.5);
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#reward-img {
+    height: 100dvh;
+}
+
+img {
+    animation: showIsFinished 5s forwards;
+    animation: pulse infinite linear 1s;
+}
+
+#close-reward{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+@keyframes pulse {
+    25% {
+        transform: scale(0.95);
+    }
+
+    75% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes showIsFinished {
+    from {
+        opacity: 0;
+    }
+
+    40% {
+        opacity: 1;
+    }
 }

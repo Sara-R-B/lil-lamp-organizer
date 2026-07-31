@@ -56,3 +56,31 @@ form .row {
 input[type="text"] {
     width: 100%;
 }
+
+.top-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    max-height: 93px;
+}
+
+img:hover {
+    /* scale: 1.5; */
+    cursor: pointer;
+}
+
+
+
+img.talking {
+    animation: talk 10 linear 0.5s;
+}
+
+@keyframes talk {
+    25% {
+        transform: scale(0.95);
+    }
+
+    75% {
+        transform: scale(1.05);
+    }
+}

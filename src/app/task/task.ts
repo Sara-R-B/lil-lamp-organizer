@@ -14,6 +14,7 @@ export class Task {
   //#region Variables
   @Input() task!: ITask;  // Variable con la información de la tarea. Es pasada desde otro componente (su columna correspondiente)
   isDragging: boolean = false;  // Variable que indica si se está arrastrando o no el componente
+  showingRemoveMenu: boolean = false;
   //#endregion Variables
 
   /**

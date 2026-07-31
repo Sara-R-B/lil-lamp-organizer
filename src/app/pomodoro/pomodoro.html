@@ -49,7 +49,22 @@
     <p>Session - {{currentSession}}/{{sessions}}</p>
     <p>Timer - {{getFormattedTimer()}}</p>
     <p>{{PomodoroState[(currentState$| async)?? PomodoroState.Study]}}</p>
-        <!-- <p>Botón para pausar la sesión</p> -->
+    <!-- <p>Botón para pausar la sesión</p> -->
     <button (click)="onPressed(); pausePressed() "><i class="fa-solid fa-pause"></i></button>
+
+    @if(currentSessionSeconds <= 10 && currentSessionMinutes===0 && (currentState$|async)===PomodoroState.Chill &&
+        currentSession <sessions) { <p>Almost time to go back to work</p>
+        }
+
+        @if(currentSessionSeconds <= 10 && currentSessionMinutes===0 && (currentState$|async)===PomodoroState.Study) {
+            <p>Almost time to take a nice break</p>
+            }
+</div>
+}
+
+@if(isFinished) {
+<div id="finished">
+    <button (click)="isFinished = false" id="close-reward"><i class="fa-solid fa-xmark"></i></button>
+    <img src="assets/Reward.png" id="reward-img">
 </div>
 }

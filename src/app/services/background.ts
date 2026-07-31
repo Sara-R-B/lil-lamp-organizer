@@ -7,15 +7,16 @@ import { Theme } from '../enums';
 export class Background {
   selectBackground(theme: Theme): string {
     switch (theme) {
+      case Theme.Fall:
+        return 'assets/backgrounds/Fall.png';
       case Theme.Day:
-        return 'assets/backgrounds/Day_Placeholder.png';
-
+        return 'assets/backgrounds/Day.png';
       case Theme.Dawn:
-        return 'assets/backgrounds/Dawn_Placeholder.png';
+        return 'assets/backgrounds/Sunrise.png';
       case Theme.Night:
-        return 'assets/backgrounds/Night_Placeholder.png';
+        return 'assets/backgrounds/Night.png';
       case Theme.Sunset:
-        return 'assets/backgrounds/Sunset_Placeholder.png';
+        return 'assets/backgrounds/Sunset.png';
 
       default:
         return '';

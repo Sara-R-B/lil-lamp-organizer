@@ -26,6 +26,7 @@ export class State {
   private sessionObj = new BehaviorSubject<PomodoroState>(PomodoroState.Study);
   private tutorialObj = new BehaviorSubject<boolean>(true);
   private backgroundObj = new BehaviorSubject<string>('');
+  private sessionStartedObj = new BehaviorSubject<boolean>(false);  // Variable booleana que indica si se ha iniciado la sesión de estudio
 
 
   projects$ = this.projectsObj.asObservable();  // Observable de la lista de proyectos
@@ -34,6 +35,7 @@ export class State {
   session$ = this.sessionObj.asObservable();  // Observable del estado actual de pomodoro
   tutorial$ = this.tutorialObj.asObservable();
   background$ = this.backgroundObj.asObservable();
+  sessionStarted$ = this.sessionStartedObj.asObservable();
   //#endregion Variables
 
   /**
@@ -72,6 +74,10 @@ export class State {
 
   setSessionState(state: PomodoroState) {
     this.sessionObj.next(state);
+  }
+
+  setSessionStarted(value: boolean) {
+    this.sessionStartedObj.next(value);
   }
 
   getSessionState(): PomodoroState {

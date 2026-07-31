@@ -1,8 +1,8 @@
 .welcome-container {
     display: flex;
-    height: 50dvh;
+    height: 70dvh;
     min-height: fit-content;
-    width: 50dvh;
+    width: 60dvh;
     background-color: var(--darker);
     flex-direction: column;
     padding: 10px;
@@ -27,6 +27,7 @@ h2 {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
 }
 
 p {
@@ -36,7 +37,11 @@ p {
 }
 
 .content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     width: 65%;
+    height: 100%;
 }
 
 .footer {

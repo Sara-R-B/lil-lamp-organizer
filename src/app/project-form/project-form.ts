@@ -30,7 +30,7 @@ export class ProjectForm {
    * Método para añadir un proyecto a la aplicación
    */
   addProject() {
-    this.stateSvc.addProject(this.newProject);
+    const exit = this.stateSvc.addProject(this.newProject);
     this.newProject = this.getNewProject();
   }
 

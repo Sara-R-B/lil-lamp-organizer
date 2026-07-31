@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { State } from '../services/state';
-import { Observable } from 'rxjs';
+import { combineLatest, Observable } from 'rxjs';
 import { PomodoroState } from '../enums';
 
 @Component({
@@ -11,18 +11,24 @@ import { PomodoroState } from '../enums';
 })
 export class Icon {
   animating: boolean = false;
+  lightOn: boolean = false;
   pomodoro$: Observable<PomodoroState>;
   constructor(private stateSvc: State) {
     this.pomodoro$ = this.stateSvc.session$;
   }
 
   ngOnInit() {
-    this.stateSvc.session$.subscribe(() => {
-      this.animating = false;
+    combineLatest([this.stateSvc.session$, this.stateSvc.sessionStarted$]).subscribe(([pomodoro, started]) => {
+      this.animating = started
+      if (!started) {
+        return;
+      }
 
-      setTimeout(() => {
-        this.animating = true;
-      })
+      if (pomodoro === PomodoroState.Study) {
+        this.lightOn = true;
+      } else {
+        this.lightOn = false;
+      }
     });
   }
 }

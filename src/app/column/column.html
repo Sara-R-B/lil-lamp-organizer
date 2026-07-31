@@ -1,20 +1,13 @@
 <!-- <p>Contenedor de la columna. Se pueden arrastrar componentes y dejarlos </p> -->
 
-
-
-
 <div class="whole-column" (dragover)="dragOverHandler($event)" (drop)="dropHandler($event)">
-
-
     <app-decoration></app-decoration>
-
-
     <div class="container">
         <!-- <p>Contenedor del nombre de la columna y el botón para borrarla si no es la columna por defecto</p> -->
         <div class="row-column">
             <h1>{{column.name}}</h1>
             @if (column.name !==defaultColumnName) {
-            <button (click)="removeColumn()"><i class="fa-solid fa-minus"></i></button>
+            <button (click)="showingRemoveMenu = true"><i class="fa-solid fa-minus"></i></button>
             }
         </div>
 
@@ -33,3 +26,22 @@
         </div>
     </div>
 </div>
+
+@if(showingRemoveMenu){
+<div id="remove-column-container">
+    <div id="remove-column-menu">
+        <p>You are about to remove the column: </p>
+        <p class="special">
+            {{column.name}}
+        </p>
+
+        @if(column.tasks.length > 0){
+        <p>This will also delete its {{ column.tasks.length }} task{{ column.tasks.length === 1 ? '' : 's' }}.</p>
+        }
+        <div class="row">
+            <button (click)="removeColumn()">Continue</button>
+            <button (click)="showingRemoveMenu = false">Cancel</button>
+        </div>
+    </div>
+</div>
+}

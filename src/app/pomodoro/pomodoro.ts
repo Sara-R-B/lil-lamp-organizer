@@ -14,9 +14,14 @@ import { AsyncPipe } from '@angular/common';
 export class Pomodoro {
   //#region Variables
   sessions: number = 2;  // Variable que indica el número de sesiones de estudio a realizar. Se obtiene desde el form con el binding. Por defecto son 2 sesiones
-  studyMinutes: number = 50;  // Variable que indica el tiempo de la sesión de estudio. Se obtiene desde el form con el binding. Por defecto son 50 minutos
-  chillMinutes: number = 10;  // Variable que indica el tiempo de la sesión de descanso. Se obtiene desde el form con el binding. Por defecto son 10 minutos
+  // studyMinutes: number = 50;  // Variable que indica el tiempo de la sesión de estudio. Se obtiene desde el form con el binding. Por defecto son 50 minutos
+  // chillMinutes: number = 10;  // Variable que indica el tiempo de la sesión de descanso. Se obtiene desde el form con el binding. Por defecto son 10 minutos
+ 
+ 
 
+   studyMinutes: number = 1;  // Variable que indica el tiempo de la sesión de estudio. Se obtiene desde el form con el binding. Por defecto son 50 minutos
+  chillMinutes: number = 1;  // Variable que indica el tiempo de la sesión de descanso. Se obtiene desde el form con el binding. Por defecto son 10 minutos
+ 
   PomodoroState = PomodoroState;  // Variable contenedora del enum con los estados de pomodoro
   currentSession: number = 1; // Variable que almacena la sesión actual de pomodoro
   currentSessionMinutes: number = 0;  // Variable que almacena los minutos que faltan para acabar la sesión
@@ -25,6 +30,7 @@ export class Pomodoro {
   sessionStarted: boolean = false;  // Variable booleana que indica si se ha iniciado la sesión de estudio
   interval: any;  // Variable que almacena el intervalo de la sesión
   currentState$: Observable<PomodoroState>;  // Variable que almacena el estado de la sesión actual. Empieza con la sesión de estudio
+  isFinished: boolean = false;
   //#endregion Variables
 
   /**
@@ -95,6 +101,7 @@ export class Pomodoro {
    */
   onResetSession() {
     this.sessionStarted = false;
+    this.stateSvc.setSessionStarted(false);
     this.restartPomodoroTimer(PomodoroState.Study, this.studyMinutes);
   }
 
@@ -110,6 +117,7 @@ export class Pomodoro {
    */
   playPressed() {
     this.sessionStarted = true;
+    this.stateSvc.setSessionStarted(true);
     this.interval = setInterval(() => {
       // Fin de la sesión actual (estudio-chill)
       if (this.currentSessionMinutes === 0 && this.currentSessionSeconds === 0) {
@@ -117,8 +125,7 @@ export class Pomodoro {
         if (this.currentSession === this.sessions) {
           // Fin del último descanso => Fin de toda la sesión pomodoro
           if (this.stateSvc.getSessionState() === PomodoroState.Chill) {
-            this.stateSvc.setSessionState(PomodoroState.Study);
-            clearInterval(this.interval);
+            this.endPomodoroTimer();
             return;
           }
           // Falta el último descanso => Se camabia el estado actual y se inicia el último descanso
@@ -154,6 +161,17 @@ export class Pomodoro {
       this.currentSessionSeconds--;
       this.changeDetectorSvc.markForCheck();
     }, 1000);
+  }
+
+  private endPomodoroTimer() {
+    this.stateSvc.setSessionState(PomodoroState.Study);
+    clearInterval(this.interval);
+    this.sessionStarted = false;
+    this.stateSvc.setSessionStarted(false);
+    this.isRunning = false;
+    this.isFinished = true;
+    this.currentSession = 1;
+    this.initializePomodoroTimer();
   }
 
   /**

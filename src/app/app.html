@@ -12,6 +12,8 @@
   }
   @if(background$|async; as backgrnd) {
   <div class="main-layout background" [style.background-image]="'url(' + backgrnd + ')'">
+
+    @if((session$|async) !== PomodoroState.Chill) {
     <div class="projects">
       <app-project-ui></app-project-ui>
     </div>
@@ -25,12 +27,7 @@
     </div>
     }
     }
+    }
   </div>
   }
-
-  <!-- @if(background$|async; as backgrnd) {
-  <div class="background-container">
-    <img class="background" [src]="backgrnd">
-  </div>
-  } -->
 </div>

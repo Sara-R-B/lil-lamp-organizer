@@ -124,12 +124,10 @@ select:focus {
     height: 10px;
 }
 
-
 ::-webkit-scrollbar-track {
     background: var(--darker);
     border-radius: 10px;
 }
-
 
 ::-webkit-scrollbar-thumb {
     padding: auto;
@@ -138,7 +136,6 @@ select:focus {
     border: 2px solid var(--title);
 
 }
-
 
 ::-webkit-scrollbar-thumb:hover {
     cursor: pointer;
