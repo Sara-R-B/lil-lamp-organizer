@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Signal } from '@angular/core';
 import { IProject } from '../models/project.model';
 import { Observable } from 'rxjs';
 import { State } from '../services/state';
@@ -17,8 +17,8 @@ import { ProjectForm } from '../project-form/project-form';
 })
 export class ProjectUi {
   //#region Variables
-  projects$: Observable<IProject[]>;  // Variable readonly de la lista de proyectos que tiene la aplicación
-  selectedProject$?: Observable<IProject | null>; // Variable readonly del proyecto seleccionado. Puede no haber un proyecto seleccionado
+  projects: Signal<IProject[]>;  // Variable readonly de la lista de proyectos que tiene la aplicación
+  selectedProject?: Signal<IProject | null>; // Variable readonly del proyecto seleccionado. Puede no haber un proyecto seleccionado
   //#endregion Variables
 
   /**
@@ -29,8 +29,8 @@ export class ProjectUi {
    * Inicialización de las variables
    */
   constructor(private stateSvc: State) {
-    this.projects$ = this.stateSvc.projects$;
-    this.selectedProject$ = this.stateSvc.selected$;
+    this.projects = this.stateSvc.projects;
+    this.selectedProject = this.stateSvc.selected;
   }
 
   /**

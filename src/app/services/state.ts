@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { IProject } from '../models/project.model';
 import { NameValidation } from './name-validation';
@@ -20,22 +20,22 @@ import { Background } from './background';
 export class State {
 
   //#region Variables
-  private projectsObj = new BehaviorSubject<IProject[]>([]);  // Objeto con la lista de proyectos de la aplicación
-  private selectedObj = new BehaviorSubject<IProject | null>(null); // Objeto con el proyecto seleccionado
-  private themeObj = new BehaviorSubject<Theme>(Theme.DreamyViolet);  // Objeto con el tema seleccionado
-  private sessionObj = new BehaviorSubject<PomodoroState>(PomodoroState.Study);
-  private tutorialObj = new BehaviorSubject<boolean>(true);
-  private backgroundObj = new BehaviorSubject<string>('');
-  private sessionStartedObj = new BehaviorSubject<boolean>(false);  // Variable booleana que indica si se ha iniciado la sesión de estudio
+  private projectsObj = signal<IProject[]>([]);  // Objeto con la lista de proyectos de la aplicación
+  private selectedObj = signal<IProject | null>(null); // Objeto con el proyecto seleccionado
+  private themeObj = signal<Theme>(Theme.DreamyViolet);  // Objeto con el tema seleccionado
+  private sessionObj = signal<PomodoroState>(PomodoroState.Study);
+  private tutorialObj = signal<boolean>(true);
+  private backgroundObj = signal<string>('');
+  private sessionStartedObj = signal<boolean>(false);  // Variable booleana que indica si se ha iniciado la sesión de estudio
 
 
-  projects$ = this.projectsObj.asObservable();  // Observable de la lista de proyectos
-  selected$ = this.selectedObj.asObservable();  // Observable del proyecto seleccionado
-  theme$ = this.themeObj.asObservable();  // Observable del tema seleccionado
-  session$ = this.sessionObj.asObservable();  // Observable del estado actual de pomodoro
-  tutorial$ = this.tutorialObj.asObservable();
-  background$ = this.backgroundObj.asObservable();
-  sessionStarted$ = this.sessionStartedObj.asObservable();
+  projects = this.projectsObj.asReadonly();  // Observable de la lista de proyectos
+  selected = this.selectedObj.asReadonly();  // Observable del proyecto seleccionado
+  theme = this.themeObj.asReadonly();  // Observable del tema seleccionado
+  session = this.sessionObj.asReadonly();  // Observable del estado actual de pomodoro
+  tutorial = this.tutorialObj.asReadonly();
+  background = this.backgroundObj.asReadonly();
+  sessionStarted = this.sessionStartedObj.asReadonly();
   //#endregion Variables
 
   /**
@@ -54,34 +54,34 @@ export class State {
     private colorSvc: Color,
     private backgroundSvc: Background
   ) {
-    this.projectsObj.next(storageSvc.loadProjects());
-    // this.themeObj.next(storageSvc.loadTheme());
-    this.themeObj.next(this.getTheme());
-    this.backgroundObj.next(this.backgroundSvc.selectBackground(this.themeObj.value));
-    this.colorSvc.selectColor(this.themeObj.value);
+    this.projectsObj.set(storageSvc.loadProjects());
+    // this.themeObj.set(storageSvc.loadTheme());
+    this.themeObj.set(this.getTheme());
+    this.backgroundObj.set(this.backgroundSvc.selectBackground(this.themeObj()));
+    this.colorSvc.selectColor(this.themeObj());
   }
 
   /**
    * Getter para el valor del proyecto seleccionado
    */
   get selectedValue(): IProject | null {
-    return this.selectedObj.value;
+    return this.selectedObj();
   }
 
   showHideTutorial(value: boolean) {
-    this.tutorialObj.next(value);
+    this.tutorialObj.set(value);
   }
 
   setSessionState(state: PomodoroState) {
-    this.sessionObj.next(state);
+    this.sessionObj.set(state);
   }
 
   setSessionStarted(value: boolean) {
-    this.sessionStartedObj.next(value);
+    this.sessionStartedObj.set(value);
   }
 
   getSessionState(): PomodoroState {
-    return this.sessionObj.value;
+    return this.sessionObj();
   }
 
   /**
@@ -91,9 +91,9 @@ export class State {
    * Métido para aplicar y guardar el método seleccionado
    */
   selectColor(theme: Theme) {
-    this.themeObj.next(this.getTheme());
+    this.themeObj.set(this.getTheme());
     this.colorSvc.selectColor(theme);
-    this.backgroundObj.next(this.backgroundSvc.selectBackground(theme));
+    this.backgroundObj.set(this.backgroundSvc.selectBackground(theme));
     this.storageSvc.saveTheme(theme);
   }
 
@@ -122,15 +122,15 @@ export class State {
    * Método para añadir un proyecto a la lista de proyectos
    */
   addProject(project: IProject) {
-    if (this.nameValidationSvc.validateName(project.name, this.projectsObj.value)) {
+    if (this.nameValidationSvc.validateName(project.name, this.projectsObj())) {
       const now = this.formatter.formatDate(new Date);
 
-      const updatedProjects = [...this.projectsObj.value,
+      const updatedProjects = [...this.projectsObj(),
       {
         ...project,
         creationDate: now
       }]
-      this.projectsObj.next(updatedProjects);
+      this.projectsObj.set(updatedProjects);
       this.storageSvc.saveProjects(updatedProjects);
     }
   }
@@ -145,12 +145,12 @@ export class State {
     project.columns.map(c => c.tasks = []);
     project.columns = [];
 
-    const updatedProjects = this.projectsObj.value.filter(p => p.name !== project.name);
-    this.projectsObj.next(updatedProjects);
+    const updatedProjects = this.projectsObj().filter(p => p.name !== project.name);
+    this.projectsObj.set(updatedProjects);
     this.storageSvc.saveProjects(updatedProjects);
 
-    if (this.projectsObj.value.length <= 0) {
-      this.selectedObj.next(null);
+    if (this.projectsObj().length <= 0) {
+      this.selectedObj.set(null);
     }
   }
 
@@ -163,18 +163,18 @@ export class State {
   selectProject(project: IProject): void {
     if (!project) return;
 
-    const updatedProjects = this.projectsObj.value.map(p => {
+    const updatedProjects = this.projectsObj().map(p => {
       if (p.name !== project.name) return { ...p, isSelected: false };
 
       const updatedProject: IProject = { ...p, isSelected: !p.isSelected };
-      if (this.selectedObj.value?.name === project.name) {
-        this.selectedObj.next(null);
+      if (this.selectedObj()?.name === project.name) {
+        this.selectedObj.set(null);
       } else
-        this.selectedObj.next(updatedProject);
+        this.selectedObj.set(updatedProject);
       return updatedProject;
     });
 
-    this.projectsObj.next(updatedProjects);
+    this.projectsObj.set(updatedProjects);
     this.storageSvc.saveProjects(updatedProjects);
   }
 
@@ -187,11 +187,11 @@ export class State {
   updateProject(project: IProject): void {
     if (!project) return;
 
-    const updatedProjects = this.projectsObj.value.map(p => {
+    const updatedProjects = this.projectsObj().map(p => {
       if (p.name !== project.name) return p;
       return { ...p, dueDate: project.dueDate, color: project.color };
     });
-    this.projectsObj.next(updatedProjects);
+    this.projectsObj.set(updatedProjects);
     this.storageSvc.saveProjects(updatedProjects);
   }
   //#endregion Projects
@@ -206,13 +206,13 @@ export class State {
   addColumn(columnName: string) {
     if (
       columnName.trim() !== '' &&
-      !this.selectedObj.value?.columns.some(c => c.name === columnName)
+      !this.selectedObj()?.columns.some(c => c.name === columnName)
     ) {
 
       let updatedProject;
 
-      const updatedProjects = this.projectsObj.value.map(p => {
-        if (p.name !== this.selectedObj.value?.name) return p;
+      const updatedProjects = this.projectsObj().map(p => {
+        if (p.name !== this.selectedObj()?.name) return p;
 
         const newColumn: IColumn = {
           name: columnName,
@@ -227,10 +227,10 @@ export class State {
         return updatedProject;
       });
 
-      this.projectsObj.next(updatedProjects);
+      this.projectsObj.set(updatedProjects);
       this.storageSvc.saveProjects(updatedProjects);
       if (updatedProject) {
-        this.selectedObj.next(updatedProject);
+        this.selectedObj.set(updatedProject);
       }
     }
   }
@@ -244,19 +244,19 @@ export class State {
   removeColumn(column: IColumn): void {
     column.tasks = [];
     if (!this.selectedValue?.columns) return;
-    const updatedProjects = this.projectsObj.value.map(p => {
+    const updatedProjects = this.projectsObj().map(p => {
       if (p.name !== this.selectedValue?.name) return p;
 
       const updatedProject = {
         ...p,
         columns: p.columns.filter(c => c.name !== column.name)
       };
-      this.selectedObj.next(updatedProject);
+      this.selectedObj.set(updatedProject);
 
       return updatedProject;
     });
 
-    this.projectsObj.next(updatedProjects);
+    this.projectsObj.set(updatedProjects);
     this.storageSvc.saveProjects(updatedProjects);
   }
   //#endregion Columns
@@ -271,16 +271,16 @@ export class State {
    */
   addTask(columnName: string, task: ITask): void {
 
-    if (!this.selectedObj.value) return;
+    if (!this.selectedObj()) return;
 
-    const column = this.selectedObj.value.columns.find(c => c.name === columnName);
+    const column = this.selectedObj()!.columns.find(c => c.name === columnName);
     if (!column) return;
 
-    if (task.name.trim() === '' && this.selectedObj.value.columns.some(c => c.tasks.some(t => t.id === task.id))) return;
+    if (task.name.trim() === '' && this.selectedObj()!.columns.some(c => c.tasks.some(t => t.id === task.id))) return;
 
     const updatedProject: IProject = {
-      ...this.selectedObj.value,
-      columns: this.selectedObj.value.columns.map(c => {
+      ...this.selectedObj()!,
+      columns: this.selectedObj()!.columns.map(c => {
         if (c.name !== columnName) return c;
 
         return {
@@ -296,14 +296,14 @@ export class State {
       })
     };
 
-    this.selectedObj.next(updatedProject);
-    const projects = this.projectsObj.value ?? [];
+    this.selectedObj.set(updatedProject);
+    const projects = this.projectsObj() ?? [];
 
     const updatedProjects = projects.map(p =>
       p.name === updatedProject.name ? updatedProject : p
     );
 
-    this.projectsObj.next(updatedProjects);
+    this.projectsObj.set(updatedProjects);
     this.storageSvc.saveProjects(updatedProjects);
   }
 
@@ -314,7 +314,7 @@ export class State {
    * Método para eliminar la tarea dada
    */
   removeTask(task: ITask) {
-    const updatedProjects = this.projectsObj.value.map(p => {
+    const updatedProjects = this.projectsObj().map(p => {
       if (p.name !== this.selectedValue?.name) return p;
 
       const updatedColumns = p.columns.map(c => {
@@ -325,13 +325,13 @@ export class State {
         };
       });
 
-      this.selectedObj.next({ ...p, columns: updatedColumns });
+      this.selectedObj.set({ ...p, columns: updatedColumns });
       return {
         ...p,
         columns: updatedColumns
       };
     });
-    this.projectsObj.next(updatedProjects);
+    this.projectsObj.set(updatedProjects);
     this.storageSvc.saveProjects(updatedProjects);
   }
 
@@ -354,7 +354,7 @@ export class State {
    * Método que modifica la tarea dada para que se marque como completada
    */
   completeTask(task: ITask) {
-    const updatedProjects = this.projectsObj.value.map(p => {
+    const updatedProjects = this.projectsObj().map(p => {
       if (p.name !== this.selectedValue?.name) return p;
 
       const updatedColumns = p.columns.map(c => {
@@ -376,10 +376,10 @@ export class State {
         ...p,
         columns: updatedColumns
       };
-      this.selectedObj.next(updatedProject);
+      this.selectedObj.set(updatedProject);
       return updatedProject;
     });
-    this.projectsObj.next(updatedProjects);
+    this.projectsObj.set(updatedProjects);
     this.storageSvc.saveProjects(updatedProjects);
   }
 
@@ -390,7 +390,7 @@ export class State {
    * Método que actualiza la tarea indicada
    */
   updateTask(task: ITask) {
-    const updatedProjects = this.projectsObj.value.map(p => {
+    const updatedProjects = this.projectsObj().map(p => {
       if (p.name !== this.selectedValue?.name) return p;
 
       const updatedColumn = this.selectedValue.columns.map(c => {
@@ -408,10 +408,10 @@ export class State {
         columns: updatedColumn
       }
 
-      this.selectedObj.next(updateProject);
+      this.selectedObj.set(updateProject);
       return updateProject;
     });
-    this.projectsObj.next(updatedProjects);
+    this.projectsObj.set(updatedProjects);
     this.storageSvc.saveProjects(updatedProjects);
   }
   //#endregion Tasks

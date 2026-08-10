@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, effect, Signal } from '@angular/core';
 import { State } from '../services/state';
 import { combineLatest, Observable } from 'rxjs';
 import { PomodoroState } from '../enums';
@@ -12,23 +12,20 @@ import { PomodoroState } from '../enums';
 export class Icon {
   animating: boolean = false;
   lightOn: boolean = false;
-  pomodoro$: Observable<PomodoroState>;
+  pomodoro: Signal<PomodoroState>;
   constructor(private stateSvc: State) {
-    this.pomodoro$ = this.stateSvc.session$;
-  }
+    this.pomodoro = this.stateSvc.session;
+    effect(() => {
+      const pomodoro = this.stateSvc.session();
+      const started = this.stateSvc.sessionStarted();
 
-  ngOnInit() {
-    combineLatest([this.stateSvc.session$, this.stateSvc.sessionStarted$]).subscribe(([pomodoro, started]) => {
-      this.animating = started
+      this.animating = started;
+
       if (!started) {
         return;
       }
 
-      if (pomodoro === PomodoroState.Study) {
-        this.lightOn = true;
-      } else {
-        this.lightOn = false;
-      }
+      this.lightOn = pomodoro === PomodoroState.Study;
     });
   }
 }

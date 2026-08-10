@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, Signal } from '@angular/core';
 import { DateFormatter } from '../services/date-formatter';
 import { Observable, timer } from 'rxjs';
 import { CommonModule } from '@angular/common';
@@ -21,7 +21,7 @@ export class Header implements OnInit, OnDestroy {
   date: string = '';  // Valor string de la fecha
   showingColorOptions: boolean = false; // Variable que indica si se muestra o no el seleccionador de tema
   showingSettings: boolean = false; // Variable que indica si se muestra o no el panel de configuración
-  showingTutorial$: Observable<boolean>;
+  showingTutorial: Signal<boolean>;
 
   palettes: string[] = Object.values(Theme).filter(p => typeof p === 'string'); // Lista con todas las temáticas habilitadas
   interval: any;  // Variable contenedora del intervalo empleado en el reloj
@@ -37,7 +37,7 @@ export class Header implements OnInit, OnDestroy {
    */
   constructor(private formatter: DateFormatter,
     private changeDetectorSvc: ChangeDetectorRef, private stateSvc: State) {
-    this.showingTutorial$ = this.stateSvc.tutorial$;
+    this.showingTutorial = this.stateSvc.tutorial;
   }
 
   /**

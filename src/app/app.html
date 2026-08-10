@@ -5,23 +5,23 @@
 
   <app-pomodoro class="pomodoro"></app-pomodoro>
 
-  @if (showingTutorial$| async) {
+  @if (showingTutorial()) {
   <div class="welcome">
     <app-welcome></app-welcome>
   </div>
   }
-  @if(background$|async; as backgrnd) {
+  @if(background(); as backgrnd) {
   <div class="main-layout background" [style.background-image]="'url(' + backgrnd + ')'">
 
-    @if((session$|async) !== PomodoroState.Chill) {
+    @if((session()) !== PomodoroState.Chill) {
     <div class="projects">
       <app-project-ui></app-project-ui>
     </div>
 
-    @if (projects$ | async; as projects) {
-    @if (selectedProject$ | async; as selected) {
+    @if (projects()) {
+    @if (selectedProject()) {
     <div class="columns">
-      @if(projects.length > 0) {
+      @if(projects().length > 0) {
       <app-column-ui></app-column-ui>
       }
     </div>

@@ -15,18 +15,16 @@
     </div>
 
     <!-- <p>Contenedor con las columnas del proyecto seleccionado su este existe y tiene columnas</p> -->
-    @if ((selectedProject$ | async); as project) {
-    @if (project?.columns?.length) {
+    @if (selectedProject()?.columns?.length) {
     <div class="content">
         <ul class="row">
-            @for (column of project.columns; track column.name) {
+            @for (column of selectedProject()!.columns; track column.name) {
             <li>
                 <app-column [column]="column"></app-column>
             </li>
             }
         </ul>
     </div>
-    }
     }
 
 </div>

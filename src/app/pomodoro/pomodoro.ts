@@ -1,13 +1,11 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, Signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { PomodoroState } from '../enums';
 import { State } from '../services/state';
-import { async, Observable } from 'rxjs';
-import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-pomodoro',
-  imports: [FormsModule, AsyncPipe],
+  imports: [FormsModule],
   templateUrl: './pomodoro.html',
   styleUrl: './pomodoro.css',
 })
@@ -16,12 +14,12 @@ export class Pomodoro {
   sessions: number = 2;  // Variable que indica el número de sesiones de estudio a realizar. Se obtiene desde el form con el binding. Por defecto son 2 sesiones
   // studyMinutes: number = 50;  // Variable que indica el tiempo de la sesión de estudio. Se obtiene desde el form con el binding. Por defecto son 50 minutos
   // chillMinutes: number = 10;  // Variable que indica el tiempo de la sesión de descanso. Se obtiene desde el form con el binding. Por defecto son 10 minutos
- 
- 
 
-   studyMinutes: number = 1;  // Variable que indica el tiempo de la sesión de estudio. Se obtiene desde el form con el binding. Por defecto son 50 minutos
+
+
+  studyMinutes: number = 1;  // Variable que indica el tiempo de la sesión de estudio. Se obtiene desde el form con el binding. Por defecto son 50 minutos
   chillMinutes: number = 1;  // Variable que indica el tiempo de la sesión de descanso. Se obtiene desde el form con el binding. Por defecto son 10 minutos
- 
+
   PomodoroState = PomodoroState;  // Variable contenedora del enum con los estados de pomodoro
   currentSession: number = 1; // Variable que almacena la sesión actual de pomodoro
   currentSessionMinutes: number = 0;  // Variable que almacena los minutos que faltan para acabar la sesión
@@ -29,7 +27,7 @@ export class Pomodoro {
   isRunning: boolean = false; // Variable booleana si la sesión de estudio está activa
   sessionStarted: boolean = false;  // Variable booleana que indica si se ha iniciado la sesión de estudio
   interval: any;  // Variable que almacena el intervalo de la sesión
-  currentState$: Observable<PomodoroState>;  // Variable que almacena el estado de la sesión actual. Empieza con la sesión de estudio
+  currentState: Signal<PomodoroState>;  // Variable que almacena el estado de la sesión actual. Empieza con la sesión de estudio
   isFinished: boolean = false;
   //#endregion Variables
 
@@ -41,7 +39,7 @@ export class Pomodoro {
    */
   constructor(private changeDetectorSvc: ChangeDetectorRef, private stateSvc: State) {
     this.initializePomodoroTimer();
-    this.currentState$ = this.stateSvc.session$;
+    this.currentState = this.stateSvc.session;
   }
 
   /**

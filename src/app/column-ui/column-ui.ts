@@ -1,10 +1,8 @@
-import { Component, Input } from '@angular/core';
-import { IColumn } from '../models/column.model';
+import { Component, Input, Signal } from '@angular/core';
 import { State } from '../services/state';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Column } from "../column/column";
-import { Observable } from 'rxjs';
 import { IProject } from '../models/project.model';
 
 @Component({
@@ -16,7 +14,7 @@ import { IProject } from '../models/project.model';
 
 export class ColumnUi {
   //#region Variables
-  selectedProject$?: Observable<IProject | null>; // Variable readonly con el proyecto seleccionado actual
+  selectedProject: Signal<IProject | null>; // Variable readonly con el proyecto seleccionado actual
   animating: boolean = false;
   //#endregion Variables
 
@@ -27,7 +25,7 @@ export class ColumnUi {
     * Constructor de la clase con la inyección del servicio necesario
     */
   constructor(private stateSvc: State) {
-    this.selectedProject$ = this.stateSvc.selected$;
+    this.selectedProject = this.stateSvc.selected;
   }
 
   /**

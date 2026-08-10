@@ -48,16 +48,16 @@
     <!-- <p>Información sobre el estado de la sesión (Sesión actual/ Sesiones totales, temporizador y estado de la sesión (estudio o descanso))</p> -->
     <p>Session - {{currentSession}}/{{sessions}}</p>
     <p>Timer - {{getFormattedTimer()}}</p>
-    <p>{{PomodoroState[(currentState$| async)?? PomodoroState.Study]}}</p>
+    <p>{{PomodoroState[currentState()]}}</p>
     <!-- <p>Botón para pausar la sesión</p> -->
     <button (click)="onPressed(); pausePressed() "><i class="fa-solid fa-pause"></i></button>
 
-    @if(currentSessionSeconds <= 10 && currentSessionMinutes===0 && (currentState$|async)===PomodoroState.Chill &&
+    @if(currentSessionSeconds <= 10 && currentSessionMinutes===0 && currentState()===PomodoroState.Chill &&
         currentSession <sessions) { <p>Almost time to go back to work</p>
         }
 
-        @if(currentSessionSeconds <= 10 && currentSessionMinutes===0 && (currentState$|async)===PomodoroState.Study) {
-            <p>Almost time to take a nice break</p>
+        @if(currentSessionSeconds <= 10 && currentSessionMinutes===0 && currentState()===PomodoroState.Study) { <p>
+            Almost time to take a nice break</p>
             }
 </div>
 }

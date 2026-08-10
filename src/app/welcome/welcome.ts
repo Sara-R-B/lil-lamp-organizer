@@ -1,5 +1,4 @@
-import { Component, Input } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Component, Signal } from '@angular/core';
 import { State } from '../services/state';
 import { IInstruction } from '../models/instruction.model';
 
@@ -10,7 +9,7 @@ import { IInstruction } from '../models/instruction.model';
   styleUrl: './welcome.css',
 })
 export class Welcome {
-  showingTutorial$: Observable<boolean>;
+  showingTutorial: Signal<boolean>;
   index: number = 0;
 
   instructions: IInstruction[] = [
@@ -62,7 +61,7 @@ export class Welcome {
   ]
 
   constructor(private stateSvc: State) {
-    this.showingTutorial$ = stateSvc.tutorial$;
+    this.showingTutorial = this.stateSvc.tutorial;
   }
 
   closeTutorial() {
