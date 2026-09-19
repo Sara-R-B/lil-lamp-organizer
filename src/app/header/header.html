@@ -1,10 +1,20 @@
 <!-- <p>Contenedor del componente Header</p> -->
 <div class="header-container">
     <!-- <p>Contenedor de la fecha</p> -->
-    <div class="dateContainer">
-        <div class="date">
-            <p>{{date}}</p>
+    <div class="streakAndDate">
+        <div class="dateContainer">
+            <div class="date">
+                <p>{{date}}</p>
+            </div>
         </div>
+        <img [src]="getImage()" height="100px">
+        @if(streakSvc.currentStreak.streak === 1) {
+        <p>Streak of {{streakSvc.currentStreak.streak}} day</p>
+        }@else if(streakSvc.currentStreak.streak === 5){
+        <p>Well done, you've finished your {{streakSvc.currentStreak.streak}} days strike, time to rest now</p>
+        }@else {
+        <p>Streak of {{streakSvc.currentStreak.streak}} days</p>
+        }
     </div>
 
     <!-- <p>Título de la aplicación</p> -->

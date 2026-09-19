@@ -5,7 +5,7 @@
     <div class="container">
         <!-- <p>Contenedor del nombre de la columna y el botón para borrarla si no es la columna por defecto</p> -->
         <div class="row-column">
-            <h1>{{column.name}}</h1>
+            <h2>{{column.name}}</h2>
             @if (column.name !==defaultColumnName) {
             <button (click)="showingRemoveMenu = true"><i class="fa-solid fa-minus"></i></button>
             }

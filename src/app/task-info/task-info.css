@@ -1,8 +1,7 @@
 label {
-    font-size: 20px;
+    font-size: var(--text-normal);
     color: var(--text);
     flex: 1;
-    font-weight: normal;
 }
 
 .remove {
@@ -10,7 +9,7 @@ label {
     min-height: 40px;
     max-width: 40px;
     max-height: 40px;
-    font-size: 24px;
+    font-size: var(--text-normal);
     align-items: center;
     justify-items: center;
 }
@@ -38,7 +37,7 @@ label {
 }
 
 p {
-    font-size: 20px;
+    font-size: var(--text-normal);
     color: var(--text);
     margin: 0;
     flex: 1;
@@ -58,4 +57,8 @@ input[type="text"] {
 .disabled{
     text-decoration: line-through;
     font-style: italic;
+}
+
+.hide{
+    display: none;
 }

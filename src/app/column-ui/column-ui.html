@@ -10,8 +10,19 @@
             </div>
         </form>
 
-        <img id="pet" src="assets/tutorial/LilLamp_Beauty.png" [class.talking]="animating" (click)="animating=true"
-            (animationend)="animating= false" height="100px">
+        <!-- <img id="pet" src="assets\plsceholder.png" [class.talking]="animating" (click)="animating=true"
+            (animationend)="animating= false" height="100px"> -->
+        <!-- <div class="pet animating"[style.background-image]="'url('+selected()+')'"
+            [style.animation-iteration-count]="iterations()" (animationend)="onAnimationEnd()">
+        </div> -->
+
+        <div id="pet-dialog">
+            @if(talking) {
+            <app-comic-balloon [phrase]="phrase"></app-comic-balloon>
+            }
+            <div class="pet" [class.talking]="talking"  (click)="talk()" (animationend)="onAnimationEnd($event)">
+            </div>
+        </div>
     </div>
 
     <!-- <p>Contenedor con las columnas del proyecto seleccionado su este existe y tiene columnas</p> -->

@@ -1,5 +1,4 @@
 import { Injectable, signal } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
 import { IProject } from '../models/project.model';
 import { NameValidation } from './name-validation';
 import { IColumn } from '../models/column.model';
@@ -22,7 +21,7 @@ export class State {
   //#region Variables
   private projectsObj = signal<IProject[]>([]);  // Objeto con la lista de proyectos de la aplicación
   private selectedObj = signal<IProject | null>(null); // Objeto con el proyecto seleccionado
-  private themeObj = signal<Theme>(Theme.DreamyViolet);  // Objeto con el tema seleccionado
+  private themeObj = signal<Theme>(Theme.Day);  // Objeto con el tema seleccionado
   private sessionObj = signal<PomodoroState>(PomodoroState.Study);
   private tutorialObj = signal<boolean>(true);
   private backgroundObj = signal<string>('');
@@ -55,8 +54,10 @@ export class State {
     private backgroundSvc: Background
   ) {
     this.projectsObj.set(storageSvc.loadProjects());
-    // this.themeObj.set(storageSvc.loadTheme());
-    this.themeObj.set(this.getTheme());
+
+    
+    this.themeObj.set(storageSvc.loadTheme());
+    // this.themeObj.set(this.getTheme());
     this.backgroundObj.set(this.backgroundSvc.selectBackground(this.themeObj()));
     this.colorSvc.selectColor(this.themeObj());
   }
@@ -111,7 +112,7 @@ export class State {
     if (hour >= 18 && hour < 22) {
       return Theme.Sunset;
     }
-    return Theme.DreamyViolet;
+    return Theme.Day;
   }
 
   //#region Projects

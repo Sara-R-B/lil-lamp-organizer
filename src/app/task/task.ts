@@ -3,6 +3,7 @@ import { ITask } from '../models/task.model';
 import { State } from '../services/state';
 import { TaskInfo } from '../task-info/task-info';
 import { CommonModule } from '@angular/common';
+import { Priority } from '../enums';
 
 @Component({
   selector: 'app-task',
@@ -69,5 +70,25 @@ export class Task {
       })
     );
     $event.dataTransfer!.effectAllowed = 'move';
+  }
+
+  getColor(): string {
+    switch (this.task.priority) {
+      case Priority.Critical:
+        return 'black';
+      case Priority.Urgent:
+        return 'red';
+      case Priority.High:
+        return 'orange';
+      case Priority.Medium:
+        return 'yellow';
+      case Priority.Low:
+        return 'green';
+    }
+    return this.task.color;
+  }
+
+  hideTaskInfo(){
+    return this.task.isCompleted && !this.task.dueDate && !this.task.dueTime && !this.task.status;
   }
 }

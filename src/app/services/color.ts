@@ -17,14 +17,14 @@ export class Color {
    */
   selectColor(theme: Theme) {
     switch (theme) {
-      case Theme.DreamyViolet:
-        this.setColorPalette('#b1b0ee', '#9f99f6', '#310303', '#4b30c2', '#3117a4',
-          'wheat', 'white', '#cdcdf7', '#e8e8ff');
-        break;
-      case Theme.Aquatic:
-        this.setColorPalette('#afeee8', '#63d4c9', '#083d38', '#2289a0', '#0b566f',
-          'wheat', 'white', 'hsl(174, 72%, 89%)', 'hsl(174, 100%, 95%)');
-        break;
+      // case Theme.DreamyViolet:
+      //   this.setColorPalette('#b1b0ee', '#9f99f6', '#310303', '#4b30c2', '#3117a4',
+      //     'wheat', 'white', '#cdcdf7', '#e8e8ff');
+      //   break;
+      // case Theme.Aquatic:
+      //   this.setColorPalette('#afeee8', '#63d4c9', '#083d38', '#2289a0', '#0b566f',
+      //     'wheat', 'white', 'hsl(174, 72%, 89%)', 'hsl(174, 100%, 95%)');
+      //   break;
       case Theme.Fall:
         this.setColorPalette(
           '#282f20',  // Primario
@@ -38,71 +38,71 @@ export class Color {
           '#8e864b ' // Seleccion proy
         )
         break;
-      case Theme.DarkPurple:
-        this.setColorPalette('hsl(244, 81%, 32%)', 'hsl(244, 54%, 48%)', 'hsl(54, 42%, 81%)', 'hsl(250, 39%, 52%)',
-          'hsl(250, 45%, 39%)', '#dfb38d', 'hsl(275, 56%, 66%)', 'hsl(253, 86%, 57%)', 'hsl(257, 73%, 38%)');
-        break;
-      case Theme.BlackWhite:
-        this.setColorPalette(
-          '#211e25',
-          '#40445a',
-          'hsl(0, 0%, 87%)',
-          '#6e6b7a',
-          '#46404d',
-          '#d6d0cc',
-          'hsl(0, 0%, 8%)',
-          '#593e3a',
-          '#745752');
-        break;
+      // case Theme.DarkPurple:
+      //   this.setColorPalette('hsl(244, 81%, 32%)', 'hsl(244, 54%, 48%)', 'hsl(54, 42%, 81%)', 'hsl(250, 39%, 52%)',
+      //     'hsl(250, 45%, 39%)', '#dfb38d', 'hsl(275, 56%, 66%)', 'hsl(253, 86%, 57%)', 'hsl(257, 73%, 38%)');
+      //   break;
+      // case Theme.BlackWhite:
+      //   this.setColorPalette(
+      //     '#211e25',
+      //     '#40445a',
+      //     'hsl(0, 0%, 87%)',
+      //     '#6e6b7a',
+      //     '#46404d',
+      //     '#d6d0cc',
+      //     'hsl(0, 0%, 8%)',
+      //     '#593e3a',
+      //     '#745752');
+      //   break;
 
-      case Theme.DarkTechno:
-        this.setColorPalette(
-          'hsl(207, 93%, 16%)',
-          'hsl(207, 96%, 11%)',
-          '#dedede',
-          '#00111f',
-          '#032d4f',
-          '#e0deac',
-          '#5d88aa',
-          '#000000',
-          '#348fda');
-        break;
-      case Theme.Bloody:
-        this.setColorPalette(
-          'rgb(22,15,12)',
-          '#301415',
-          '#c4c1b8',
-          '#551f22',
-          'hsl(0, 73%, 10%)',
-          '#e7d8c2',
-          'hsl(0, 10%, 63%)',
-          'hsl(0, 10%, 38%)',
-          'hsl(0, 10%, 63%)');
-        break;
-      case Theme.Royal:
-        this.setColorPalette(
-          '#280641',
-          '#140d23',
-          '#eebc30',
-          '#1a012c',
-          '#0a0011',
-          '#cfc2e7',
-          'hsl(280, 24%, 70%)',
-          '#301939',
-          '#584511');
-        break;
-      case Theme.NightSky:
-        this.setColorPalette(
-          '#00031c',
-          '#051845',
-          '#e8d1b6',
-          '#15305f',
-          '#0a0011',
-          '#cfc2e7',
-          '#9ecee0',
-          '#254fb1',
-          '#08318f');
-        break;
+      // case Theme.DarkTechno:
+      //   this.setColorPalette(
+      //     'hsl(207, 93%, 16%)',
+      //     'hsl(207, 96%, 11%)',
+      //     '#dedede',
+      //     '#00111f',
+      //     '#032d4f',
+      //     '#e0deac',
+      //     '#5d88aa',
+      //     '#000000',
+      //     '#348fda');
+      //   break;
+      // case Theme.Bloody:
+      //   this.setColorPalette(
+      //     'rgb(22,15,12)',
+      //     '#301415',
+      //     '#c4c1b8',
+      //     '#551f22',
+      //     'hsl(0, 73%, 10%)',
+      //     '#e7d8c2',
+      //     'hsl(0, 10%, 63%)',
+      //     'hsl(0, 10%, 38%)',
+      //     'hsl(0, 10%, 63%)');
+      //   break;
+      // case Theme.Royal:
+      //   this.setColorPalette(
+      //     '#280641',
+      //     '#140d23',
+      //     '#eebc30',
+      //     '#1a012c',
+      //     '#0a0011',
+      //     '#cfc2e7',
+      //     'hsl(280, 24%, 70%)',
+      //     '#301939',
+      //     '#584511');
+      //   break;
+      // case Theme.NightSky:
+      //   this.setColorPalette(
+      //     '#00031c',
+      //     '#051845',
+      //     '#e8d1b6',
+      //     '#15305f',
+      //     '#0a0011',
+      //     '#cfc2e7',
+      //     '#9ecee0',
+      //     '#254fb1',
+      //     '#08318f');
+      //   break;
       case Theme.Sunset:  // --- YA ESTÁ --- //
         this.setColorPalette(
           '#907eb8',  // Primario//
@@ -154,7 +154,6 @@ export class Color {
           '#e5cd8e',  // Fondos varios
           '#f5ecc1'); // Seleccion proy
         break;
-
 
       default:
         this.setColorPalette('#b1b0ee', '#9f99f6', '#311403', '#4b30c2', '#3117a4',

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { IProject } from '../models/project.model';
 import { Theme } from '../enums';
+import { StreakInfo } from '../models/streak.model';
 
 @Injectable({
   providedIn: 'root',
@@ -66,7 +67,18 @@ export class Storage {
    */
   loadTheme(): Theme {
     const rawData = localStorage.getItem(this.currentTheme);
-    const theme: Theme = rawData ? JSON.parse(rawData) : Theme.DreamyViolet;
+    const theme: Theme = rawData ? JSON.parse(rawData) : Theme.Day;
     return theme;
+  }
+
+  saveStreak(streak: StreakInfo) {
+    localStorage.setItem('streak', JSON.stringify(streak));
+  }
+
+  loadStreak(): StreakInfo {
+    const rawData = localStorage.getItem('streak');
+    const streak: StreakInfo = rawData ? JSON.parse(rawData) : { streak: 1, lastUse: new Date() };
+    streak.lastUse = new Date(streak.lastUse);
+    return streak;
   }
 }

@@ -16,10 +16,13 @@ form {
     justify-content: space-between;
     align-items: center;
     width: 100%;
+    flex-wrap: wrap;
 }
 
-input[type="text"] {
-    width: 100%;
+input[type="text"], input[type="date"] {
+    flex: 1;
+    min-width: 100px;
+    max-width: 200px;
 }
 
 label {
@@ -30,9 +33,9 @@ button {
     margin-left: auto;
 }
 
-.panel{
-    font-size: medium;
-    color: var(--darker);
+.panel {
+    font-size: var(--text-normal);
+    color: var(--title);
     background: none;
     padding: 0;
     margin: 0;

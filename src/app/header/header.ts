@@ -6,6 +6,8 @@ import { FormsModule } from '@angular/forms';
 import { State } from '../services/state';
 import { Theme } from '../enums';
 import { Icon } from "../icon/icon";
+import { Streak } from '../services/streak';
+import { StreakInfo } from '../models/streak.model';
 
 @Component({
   selector: 'app-header',
@@ -25,6 +27,7 @@ export class Header implements OnInit, OnDestroy {
 
   palettes: string[] = Object.values(Theme).filter(p => typeof p === 'string'); // Lista con todas las temáticas habilitadas
   interval: any;  // Variable contenedora del intervalo empleado en el reloj
+
   //#endregion Variables
 
   /**
@@ -36,7 +39,7 @@ export class Header implements OnInit, OnDestroy {
    * Constructor de la clase con la inyección de los servicios necesarios
    */
   constructor(private formatter: DateFormatter,
-    private changeDetectorSvc: ChangeDetectorRef, private stateSvc: State) {
+    private changeDetectorSvc: ChangeDetectorRef, private stateSvc: State, public streakSvc: Streak) {
     this.showingTutorial = this.stateSvc.tutorial;
   }
 
@@ -49,7 +52,8 @@ export class Header implements OnInit, OnDestroy {
     this.updateClock();
     this.interval = timer(secsDelay, 60000).subscribe(() => {
       this.updateClock()
-    })
+    });
+    this.streakSvc.updateStreak();
   }
 
   /**
@@ -67,7 +71,7 @@ export class Header implements OnInit, OnDestroy {
 
     this.time = this.formatter.formatTime(now);
     this.date = this.formatter.formatDate(now);
-    this.stateSvc.selectColor(this.stateSvc.getTheme());
+    // this.stateSvc.selectColor(this.stateSvc.getTheme());
     this.changeDetectorSvc.detectChanges();
   }
 
@@ -87,8 +91,22 @@ export class Header implements OnInit, OnDestroy {
     if (theme)
       this.stateSvc.selectColor(theme);
     else {
-      this.stateSvc.selectColor(Theme.DreamyViolet);
+      this.stateSvc.selectColor(Theme.Day);
     }
     this.showingColorOptions = !this.showingColorOptions;
+  }
+
+  getImage(): string {
+    switch (this.streakSvc.currentStreak.streak) {
+      case 1:
+        return "/assets/jar/jar_01.png";
+      case 2:
+        return "/assets/jar/jar_02.png";
+      case 3:
+        return "/assets/jar/jar_03.png";
+      case 4:
+      case 5:
+    }
+    return "/assets/jar/jar_01.png";
   }
 }

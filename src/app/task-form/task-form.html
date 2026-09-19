@@ -16,15 +16,15 @@
         <input id="newDueTime" name="newDueTime" type="time" [(ngModel)]="newTask.dueTime">
     </div>
 
-    <div class="row">
+    <!-- <div class="row">
         <label for="newAssignee">Assign:</label>
         <input id="newAssignee" name="newAssignee" type="text" placeholder="Person in charge..."
             [(ngModel)]="newTask.assignee" />
-    </div>
+    </div> -->
 
     <div class="row">
-        <label for="newStatus">Status: </label>
-        <select id="newStatus" name="newStatus" [(ngModel)]="newTask.status">
+        <label for="taskStatus">Status: </label>
+        <select id="taskStatus" name="taskStatus" [(ngModel)]="newTask.status">
             <option value="" disabled selected hidden>Status</option>
             @for(status of statusList; track status) {
             <option [ngValue]="status">
@@ -34,8 +34,8 @@
         </select>
     </div>
     <div class="row">
-        <label for="newPriority">Priority: </label>
-        <select id="newPriority" name="newPriority" [(ngModel)]="newTask.priority">
+        <label for="taskPriority">Priority: </label>
+        <select id="taskPriority" name="taskPriority" [(ngModel)]="newTask.priority">
             <option value="" disabled selected hidden>Priority</option>
             @for(priority of priorityList; track priority) {
             <option [ngValue]="priority">

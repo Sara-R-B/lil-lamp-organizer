@@ -1,12 +1,16 @@
+:root {
+    --text-h1: clamp(32px, 4.4vmin, 48px);
+    --text-small: clamp(12px, 1.5vmin, 16px);
+    --text-normal: clamp(20px, 2vmin, 24px);
+    --text-large: clamp(26px, 2.5vmin, 32px);
+}
+
 body,
 html {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     overflow: hidden;
     margin: 0;
     height: 100%;
-    /* background: radial-gradient(ellipse 100% 60% at 50% 10%,
-            var(--dark) 0%,
-            var(--primary) 100%); */
     max-height: 100dvh;
 }
 
@@ -51,7 +55,7 @@ button:disabled {
 }
 
 label {
-    font-size: larger;
+    font-size: var(--text-normal);
     font-weight: 600;
     color: var(--text);
 }
@@ -73,7 +77,7 @@ input[type="color"]::-webkit-color-swatch {
 input {
     appearance: none;
     height: 30px;
-    font-size: large;
+    font-size: var(--text-normal);
     border-radius: 15px;
     border: 2px solid var(--title);
     color: var(--darker);
@@ -101,11 +105,10 @@ select {
     outline: none;
     min-width: 50px;
     width: fit-content;
-    font-size: large;
+    font-size: var(--text-normal);
     border: 2px solid var(--title);
     color: var(--darker);
     background-color: var(--input-bg);
-    margin-left: 10px;
     align-self: center;
 }
 
@@ -141,9 +144,30 @@ select:focus {
     cursor: pointer;
 }
 
+h1 {
+    margin: 0;
+    font-size: var(--text-h1);
+}
+
+h2 {
+    margin: 0;
+    font-size: var(--text-large);
+}
+
 h3 {
     margin: 0;
     margin-bottom: 10px;
+}
+
+p {
+    margin: 0;
+    font-size: var(--text-normal);
+}
+
+label {
+    margin: 0;
+    font-weight: bold;
+    font-size: var(--text-normal);
 }
 
 hr {

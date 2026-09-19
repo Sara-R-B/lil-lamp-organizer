@@ -8,12 +8,14 @@
     <div class="tutorial">
         <button (click)="changeIndex(index- 1)"><i class="fa-solid fa-angle-left"></i></button>
         <div class="content">
-            <h3>{{getTarget()}}</h3>
-            <p>{{getInstruction()}}</p>
+            <div class="instruction">
+                <h3>{{getTarget()}}</h3>
+                <p>{{getInstruction()}}</p>
+            </div>
             <div class="images">
                 @for (i of getImages(); track $index) {
                 <div class="image">
-                    <img class="img" [src]="i" />
+                    <img class="img" [src]="'assets/tutorial/'+i" />
                 </div>
                 }
             </div>

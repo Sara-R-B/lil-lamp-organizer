@@ -1,6 +1,6 @@
-import { Component, Signal } from '@angular/core';
+import { Component, HostListener, Signal } from '@angular/core';
 import { Header } from './header/header';
-import { AsyncPipe, CommonModule } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { State } from './services/state';
 import { IProject } from './models/project.model';
 import { ColumnUi } from "./column-ui/column-ui";
@@ -34,5 +34,18 @@ export class App {
     this.showingTutorial = this.stateSvc.tutorial;
     this.background = this.stateSvc.background;
     this.session = this.stateSvc.session;
+  }
+
+  private uiSound = new Audio('sounds/ui/ButtonUISound.mp3');
+
+  @HostListener('document:click', ['$event']) // Decorador de Angular para escuchar todos los eventos del tipo indicado
+  onClick(event: MouseEvent) {
+    const tarjet = event.target as HTMLElement;
+
+    if (tarjet.closest('button, [role="button"], select, input, .pet')) {
+      this.uiSound.currentTime = 0;
+      this.uiSound.play();
+    }
+
   }
 }

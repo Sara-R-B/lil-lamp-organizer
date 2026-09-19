@@ -18,7 +18,7 @@
 }
 
 .project:hover button.select p {
-  font-size: 26px;
+  font-size: var(--text-large);
 }
 
 .select:hover {
@@ -32,13 +32,12 @@
 
 
 p {
-  font-size: 24px;
   color: var(--text);
   margin: 0;
   flex: 1;
   min-width: 0;
   max-width: 90%;
-  word-break: break-all;
+  word-break: keep-all;
 }
 
 .container {
@@ -77,5 +76,5 @@ p {
 
 .special{
   font-weight: bold;
-  font-size: xx-large;
+  font-size: var(--text-large);
 }

@@ -26,7 +26,7 @@ form {
     height: 35px;
     border: 2px solid var(--title);
     border-radius: 15px;
-    font-size: 24px;
+    font-size: var(--text-normal);
     color: var(--dark);
     background-color: var(--input-bg);
     text-align: center;
@@ -69,6 +69,26 @@ p {
     align-items: center;
 }
 
+#estrellitas {
+    position: absolute;
+    background-image: url("/assets/animations/legs/star_texture.png");
+    inset: 0;
+    animation: estrellas 5s linear infinite backwards running;
+}
+
+@keyframes estrellas {
+    from {
+        /* top: -100%; */
+        background-position-y: 0;
+    }
+
+    to {
+        background-position-y: 1024px;
+
+        /* top: 0%; */
+    }
+}
+
 #reward-img {
     height: 100dvh;
 }
@@ -78,7 +98,7 @@ img {
     animation: pulse infinite linear 1s;
 }
 
-#close-reward{
+#close-reward {
     position: absolute;
     top: 10px;
     right: 10px;

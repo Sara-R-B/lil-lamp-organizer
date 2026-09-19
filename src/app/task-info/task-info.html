@@ -55,9 +55,17 @@
             <p class="disabled">Due Date</p>
             }
             } @else if (task.showDueDate) {
+            @if(!task.isCompleted){
+            <label>Due date:</label>
+            <input id="taskDueDate" type="date" [min]="getToday()" #dueDate (input)="setDueDate(dueDate.value)"
+                [value]="task.dueDate">
+            } @else if(task.isCompleted){
+            @if(task.dueDate) {
             <label>Due date:</label>
             <input [disabled]="task.isCompleted" id="taskDueDate" type="date" [min]="getToday()" #dueDate
                 (input)="setDueDate(dueDate.value)" [value]="task.dueDate">
+            }
+            }
             }
         </div>
 
@@ -81,14 +89,21 @@
             <p class="disabled">Due Time</p>
             }
             } @else if (task.showDueTime) {
+            @if(!task.isCompleted){
+            <label>Due Time:</label>
+            <input id="taskDueTime" type="time" #dueTime (change)="setDueTime(dueTime.value)" [value]="task.dueTime">
+            } @else if(task.isCompleted){
+            @if(task.dueTime) {
             <label>Due Time:</label>
             <input [disabled]="task.isCompleted" id="taskDueTime" type="time" #dueTime
                 (change)="setDueTime(dueTime.value)" [value]="task.dueTime">
             }
+            }
+            }
         </div>
 
         <!-- <p>Contenedor de asignaciones</p> -->
-        <div class="row">
+        <!-- <div class="row">
             @if (onChangeConfig) {
             @if(task.showAssignee) {
             <button class="remove" (click)="showHideAssignee(); task.assignee = undefined">
@@ -114,7 +129,7 @@
                 minlength="3" maxlength="8" (change)="assignPerson(name.value)"
                 [value]="task.assignee !== undefined ? task.assignee : ''" />
             }
-        </div>
+        </div> -->
 
         <!-- <p>Contenedor de estado de la tarea</p> -->
         <div class="row">
@@ -138,6 +153,18 @@
             }
 
             } @else if (task.showStatus) {
+            @if(!task.isCompleted){
+            <label>Status:</label>
+            <select id="taskStatus" [(ngModel)]="task.status" (change)="saveConfiguration()">
+                <option value="" disabled selected hidden>Status</option>
+                @for(status of statusList; track status) {
+                <option [ngValue]="status">
+                    {{status.toString()}}
+                </option>
+                }
+            </select>
+            } @else if(task.isCompleted){
+            @if(task.status) {
             <label>Status:</label>
             <select [disabled]="task.isCompleted" id="taskStatus" [(ngModel)]="task.status"
                 (change)="saveConfiguration()">
@@ -148,6 +175,8 @@
                 </option>
                 }
             </select>
+            }
+            }
             }
         </div>
 
@@ -173,6 +202,18 @@
             }
 
             } @else if (task.showPriority) {
+            @if(!task.isCompleted){
+            <label>Priority:</label>
+            <select id="taskPriority" [(ngModel)]="task.priority" (change)="saveConfiguration()">
+                <option value="" disabled selected hidden>Priority</option>
+                @for(priority of priorityList; track priority) {
+                <option [ngValue]="priority">
+                    {{priority.toString()}}
+                </option>
+                }
+            </select>
+            } @else if(task.isCompleted){
+            @if(task.status) {
             <label>Priority:</label>
             <select [disabled]="task.isCompleted" id="taskPriority" [(ngModel)]="task.priority"
                 (change)="saveConfiguration()">
@@ -183,6 +224,8 @@
                 </option>
                 }
             </select>
+            }
+            }
             }
         </div>
     </div>

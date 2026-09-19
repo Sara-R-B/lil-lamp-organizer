@@ -1,6 +1,7 @@
 <!-- <p>Contenedor de la tarea. Incluye eventos para que sea un componente arrastrable</p> -->
-<div class="task" [class.dragging]="isDragging" [class.completed]="task.isCompleted" draggable="true"
-    (dragstart)="dragStartHandler($event)" (dragend)="dragEndHandler()" [style]="{'background-color': task.color}">
+<div class="task" [style.border-top]="task.priority ? ('5px solid ' + getColor()): 'none'" [class.dragging]="isDragging"
+    [class.completed]="task.isCompleted" draggable="true" (dragstart)="dragStartHandler($event)"
+    (dragend)="dragEndHandler()" [style]="{'background-color': task.color}">
 
     <!-- <p>Contenedor de la información obligatoria de la tarea</p> -->
     <div class="container">
@@ -15,9 +16,12 @@
     </div>
 
     <!-- <p>Contenedor con la información optativa de la tarea que solo se muestra al pasar el ratón por encima del componente</p> -->
+    @if(!hideTaskInfo()){
     <div>
         <app-task-info class="taskInfo" [task]="task"></app-task-info>
     </div>
+    }
+
 </div>
 
 @if(showingRemoveMenu){

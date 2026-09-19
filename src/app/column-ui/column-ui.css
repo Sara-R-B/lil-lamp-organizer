@@ -22,8 +22,6 @@
 
 
 label {
-    font-weight: bold;
-    font-size: larger;
     color: var(--title);
 }
 
@@ -64,23 +62,94 @@ input[type="text"] {
     max-height: 93px;
 }
 
-img:hover {
-    /* scale: 1.5; */
+#pet-dialog {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+
+.pet.talking {
+    width: 100px;
+    height: 100px;
+
+    background: url('/assets/animations/legs/click_atlas.png');
+    background-repeat: no-repeat;
+    background-size: 400px 100px;
+    animation: click 500ms steps(3) forwards,
+        talk 1s linear 100ms 5;
+}
+
+.pet:hover {
+    transform: scale(1.1);
     cursor: pointer;
 }
 
 
+@keyframes click {
+    from {
+        background-position: 0 0;
+    }
 
-img.talking {
-    animation: talk 10 linear 0.5s;
+    to {
+        background-position: -300px 0;
+    }
 }
 
 @keyframes talk {
+    0% {
+        transform: scale(1);
+    }
+
     25% {
         transform: scale(0.95);
     }
 
     75% {
         transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* 
+.pet.animating{
+    width: 100px;
+    height: 100px;
+
+    background-repeat: no-repeat;
+    background-size: 400px 100px;
+    animation: frames 1000ms steps(4);
+}
+
+@keyframes frames {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: -400px 0;
+    }
+} */
+
+.pet {
+    width: 100px;
+    height: 100px;
+
+    background: url('/assets/animations/legs/leg_atlas.png');
+    background-repeat: no-repeat;
+    background-size: 400px 100px;
+    animation: frames 1000ms steps(4) infinite;
+}
+
+@keyframes frames {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: -400px 0;
     }
 }

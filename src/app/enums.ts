@@ -5,15 +5,15 @@ export enum PomodoroState {
 }
 
 export enum Theme {
-    DreamyViolet = 'Dreamy Violet',
-    Aquatic = 'Aquatic',
+    // DreamyViolet = 'Dreamy Violet',
+    // Aquatic = 'Aquatic',
     Fall = 'Fall',
-    DarkPurple = 'Dark Purple',
-    Bloody = 'Bloody',
-    BlackWhite = 'Black White',
-    DarkTechno = 'Dark Techno',
-    Royal = "Royal",
-    NightSky = "Night Sky",
+    // DarkPurple = 'Dark Purple',
+    // Bloody = 'Bloody',
+    // BlackWhite = 'Black White',
+    // DarkTechno = 'Dark Techno',
+    // Royal = "Royal",
+    // NightSky = "Night Sky",
     Dawn = "Dawn",
     Day = "Day",
     Sunset = "Sunset",

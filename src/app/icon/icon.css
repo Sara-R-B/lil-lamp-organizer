@@ -16,6 +16,7 @@ svg {
     background: radial-gradient(at 50% 50%, #feeaa6 15%, #f4bb8a 20%, transparent 40%);
     /* background: radial-gradient(at 50% 50%, var(--title) 20%, transparent 50%); */
     opacity: 0;
+    pointer-events: none;
 }
 
 .small-light {
@@ -26,6 +27,7 @@ svg {
     inset: -50%;
     background: radial-gradient(at 50% 50%, #f8f4d4 5%, transparent 10%);
     opacity: 0;
+    pointer-events: none;
 }
 
 

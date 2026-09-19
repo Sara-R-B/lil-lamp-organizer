@@ -12,13 +12,13 @@ import { State } from '../services/state';
 export class Pomodoro {
   //#region Variables
   sessions: number = 2;  // Variable que indica el número de sesiones de estudio a realizar. Se obtiene desde el form con el binding. Por defecto son 2 sesiones
-  // studyMinutes: number = 50;  // Variable que indica el tiempo de la sesión de estudio. Se obtiene desde el form con el binding. Por defecto son 50 minutos
-  // chillMinutes: number = 10;  // Variable que indica el tiempo de la sesión de descanso. Se obtiene desde el form con el binding. Por defecto son 10 minutos
+  studyMinutes: number = 50;  // Variable que indica el tiempo de la sesión de estudio. Se obtiene desde el form con el binding. Por defecto son 50 minutos
+  chillMinutes: number = 10;  // Variable que indica el tiempo de la sesión de descanso. Se obtiene desde el form con el binding. Por defecto son 10 minutos
 
 
 
-  studyMinutes: number = 1;  // Variable que indica el tiempo de la sesión de estudio. Se obtiene desde el form con el binding. Por defecto son 50 minutos
-  chillMinutes: number = 1;  // Variable que indica el tiempo de la sesión de descanso. Se obtiene desde el form con el binding. Por defecto son 10 minutos
+  // studyMinutes: number = 1;  // Variable que indica el tiempo de la sesión de estudio. Se obtiene desde el form con el binding. Por defecto son 50 minutos
+  // chillMinutes: number = 1;  // Variable que indica el tiempo de la sesión de descanso. Se obtiene desde el form con el binding. Por defecto son 10 minutos
 
   PomodoroState = PomodoroState;  // Variable contenedora del enum con los estados de pomodoro
   currentSession: number = 1; // Variable que almacena la sesión actual de pomodoro
