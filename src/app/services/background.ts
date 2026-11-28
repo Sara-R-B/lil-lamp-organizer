@@ -7,8 +7,8 @@ import { Theme } from '../enums';
 export class Background {
   selectBackground(theme: Theme): string {
     switch (theme) {
-      case Theme.Fall:
-        return 'assets/backgrounds/Fall.png';
+      // case Theme.Fall:
+      //   return 'assets/backgrounds/Fall.png';
       case Theme.Day:
         return 'assets/backgrounds/Day.png';
       case Theme.Dawn:
@@ -24,7 +24,6 @@ export class Background {
   }
 
   setBackground(image: string) {
-    console.log(`${image}`);
     document.body.style.backgroundImage = `url('${image}')`;
     document.body.style.backgroundSize = 'cover';
     document.body.style.backgroundPosition = '50% 20dvh';

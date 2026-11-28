@@ -10,14 +10,14 @@
   },
   "build": {
     "appId": "com.study.app",
-    "productName": "Lil Lamp study helper",
+    "productName": "Lil' Lamp study helper",
     "files": [
       "main.js",
       "package.json"
     ],
     "win": {
       "target": "msi",
-      "icon": "LilLampVectorialWheat.ico"
+      "icon": "src-tauri/icons/icon.ico"
     }
   },
   "private": true,

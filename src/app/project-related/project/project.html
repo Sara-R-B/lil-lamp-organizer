@@ -1,0 +1,30 @@
+<!-- <p>Contenedor del proyecto</p> -->
+<div id="project-container" [style]="{'background-color': project.color}">
+    <!-- <p>Contenedor de la información obligatoria del proyecto</p> -->
+    <div id="project-button">
+        <button class="remove-button" (click)="showingRemoveMenu=true"><i class="fa-solid fa-xmark"></i></button>
+        <button [class.isSelected]="project.isSelected" [style.border-left]="project.priority ? ('5px solid ' + getColor()): 'none'" id="select-button" (click)="selectProject()">
+            <p>{{project.name}}</p>
+        </button>
+    </div>
+
+    <!-- <p>Contenedor de la información adicional del proyecto que solo se muestra si el proyecto es seleccionado</p> -->
+    @if (project.isSelected) {
+    <app-project-info [project]="this.project"></app-project-info>
+    }
+</div>
+
+@if(showingRemoveMenu){
+<div id="remove-background">
+    <div id="remove-menu">
+        <p>You are about to remove the project: </p>
+        <p class="special">
+            {{project.name}}
+        </p>
+        <div class="row">
+            <button (click)="removeProject()">Continue</button>
+            <button (click)="showingRemoveMenu = false">Cancel</button>
+        </div>
+    </div>
+</div>
+}

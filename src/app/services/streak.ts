@@ -27,7 +27,7 @@ export class Streak {
     if (today.getTime() === nextToLast.getTime()) {
       this.currentStreak.streak++;
     } else if (today.getTime() === last.getTime()) {
-    } else if (this.currentStreak.streak === 5) {
+    } else if (this.currentStreak.streak === 7) {
       this.currentStreak.streak = 0;
     }
     else {

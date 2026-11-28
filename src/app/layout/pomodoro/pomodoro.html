@@ -1,0 +1,85 @@
+@if(isFinished) {
+<div id="finished">
+    <div id="estrellitas">
+    </div>
+    <button (click)="isFinished = false" id="close-reward"><i class="fa-solid fa-xmark"></i></button>
+    <img src="assets/Reward.png" id="reward-img">
+</div>
+}
+
+<div id="pomodoro-container">
+    <div></div>
+    @if (!sessionStarted) {
+    <div class="pomodoro-group">
+        <label for="sessionsNumber">Sessions</label>
+        <div class="pomodoro-input" style="height: 100%;">
+            <button [disabled]="sessionStarted" (click)="decreaseSessions()"><i
+                    class="fa-solid fa-angle-left"></i></button>
+            <input readonly name="sessions" [disabled]="sessionStarted" id="sessionsNumber" class="input" type="number"
+                min="1" max="4" [(ngModel)]="sessions">
+
+            <button [disabled]="sessionStarted" (click)="increaseSessions()"><i
+                    class="fa-solid fa-angle-right"></i></button>
+            <app-vr></app-vr>
+        </div>
+    </div>
+    <div class="pomodoro-group">
+        <label for="studyTime">Study time</label>
+        <div class="pomodoro-input" style="height: 100%;">
+            <button [disabled]="sessionStarted" (click)="decreaseStudyMinutes()"><i
+                    class="fa-solid fa-angle-left"></i></button>
+            <input readonly name="studyMinutes" [disabled]="sessionStarted" id="studyTime" class="input" type="number"
+                min="25" max="120" [(ngModel)]="studyMinutes">
+            <button [disabled]="sessionStarted" (click)="increaseStudyMinutes()"><i
+                    class="fa-solid fa-angle-right"></i></button>
+            <app-vr></app-vr>
+        </div>
+    </div>
+    <div class="pomodoro-group">
+        <label for="chillTime">Chill time</label>
+        <div class="pomodoro-input" style="height: 100%;">
+            <button [disabled]="sessionStarted" (click)="decreaseChillMinutes()"><i
+                    class="fa-solid fa-angle-left"></i></button>
+            <input readonly name="chillMinutes" [disabled]="sessionStarted" id="chillTime" class="input" type="number"
+                min="5" max="30" [(ngModel)]="chillMinutes">
+            <button [disabled]="sessionStarted" (click)="increaseChillMinutes()"><i
+                    class="fa-solid fa-angle-right"></i></button>
+            <app-vr></app-vr>
+        </div>
+    </div>
+    <div class="pomodoro-buttons" style="justify-content: center;">
+        <button (click)="onPressed(); playPressed(); initializePomodoroTimer()"><i
+                class="fa-solid fa-play"></i></button>
+        <div></div>
+    </div>
+    }@else {
+    <!-- <p>Información sobre el estado de la sesión (Sesión actual/ Sesiones totales, temporizador y estado de la sesión (estudio o descanso))</p> -->
+    <div class="pomodoro-group" style="justify-content: space-between;">
+        <p>Session - {{currentSession}}/{{sessions}}</p>
+        <app-vr></app-vr>
+    </div>
+    <div class="pomodoro-group" style="justify-content: space-between;">
+        <p>Timer - {{getFormattedTimer()}}</p>
+        <app-vr></app-vr>
+    </div>
+    <div class="pomodoro-group" style="justify-content: space-between;">
+        <p>{{PomodoroState[currentState()]}}</p>
+        <app-vr></app-vr>
+    </div>
+    <div class="pomodoro-buttons">
+        @if (isRunning) {
+        <button (click)="onPressed(); pausePressed() ">
+            <i class="fa-solid fa-pause"></i>
+        </button>
+        } @else {
+        <button (click)="onPressed(); playPressed() ">
+            <i class="fa-solid fa-play"></i>
+        </button>
+        }
+        @if (!isRunning) {
+        <button (click)="onResetSession();"><i class="fa-solid fa-stop"></i></button>
+        }
+    </div>
+    }
+    <div></div>
+</div>

@@ -1,0 +1,35 @@
+<!-- <p>Contenedor del componente Header</p> -->
+<div id="header-container">
+    <!-- <p>Contenedor de la fecha</p> -->
+    <div class="row">
+        <p class="date">{{date}}</p>
+        <app-vr style="height: 50%;"></app-vr>
+        <div class="streak-info">
+            <img [src]="getImage()" height="100px">
+            @if(streakSvc.currentStreak.streak === 1) {
+            <p>Streak of {{streakSvc.currentStreak.streak}} day</p>
+            }@else if(streakSvc.currentStreak.streak === 5){
+            <p>Streak of {{streakSvc.currentStreak.streak}}, time to rest now</p>
+            }@else if(streakSvc.currentStreak.streak > 5) {
+            <p>Great streak, but remember to rest</p>
+            }@else {
+            <p>Streak of {{streakSvc.currentStreak.streak}} days</p>
+            }
+        </div>
+    </div>
+
+    <!-- <p>Título de la aplicación</p> -->
+    <div class="title">
+        <app-icon></app-icon>
+        <h1>Lil' Lamp Study Helper</h1>
+        <app-icon></app-icon>
+    </div>
+
+    <!-- <p>Contenedor de hora y configuración</p> -->
+    <div class="row" style="justify-content: end">
+        <!-- <p>Contenedor de la hora</p> -->
+        <p class="clock">{{time}}</p>
+        <app-vr style="height: 50%;"></app-vr>
+        <app-configuration></app-configuration>
+    </div>
+</div>

@@ -1,0 +1,41 @@
+form {
+    background-color: var(--form-bg);
+    border-radius: 15px;
+    padding: 10px;
+}
+
+#project-form-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+label {
+    white-space: nowrap;
+}
+
+button {
+    margin-left: auto;
+}
+
+.panel {
+    font-size: var(--text-normal);
+    color: var(--title);
+    background: none;
+    padding: 0;
+    margin: 0;
+    outline: none;
+}

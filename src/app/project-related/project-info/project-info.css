@@ -1,0 +1,54 @@
+.projectInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.projectInfoHover {
+    display: none;
+}
+
+.projectInfo:hover .projectInfoHover {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.container.isSelected .projectInfo {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+p {
+    color: var(--text);
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    word-break: break-all;
+}
+
+label {
+    color: var(--text);
+    margin: 0;
+    flex: 1;
+}
+
+.projectConfig {
+    display: flex;
+    gap: 10px;
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.disabled{
+    text-decoration: line-through;
+    font-style: italic;
+}
+
+#project-info-container{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

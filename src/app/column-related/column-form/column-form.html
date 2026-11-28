@@ -1,0 +1,8 @@
+<!-- <p>Formulario para añadir una nueva columna</p> -->
+<form id="column-form-container" (ngSubmit)="addColumn()">
+    <label for="columnName">Add new column</label>
+    <div class="row" style="justify-content: space-between;">
+        <input type="text" name="columnName" placeholder="Column name..." id="columnName" [(ngModel)]="tempName" />
+        <button [disabled]="tempName.trim().length <= 0" type="submit"><i class="fa-solid fa-plus"></i></button>
+    </div>
+</form>

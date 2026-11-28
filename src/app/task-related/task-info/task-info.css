@@ -1,0 +1,44 @@
+label {
+    font-size: var(--text-normal);
+    color: var(--text);
+    flex: 1;
+}
+
+.taskConfig {
+    display: flex;
+    gap: 10px;
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.taskInfo {
+    display: flex;
+    flex-direction: column;
+}
+
+p {
+    font-size: var(--text-normal);
+    color: var(--text);
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    word-break: break-all;
+}
+
+input[type="text"] {
+    width:60%;
+}
+
+.disabled{
+    text-decoration: line-through;
+    font-style: italic;
+}
+
+.hide{
+    display: none;
+}
+
+.column{
+    gap: 7px;
+}

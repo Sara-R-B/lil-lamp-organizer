@@ -1,0 +1,30 @@
+<!-- <p>Contenedor de la configuración de la aplicación</p> -->
+<div class="settingsContainer">
+    <!-- <p>Botón de configuración</p> -->
+    <button (click)="showingSettings = !showingSettings">
+        <i class="fa-solid fa-gear" style="color: var(--title);"></i>
+    </button>
+    <!-- <p>Panel de configuración</p> -->
+    @if (showingSettings) {
+    <div class="settings column">
+        <h2>Settings</h2>
+        <hr>
+        <!-- <p>Sección de créditos</p> -->
+        <div class="credits-row">
+            <button id="credits-button" (click)="openCredits()">Credits</button>
+        </div>
+        <hr>
+        <!-- <p>Sección de tema</p> -->
+        <!-- <p>Sección de tutorial</p> -->
+        <div class="tutorial-row">
+            <h3>Tutorial</h3>
+            <button (click)="openTutorial()"><i class="fa-solid fa-question"></i></button>
+        </div>
+        <hr>
+    </div>
+    }
+</div>
+
+@if(showingCredits){
+<app-credits (closeCredits)="showingCredits=false"></app-credits>
+}

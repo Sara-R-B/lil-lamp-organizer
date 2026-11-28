@@ -1,0 +1,44 @@
+.settings {
+    position: absolute;
+    padding: 10px;
+    top: 100%;
+    right: 0;
+    min-width: 100px;
+    margin-top: 10px;
+    background: var(--dark);
+    border: 2px solid var(--title);
+    border-radius: 8px;
+    z-index: 1000;
+}
+
+.settingsContainer {
+    position: relative;
+    display: inline-block;
+}
+
+.settings-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tutorial-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.credits-row {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+#credits-button {
+    margin: 0;
+    border-radius: 5px;
+}

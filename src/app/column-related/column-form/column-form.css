@@ -1,0 +1,15 @@
+#column-form-container {
+    background-color: var(--dark);
+    border-radius: 15px;
+    width: 250px;
+    min-width: fit-content;
+    padding: 10px;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+label{
+    color: var(--light);
+}

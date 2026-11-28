@@ -7,7 +7,7 @@ export enum PomodoroState {
 export enum Theme {
     // DreamyViolet = 'Dreamy Violet',
     // Aquatic = 'Aquatic',
-    Fall = 'Fall',
+    // Fall = 'Fall',
     // DarkPurple = 'Dark Purple',
     // Bloody = 'Bloody',
     // BlackWhite = 'Black White',

@@ -25,19 +25,19 @@ export class Color {
       //   this.setColorPalette('#afeee8', '#63d4c9', '#083d38', '#2289a0', '#0b566f',
       //     'wheat', 'white', 'hsl(174, 72%, 89%)', 'hsl(174, 100%, 95%)');
       //   break;
-      case Theme.Fall:
-        this.setColorPalette(
-          '#282f20',  // Primario
-          '#5e2f1b',  // Secundario
-          '#e3d2aa',  // Texto general
-          '#271006',  // Terciario
-          '#170d09',  // Terciario oscuro
-          '#d0a070',  // Texto título
-          '#b0a384',  // Fondo input
-          '#7c6403',  // Fondos varios
-          '#8e864b ' // Seleccion proy
-        )
-        break;
+      // case Theme.Fall:
+      //   this.setColorPalette(
+      //     '#282f20',  // Primario
+      //     '#5e2f1b',  // Secundario
+      //     '#e3d2aa',  // Texto general
+      //     '#271006',  // Terciario
+      //     '#170d09',  // Terciario oscuro
+      //     '#d0a070',  // Texto título
+      //     '#b0a384',  // Fondo input
+      //     '#7c6403',  // Fondos varios
+      //     '#8e864b ' // Seleccion proy
+      //   )
+      //   break;
       // case Theme.DarkPurple:
       //   this.setColorPalette('hsl(244, 81%, 32%)', 'hsl(244, 54%, 48%)', 'hsl(54, 42%, 81%)', 'hsl(250, 39%, 52%)',
       //     'hsl(250, 45%, 39%)', '#dfb38d', 'hsl(275, 56%, 66%)', 'hsl(253, 86%, 57%)', 'hsl(257, 73%, 38%)');

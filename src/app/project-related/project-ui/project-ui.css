@@ -1,0 +1,35 @@
+#project-ui-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    max-height: 100%;
+    box-sizing: border-box;
+    min-width: 225px;
+    width: 20dvw;
+    gap: 10px;
+}
+
+#project-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin: 0;
+    padding: 0;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 0;
+}
+
+.projects-title {
+    background-color: var(--primary);
+    border-radius: 15px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+h2 {
+    color: var(--text);
+    text-align: center;
+}

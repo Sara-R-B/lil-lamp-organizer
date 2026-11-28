@@ -1,0 +1,16 @@
+<!-- <p>Contenedor del menú de proyectos</p> -->
+<div id="project-ui-container">
+    <!-- <p>Formulario para añadir un proyecto</p> -->
+    <app-project-form></app-project-form>
+
+    <div class="projects-title">
+        <h2>Your projects</h2>
+        <hr>
+    </div>
+    <!-- <p>Contenedor de proyectos</p> -->
+    <div id="project-list-container">
+        @for (project of projects(); track project.name) {
+        <app-project [project]="project"></app-project>
+        }
+    </div>
+</div>

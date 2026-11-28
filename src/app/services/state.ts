@@ -57,8 +57,8 @@ export class State {
 
     
     this.themeObj.set(storageSvc.loadTheme());
-    // this.themeObj.set(this.getTheme());
-    this.backgroundObj.set(this.backgroundSvc.selectBackground(this.themeObj()));
+    this.themeObj.set(this.getTheme());
+    // this.backgroundObj.set(this.backgroundSvc.selectBackground(this.themeObj()));
     this.colorSvc.selectColor(this.themeObj());
   }
 
@@ -150,7 +150,7 @@ export class State {
     this.projectsObj.set(updatedProjects);
     this.storageSvc.saveProjects(updatedProjects);
 
-    if (this.projectsObj().length <= 0) {
+    if (this.projectsObj().length <= 0 || project == this.selectedObj()) {
       this.selectedObj.set(null);
     }
   }

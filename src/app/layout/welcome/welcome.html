@@ -1,0 +1,37 @@
+<div id="tutorial-background">
+    <div class="welcome-container column">
+        <div class="row">
+            <h2>Welcome to the tutorial!</h2>
+            <button (click)="closeTutorial()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <hr>
+
+        <div class="tutorial">
+            <button (click)="changeIndex(index- 1)"><i class="fa-solid fa-angle-left"></i></button>
+            <div class="content">
+                <div class="instruction">
+                    <h3>{{getTarget()}}</h3>
+                    <p>{{getInstruction()}}</p>
+                </div>
+                <div class="images">
+                    @for (i of getImages(); track $index) {
+                    <div class="image">
+                        <img class="img" [src]="'assets/tutorial/'+i" />
+                    </div>
+                    }
+                </div>
+            </div>
+            <button (click)="changeIndex(index + 1)"><i class="fa-solid fa-angle-right"></i></button>
+        </div>
+
+        <div class="footer">
+            @for (i of instructions; track $index) {
+            @if ($index === index) {
+            <div class="on-circle"></div>
+            } @else {
+            <div class="circle"></div>
+            }
+            }
+        </div>
+    </div>
+</div>

@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "lil-lamp-study-helper",
-  "version": "0.1.0",
-  "identifier": "com.study.app",
+  "productName": "Lil' Lamp Study Helper",
+  "version": "1.0.0",
+  "identifier": "com.lillamp.organizer",
   "build": {
     "frontendDist": "../dist/organize-app/browser",
     "devUrl": "http://localhost:4200",
@@ -13,9 +13,9 @@
     "windows": [
       {
         "title": "Lil' Lamp Study Helper",
-        "width": 800,
-        "height": 600,
+
         "resizable": true,
+        "maximized": true,
         "fullscreen": false,
         "dragDropEnabled": false
       }
@@ -26,7 +26,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": "all",
+    "targets": ["msi"],
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

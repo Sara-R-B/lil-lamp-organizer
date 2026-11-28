@@ -1,0 +1,38 @@
+<!-- <p>Contenedor de la tarea. Incluye eventos para que sea un componente arrastrable</p> -->
+<div class="task" [style.border-top]="task.priority ? ('5px solid ' + getColor()): 'none'" [class.dragging]="isDragging"
+    [class.completed]="task.isCompleted" draggable="true" (dragstart)="dragStartHandler($event)"
+    (dragend)="dragEndHandler()" [style]="{'background-color': task.color}">
+
+    <!-- <p>Contenedor de la información obligatoria de la tarea</p> -->
+    <div class="container">
+        <button class="remove" (click)="showingRemoveMenu = true"><i class="fa-solid fa-xmark"></i></button>
+        <p>{{task.name}}</p>
+        <!-- <p>Botón para indicar la tarea como completada</p> -->
+        <button class="complete" (click)="onCompleted()">
+            @if (task.isCompleted) {
+            <i class="fa-solid fa-check"></i>
+            }
+        </button>
+    </div>
+
+    <!-- <p>Contenedor con la información optativa de la tarea que solo se muestra al pasar el ratón por encima del componente</p> -->
+    @if(!hideTaskInfo()){
+    <app-task-info class="taskInfo" [task]="task"></app-task-info>
+    }
+
+</div>
+
+@if(showingRemoveMenu){
+<div id="remove-background">
+    <div id="remove-menu">
+        <p>You are about to remove the task: </p>
+        <p class="special">
+            {{task.name}}
+        </p>
+        <div class="row">
+            <button (click)="removeTask()">Continue</button>
+            <button (click)="showingRemoveMenu = false">Cancel</button>
+        </div>
+    </div>
+</div>
+}

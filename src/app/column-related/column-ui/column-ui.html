@@ -1,0 +1,24 @@
+<!-- <p>Contenedor de todas las columnas de un proyecto</p> -->
+<div id="column-ui-container">
+    <div class="top-row">
+        <app-column-form></app-column-form>
+
+        <div id="pet-dialog">
+            @if(talking) {
+            <app-comic-balloon [phrase]="phrase"></app-comic-balloon>
+            }
+            <div class="pet" [class.talking]="talking" (click)="talk()" (animationend)="onAnimationEnd($event)">
+            </div>
+        </div>
+    </div>
+
+    <!-- <p>Contenedor con las columnas del proyecto seleccionado su este existe y tiene columnas</p> -->
+    @if (selectedProject()?.columns?.length) {
+    <div id="column-list-container">
+        @for (column of selectedProject()!.columns; track column.name) {
+        <app-column [column]="column"></app-column>
+        }
+    </div>
+    }
+
+</div>

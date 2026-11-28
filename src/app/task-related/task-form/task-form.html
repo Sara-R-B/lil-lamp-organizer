@@ -1,0 +1,60 @@
+<form class="input column" (submit)="addTask()" #newTaskForm="ngForm">
+    <div class="form-row">
+        <label for="newName">Task:</label>
+        <input id="newName" type="text" placeholder="New task name..." [(ngModel)]="newTask.name" required
+            name="newName" />
+    </div>
+
+    @if (showingForm) {
+    <div class="form-row">
+        <label for="newDueDate">Due date:</label>
+        <input id="newDueDate" type="date" [(ngModel)]="newTask.dueDate" name="newDueDate" [min]="getToday()">
+    </div>
+
+    <div class="form-row">
+        <label for="newDueTime">Due Time:</label>
+        <input id="newDueTime" name="newDueTime" type="time" [(ngModel)]="newTask.dueTime">
+    </div>
+
+    <!-- <div class="form-row">
+        <label for="newAssignee">Assign:</label>
+        <input id="newAssignee" name="newAssignee" type="text" placeholder="Person in charge..."
+            [(ngModel)]="newTask.assignee" />
+    </div> -->
+
+    <div class="form-row">
+        <label for="taskStatus">Status: </label>
+        <select id="taskStatus" name="taskStatus" [(ngModel)]="newTask.status">
+            <option value="" disabled selected hidden>Status</option>
+            @for(status of statusList; track status) {
+            <option [ngValue]="status">
+                {{status.toString()}}
+            </option>
+            }
+        </select>
+    </div>
+    <div class="form-row">
+        <label for="taskPriority">Priority: </label>
+        <select id="taskPriority" name="taskPriority" [(ngModel)]="newTask.priority">
+            <option value="" disabled selected hidden>Priority</option>
+            @for(priority of priorityList; track priority) {
+            <option [ngValue]="priority">
+                {{priority.toString()}}
+            </option>
+            }
+        </select>
+    </div>
+    }
+
+    <div class="form-row">
+        <button type="button" (click)="showingForm = !showingForm" class="panel">
+            @if (!showingForm) {
+            <i class="fa-solid fa-angles-down"></i>
+            } @else {
+            <i class="fa-solid fa-angles-up"></i>
+            }
+        </button>
+        <button type="submit" [disabled]="newTaskForm.invalid"><i class="fa-solid fa-plus"></i></button>
+    </div>
+
+</form>

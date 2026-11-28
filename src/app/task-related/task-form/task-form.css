@@ -1,0 +1,20 @@
+.column {
+    gap: 7px;
+}
+
+button {
+    margin-left: auto;
+}
+
+.panel {
+    font-size: medium;
+    color: var(--darker);
+    background: none;
+    padding: 0;
+    margin: 0;
+    outline: none;
+}
+
+input{
+    width: 100%;
+}

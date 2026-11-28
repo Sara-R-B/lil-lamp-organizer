@@ -1,30 +1,25 @@
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+@if (showingTutorial()) {
+<app-welcome></app-welcome>
+}
 
 <div class="app-container">
-  <app-header class="header"></app-header>
+  <app-header></app-header>
+  <app-pomodoro></app-pomodoro>
 
-  <app-pomodoro class="pomodoro"></app-pomodoro>
-
-  @if (showingTutorial()) {
-  <div class="welcome">
-    <app-welcome></app-welcome>
-  </div>
-  }
-  @if(background(); as backgrnd) {
-  <div class="main-layout background" [style.background-image]="'url(' + backgrnd + ')'">
+  @if(background()) {
+  <div class="main-layout background" [style.background-image]="'url(' + background() + ')'">
+    <!-- <div class="main-layout"> -->
 
     @if((session()) !== PomodoroState.Chill) {
-    <div class="projects">
-      <app-project-ui></app-project-ui>
-    </div>
+    <app-project-ui></app-project-ui>
+
+    <app-vr></app-vr>
 
     @if (projects()) {
     @if (selectedProject()) {
-    <div class="columns">
-      @if(projects().length > 0) {
-      <app-column-ui></app-column-ui>
-      }
-    </div>
+    @if(projects().length > 0) {
+    <app-column-ui></app-column-ui>
+    }
     }
     }
     }

@@ -1,0 +1,147 @@
+<div id="project-info-container">
+
+    <div class="projectConfig">
+        <!-- <p>Contenedor que muestra el botón para cambiar de color o el selector de color cuando se pulsa el botón</p> -->
+        @if (!onColorChange) {
+        <button class="reset" (click)="onChangingColor()">
+            <i class="fa-solid fa-palette"></i>
+        </button>
+        } @else {
+        <input type="color" [(ngModel)]="project.color" (change)="onChangingColor()">
+        }
+
+        <!-- <p>Contenedor que muestra el botón para configurar la tarea</p> -->
+        @if (!onChangeConfig) {
+        <button class="reset" (click)="changeConfiguration()">
+            <i class="fa-solid fa-gear"></i>
+        </button>
+        }
+        <!-- <p>Contenedor que muestra un botón de reset del proyecto y uno de confirmar configuración si está siendo configurando</p> -->
+        @else {
+        <button class="reset" (click)="onReset()">
+            <i class="fa-solid fa-rotate-right"></i>
+        </button>
+        <button class="reset" (click)="onSubmit()">
+            <i class="fa-solid fa-check"></i>
+        </button>
+        }
+    </div>
+
+    <!-- <p>Contenedor de la información adicional del proyecto</p> -->
+    <div class="projectInfo">
+        <!-- <p>Contenedor de fecha de creación</p> -->
+        @if (project.showCreationDate) {
+        <div class="row">
+            @if (onChangeConfig) {
+            <button class="remove" (click)="showHideCreationDate()">
+                <i class="fa-solid fa-minus"></i>
+            </button>
+            <p>Creation date</p>
+            } @else {
+            <label>Creation date:</label>
+            <div>
+                <p>{{project.creationDate}}</p>
+            </div>
+            }
+        </div>
+        }
+
+        <!-- <p>Contenedor de fecha de entrega</p> -->
+        @if (onChangeConfig) {
+        <div class="row">
+            @if (project.showDueDate) {
+            <button class="remove" (click)="showHideDueDate()">
+                <i class="fa-solid fa-minus"></i>
+            </button>
+            <p>Due Date</p>
+            @if (project.dueDate) {
+            <button class="reset" (click)="project.dueDate = undefined">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
+            }
+            } @else {
+            <button class="remove" (click)="showHideDueDate()">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+            <p class="disabled">Due Date</p>
+            }
+        </div>
+        } @else if(project.showDueDate){
+        <div class="form-row">
+            <label for="projDueDate">Due date:</label>
+            <input id="projDueDate" type="date" [min]="getToday()" [(ngModel)]="project.dueDate"
+                (input)="saveConfiguration()" [value]="project.dueDate">
+        </div>
+        }
+
+        <!-- <p>Contenedor del estado del proyecto</p> -->
+        @if (onChangeConfig) {
+        <div class="row">
+            @if (project.showStatus) {
+            <button class="remove" (click)="showHideStatus()">
+                <i class="fa-solid fa-minus"></i>
+            </button>
+            <p>Status</p>
+            @if (project.status) {
+            <button class="reset" (click)="project.status = undefined">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
+            }
+            } @else {
+            <button class="remove" (click)="showHideStatus()">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+            <p class="disabled">Status</p>
+            }
+        </div>
+        } @else if(project.showStatus){
+        <div class="form-row">
+            <label for="projStatus">Status:</label>
+            <select id="projStatus" [(ngModel)]="project.status" (change)="saveConfiguration()">
+                <option value="" disabled selected hidden>Status</option>
+                @for(status of statusList; track status) {
+                <option [ngValue]="status">
+                    {{status.toString()}}
+                </option>
+                }
+            </select>
+        </div>
+        }
+
+        <!-- <p>Contenedor de la prioridad del proyecto</p> -->
+        @if (onChangeConfig) {
+        <div class="row">
+            @if (project.showPriority) {
+            <button class="remove" (click)="showHidePriority()">
+                <i class="fa-solid fa-minus"></i>
+            </button>
+            <p>Priority</p>
+            @if (project.priority) {
+            <button class="reset" (click)="project.priority = undefined">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
+            }
+            } @else {
+            <button class="remove" (click)="showHidePriority()">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+            <p class="disabled">Priority</p>
+            }
+        </div>
+        } @else if (project.showPriority){
+        <div class="form-row">
+            <label for="priority">Priority: </label>
+            <select id="priority" [(ngModel)]="project.priority" (change)="saveConfiguration()">
+                <option value="" disabled selected hidden>Priority</option>
+                @for(priority of priorityList; track priority) {
+                <option [ngValue]="priority">
+                    {{priority.toString()}}
+                </option>
+                }
+            </select>
+        </div>
+        }
+
+    </div>
+
+</div>
