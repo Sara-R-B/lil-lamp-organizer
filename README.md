@@ -1,59 +1,16 @@
-# OrganizeApp
+# Lil' Lamp Organizer App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.11.
+Desarrollado por Sara María Romero Bermejo
 
-## Development server
+## Introducción
 
-To start a local development server, run:
+Este repositorio contiene el código para una aplicación de productividad que incluye herramientas de gestión de carga de trabajo (Kanban) y de gestión de tiempo (temporizador Pomodoro). Además, está envuelta en una estética acogedora y con paletas de colores inspiradas en los colores de las diferentes franjas horarias del día (amanecer, día, atardecer y noche).
 
-```bash
-ng serve
-```
+## Uso
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Esta aplicación se ha desarrollado pensada para ser empleada como amplicación de escritorio (usa Tauri), sin embargo, también puede ser usada como página web (está hecha con Angular).
 
-## Code scaffolding
+Para usarla como web es necesario ejecutar el comando `ng serve` en la terminal. 
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Para usarla como está pensada, como aplicación de escritorio, hay que ejecutar el comando `npx tauri dev` o `npm run tauri dev`. Para hacer la build del proyecto se ejecuta `npx tauri build` o `npm run tauri dev`.
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
